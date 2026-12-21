@@ -415,6 +415,10 @@
   .build-banner h3{font-size:1.3rem;margin-bottom:6px}
   .build-banner p{margin:0;color:var(--muted);max-width:38rem;font-size:.96rem}
   .build-banner .btn{margin-left:auto}
+  .build-topic-head{grid-column:1/-1;margin:14px 0 -4px}
+  .build-topic-head:first-child{margin-top:0}
+  .build-topic-head h3{font-size:1.18rem}
+  .build-topic-head p{margin:3px 0 0;color:var(--muted);font-size:.92rem}
   .proj-card .done-badge{background:var(--green-bg);color:var(--green);font-weight:700;font-size:.8rem;
     border-radius:999px;padding:4px 11px}
   .proj-card .level-label{font-weight:700;color:var(--ink)}
@@ -577,7 +581,7 @@
     <section class="build-banner">
       <div>
         <h3>Build — write real code, not just answers</h3>
-        <p>12 hands-on projects, from a tip calculator to a mini text adventure. Each one gives you starter code in an editor right on this page, a Run button, gentle checks for every requirement, and a link to continue in Google Colab. Separate from the tests — no scores, just building.</p>
+        <p>12 hands-on projects that follow the six test topics — two projects per topic, in order. Early projects are plain step-by-step programs using only what that topic has taught; functions arrive in Topic 5, exactly where the tests introduce them. Separate from the tests — no scores, just building.</p>
       </div>
       <button class="btn btn-primary" id="homeBuildBtn">
         Open Build projects
@@ -682,9 +686,9 @@
   <main id="buildView" class="build-shell" hidden>
     <div id="buildListWrap">
       <section class="build-head">
-        <span class="eyebrow"><span class="dot"></span> 12 projects · real code · run it right here</span>
+        <span class="eyebrow"><span class="dot"></span> 12 projects · 2 per test topic · run it right here</span>
         <h2>Build something <span class="hl">real.</span></h2>
-        <p>Tests check what you recognise; projects check what you can create. Pick a project, finish the starter code in the editor, press Run to see it work, then use “Check my work” to tick off each requirement. Your code saves on this device as you type, and every project can also open in Google Colab.</p>
+        <p>Tests check what you recognise; projects check what you can create. The projects follow the six test topics in order — two per topic, using only what that topic (and the ones before it) teaches. Functions appear in Topic 5, where the tests introduce them, and not before. Finish the starter code, press Run, then use “Check my work” to tick off each requirement.</p>
       </section>
       <p class="engine-note" id="engineNote" aria-live="polite">
         <span class="engine-dot" id="engineDot"></span>
@@ -693,7 +697,7 @@
       </p>
       <div class="section-head">
         <h2>Choose a project</h2>
-        <p>Start with a Starter project. A green tick means every check passed — you can still reopen it and keep improving the code.</p>
+        <p>Work in topic order, or jump to the topic you are studying. A green tick means every check passed — you can still reopen a project and keep improving the code.</p>
       </div>
       <section class="grid" id="buildGrid" aria-label="Coding projects"></section>
       <p class="foot-note">Projects are practice, not tests — they don't change your test scores or the dashboard.</p>
@@ -719,7 +723,7 @@
             <p class="story" id="wsStory"></p>
             <div class="ws-meta" id="wsSkills"></div>
             <h3 style="margin-top:20px">Requirements</h3>
-            <p class="story">“Check my work” tests each of these with real values and ticks them off one by one.</p>
+            <p class="story">“Check my work” runs your program with test values and ticks these off one by one.</p>
             <ul class="req-list" id="wsReqs"></ul>
           </section>
 
@@ -3650,1420 +3654,897 @@ $("examBtn").addEventListener("click", startExam);
    the progress sheet. Code runs in the browser via Pyodide, loaded lazily
    the first time the Build tab opens. Work is saved per profile on-device. */
 var BUILD_PROJECTS = [
-{
-  slug:"tip-calculator", title:"Tip Calculator", level:"Starter", accent:"#2f6fb2",
-  skills:["functions","maths","rounding","formatting money"],
-  story:"You are at a restaurant with friends. The bill arrives, everyone wants to leave a fair tip, and then split the total evenly. Build the little calculator that does the maths so nobody has to argue over the last rupee or dollar.",
-  reqs:[
-    {label:"calculate_tip(bill, tip_percent) returns the tip amount — calculate_tip(200, 10) is 20.0",
-     fail:"Tip = bill × tip_percent ÷ 100. Try calculate_tip(200, 10) in your head first: 10% of 200 is 20.",
-     check:`__result = calculate_tip(200, 10) == 20.0 and calculate_tip(450, 15) == 67.5
-__detail = "calculate_tip(200, 10) gave " + str(calculate_tip(200, 10)) + ", calculate_tip(450, 15) gave " + str(calculate_tip(450, 15))`},
-    {label:"total_with_tip(bill, tip_percent) returns bill + tip — total_with_tip(200, 10) is 220.0",
-     fail:"Reuse your own calculate_tip inside total_with_tip instead of redoing the maths.",
-     check:`__result = total_with_tip(200, 10) == 220.0 and total_with_tip(100, 0) == 100
-__detail = "total_with_tip(200, 10) gave " + str(total_with_tip(200, 10))`},
-    {label:"split_bill(total, people) returns each person's share, rounded to 2 decimals — split_bill(550, 4) is 137.5",
-     fail:"Divide, then round(..., 2). split_bill(100, 3) should give 33.33, not 33.333333.",
-     check:`__result = split_bill(550, 4) == 137.5 and split_bill(100, 3) == 33.33
-__detail = "split_bill(100, 3) gave " + str(split_bill(100, 3))`},
-    {label:"split_bill protects against 0 people — split_bill(300, 0) returns 300 instead of crashing",
-     fail:"Check people first: if people is 0 or less, just return the total. Dividing by zero crashes Python.",
-     check:`__result = split_bill(300, 0) == 300
-__detail = "split_bill(300, 0) gave " + str(split_bill(300, 0))`},
-    {label:"format_money(amount) returns text like \"$12.50\" — always with exactly 2 decimal places",
-     fail:"An f-string can force 2 decimals: f\"${amount:.2f}\" — the :.2f part is the magic.",
-     check:`__result = format_money(12.5) == "$12.50" and format_money(100) == "$100.00"
-__detail = "format_money(12.5) gave " + str(format_money(12.5))`}
+ {
+  "topic": 1,
+  "topicTitle": "First Steps",
+  "slug": "my-id-card",
+  "title": "My ID Card",
+  "level": "Starter",
+  "accent": "#2f6fb2",
+  "kind": "script",
+  "skills": [
+   "Topic 1",
+   "print()",
+   "variables"
   ],
-  hints:[
-    "Percent means “out of 100”, so a tip is <code>bill * tip_percent / 100</code>.",
-    "Money should not have endless decimals. Wrap answers in <code>round(value, 2)</code>.",
-    "For formatting, try <code>f\"${amount:.2f}\"</code> — run it with 12.5 and with 100 to see both become tidy money text."
-  ],
-  starter:`# Tip Calculator
-# Finish each function, then press Run, then "Check my work".
-
-def calculate_tip(bill, tip_percent):
-    # TODO: return the tip amount (bill * tip_percent / 100), rounded to 2 decimals
-    pass
-
-def total_with_tip(bill, tip_percent):
-    # TODO: return bill + tip (reuse calculate_tip!)
-    pass
-
-def split_bill(total, people):
-    # TODO: if people is 0 or less, return total
-    # TODO: otherwise return total / people, rounded to 2 decimals
-    pass
-
-def format_money(amount):
-    # TODO: return text like "$12.50" (always 2 decimal places)
-    pass
-
-
-if __name__ == "__main__":
-    bill = 850
-    tip_percent = 10
-    people = 4
-    total = total_with_tip(bill, tip_percent)
-    print("Bill:", format_money(bill))
-    print("Tip:", format_money(calculate_tip(bill, tip_percent)))
-    print("Total:", format_money(total))
-    print("Each person pays:", format_money(split_bill(total, people)))
-`,
-  solution:`# Tip Calculator — one possible solution
-
-def calculate_tip(bill, tip_percent):
-    return round(bill * tip_percent / 100, 2)
-
-def total_with_tip(bill, tip_percent):
-    return round(bill + calculate_tip(bill, tip_percent), 2)
-
-def split_bill(total, people):
-    if people <= 0:
-        return total
-    return round(total / people, 2)
-
-def format_money(amount):
-    return f"\${amount:.2f}"
-
-
-if __name__ == "__main__":
-    bill = 850
-    tip_percent = 10
-    people = 4
-    total = total_with_tip(bill, tip_percent)
-    print("Bill:", format_money(bill))
-    print("Tip:", format_money(calculate_tip(bill, tip_percent)))
-    print("Total:", format_money(total))
-    print("Each person pays:", format_money(split_bill(total, people)))
-`
-},
-{
-  slug:"grade-report", title:"Grade Report", level:"Starter", accent:"#0e7c66",
-  skills:["lists","average","max / min","if / elif"],
-  story:"A teacher has a list of marks for a student and wants a quick report: the average, the best and worst marks, a letter grade, and whether the student passed. You are building that report card brain.",
-  reqs:[
-    {label:"average(marks) returns the mean — average([80, 90, 100]) is 90.0, and average([]) is 0",
-     fail:"sum(marks) / len(marks) does the job — but guard the empty list first so you never divide by zero.",
-     check:`__result = average([80, 90, 100]) == 90.0 and average([]) == 0
-__detail = "average([80, 90, 100]) gave " + str(average([80, 90, 100]))`},
-    {label:"highest_mark(marks) and lowest_mark(marks) return the biggest and smallest marks (0 for an empty list)",
-     fail:"Python has max() and min() built in — your job is just the empty-list guard.",
-     check:`__result = highest_mark([72, 95, 60]) == 95 and lowest_mark([72, 95, 60]) == 60 and highest_mark([]) == 0 and lowest_mark([]) == 0
-__detail = "highest gave " + str(highest_mark([72, 95, 60])) + ", lowest gave " + str(lowest_mark([72, 95, 60]))`},
-    {label:"letter_grade(avg) returns \"A\" for 90+, \"B\" for 80+, \"C\" for 70+, \"D\" for 60+, otherwise \"F\"",
-     fail:"Order matters: check >= 90 first, then >= 80, and so on down. If you check >= 60 first, everyone gets a D.",
-     check:`__result = letter_grade(95) == "A" and letter_grade(90) == "A" and letter_grade(89) == "B" and letter_grade(75) == "C" and letter_grade(60) == "D" and letter_grade(59) == "F"
-__detail = "letter_grade(89) gave " + str(letter_grade(89)) + ", letter_grade(59) gave " + str(letter_grade(59))`},
-    {label:"has_passed(marks) returns True when the average is 60 or more, otherwise False",
-     fail:"Reuse average(marks) and compare it with 60. Return the comparison itself — it is already True or False.",
-     check:`__result = has_passed([70, 80, 90]) == True and has_passed([40, 50]) == False
-__detail = "has_passed([40, 50]) gave " + str(has_passed([40, 50]))`},
-    {label:"count_above(marks, cutoff) counts marks strictly above the cutoff — count_above([50, 80, 90], 75) is 2",
-     fail:"Loop through the marks with a counter that starts at 0, and add 1 whenever a mark is greater than cutoff.",
-     check:`__result = count_above([50, 80, 90], 75) == 2 and count_above([75, 75], 75) == 0
-__detail = "count_above([50, 80, 90], 75) gave " + str(count_above([50, 80, 90], 75))`}
-  ],
-  hints:[
-    "Three built-ins do heavy lifting here: <code>sum()</code>, <code>len()</code>, <code>max()</code> and <code>min()</code>.",
-    "For letter_grade, write the if/elif chain from the highest band downwards — the first true condition wins.",
-    "count_above is the classic counter pattern: <code>count = 0</code>, loop, <code>if mark > cutoff: count += 1</code>, then return count."
-  ],
-  starter:`# Grade Report
-# Finish each function, then press Run, then "Check my work".
-
-def average(marks):
-    # TODO: return 0 for an empty list, else sum / count
-    pass
-
-def highest_mark(marks):
-    # TODO: return the biggest mark (0 if the list is empty)
-    pass
-
-def lowest_mark(marks):
-    # TODO: return the smallest mark (0 if the list is empty)
-    pass
-
-def letter_grade(avg):
-    # TODO: 90+ -> "A", 80+ -> "B", 70+ -> "C", 60+ -> "D", else "F"
-    pass
-
-def has_passed(marks):
-    # TODO: True when the average is 60 or more
-    pass
-
-def count_above(marks, cutoff):
-    # TODO: count how many marks are strictly above cutoff
-    pass
-
-
-if __name__ == "__main__":
-    marks = [78, 92, 85, 64, 90]
-    print("Marks:", marks)
-    print("Average:", average(marks))
-    print("Highest:", highest_mark(marks), " Lowest:", lowest_mark(marks))
-    print("Grade:", letter_grade(average(marks)))
-    print("Passed:", has_passed(marks))
-    print("Marks above 80:", count_above(marks, 80))
-`,
-  solution:`# Grade Report — one possible solution
-
-def average(marks):
-    if len(marks) == 0:
-        return 0
-    return sum(marks) / len(marks)
-
-def highest_mark(marks):
-    if len(marks) == 0:
-        return 0
-    return max(marks)
-
-def lowest_mark(marks):
-    if len(marks) == 0:
-        return 0
-    return min(marks)
-
-def letter_grade(avg):
-    if avg >= 90:
-        return "A"
-    elif avg >= 80:
-        return "B"
-    elif avg >= 70:
-        return "C"
-    elif avg >= 60:
-        return "D"
-    else:
-        return "F"
-
-def has_passed(marks):
-    return average(marks) >= 60
-
-def count_above(marks, cutoff):
-    count = 0
-    for mark in marks:
-        if mark > cutoff:
-            count += 1
-    return count
-
-
-if __name__ == "__main__":
-    marks = [78, 92, 85, 64, 90]
-    print("Marks:", marks)
-    print("Average:", average(marks))
-    print("Highest:", highest_mark(marks), " Lowest:", lowest_mark(marks))
-    print("Grade:", letter_grade(average(marks)))
-    print("Passed:", has_passed(marks))
-    print("Marks above 80:", count_above(marks, 80))
-`
-},
-{
-  slug:"shopping-cart", title:"Shopping Cart", level:"Starter", accent:"#b25a1d",
-  skills:["dictionaries","loops","totals","discounts"],
-  story:"A small school shop sells notebooks, pens and backpacks. Customers add items to a cart, and orders of 500 or more get 10% off. Build the cart logic the shop's billing counter would use.",
-  reqs:[
-    {label:"add_to_cart(cart, item, quantity) adds items — adding \"pen\" twice (2, then 1) leaves cart[\"pen\"] == 3",
-     fail:"If the item is already in the cart, add to its quantity; otherwise create it. cart.get(item, 0) helps.",
-     check:`cart = {}
-add_to_cart(cart, "pen", 2)
-add_to_cart(cart, "pen", 1)
-__result = cart == {"pen": 3}
-__detail = "cart ended up as " + str(cart)`},
-    {label:"add_to_cart ignores items the shop does not sell — adding \"rocket\" leaves the cart unchanged",
-     fail:"Check `if item not in PRICES: return cart` before changing anything.",
-     check:`cart = {}
-add_to_cart(cart, "pen", 1)
-add_to_cart(cart, "rocket", 5)
-__result = cart == {"pen": 1}
-__detail = "cart ended up as " + str(cart)`},
-    {label:"cart_total(cart) returns the total price — {\"pen\": 2, \"notebook\": 1} costs 2×20 + 60 = 100",
-     fail:"Loop over cart.items(): each line costs PRICES[item] * quantity. Add the lines up.",
-     check:`__result = cart_total({"pen": 2, "notebook": 1}) == 100 and cart_total({}) == 0
-__detail = "cart_total gave " + str(cart_total({"pen": 2, "notebook": 1}))`},
-    {label:"apply_discount(total) takes 10% off totals of 500 or more — apply_discount(500) is 450, apply_discount(400) stays 400",
-     fail:"10% off means paying 90%: total * 0.9. Only when total >= 500.",
-     check:`__result = apply_discount(500) == 450 and apply_discount(400) == 400
-__detail = "apply_discount(500) gave " + str(apply_discount(500))`},
-    {label:"item_count(cart) returns the total number of items — {\"pen\": 2, \"notebook\": 1} is 3",
-     fail:"Add up cart.values() — sum() can do it in one line.",
-     check:`__result = item_count({"pen": 2, "notebook": 1}) == 3 and item_count({}) == 0
-__detail = "item_count gave " + str(item_count({"pen": 2, "notebook": 1}))`}
-  ],
-  hints:[
-    "A cart is a dictionary: item name → quantity. <code>cart.get(item, 0)</code> gives the current quantity, or 0 if it is new.",
-    "To walk through a dictionary, use <code>for item, quantity in cart.items():</code>.",
-    "Prices live in the PRICES dictionary, so the price of an item is always <code>PRICES[item]</code>."
-  ],
-  starter:`# Shopping Cart
-# Finish each function, then press Run, then "Check my work".
-
-PRICES = {
-    "notebook": 60,
-    "pen": 20,
-    "backpack": 899,
-    "bottle": 249,
-    "calculator": 349,
-}
-
-def add_to_cart(cart, item, quantity):
-    # TODO: if item is not in PRICES, return cart unchanged
-    # TODO: otherwise add quantity to cart[item] and return cart
-    pass
-
-def cart_total(cart):
-    # TODO: add up PRICES[item] * quantity for every item
-    pass
-
-def apply_discount(total):
-    # TODO: 10% off when total is 500 or more, else return total
-    pass
-
-def item_count(cart):
-    # TODO: return the total number of items in the cart
-    pass
-
-
-if __name__ == "__main__":
-    cart = {}
-    add_to_cart(cart, "notebook", 2)
-    add_to_cart(cart, "pen", 3)
-    add_to_cart(cart, "backpack", 1)
-    print("Cart:", cart)
-    print("Items:", item_count(cart))
-    total = cart_total(cart)
-    print("Total:", total)
-    print("After discount:", apply_discount(total))
-`,
-  solution:`# Shopping Cart — one possible solution
-
-PRICES = {
-    "notebook": 60,
-    "pen": 20,
-    "backpack": 899,
-    "bottle": 249,
-    "calculator": 349,
-}
-
-def add_to_cart(cart, item, quantity):
-    if item not in PRICES:
-        return cart
-    cart[item] = cart.get(item, 0) + quantity
-    return cart
-
-def cart_total(cart):
-    total = 0
-    for item, quantity in cart.items():
-        total += PRICES[item] * quantity
-    return total
-
-def apply_discount(total):
-    if total >= 500:
-        return total * 0.9
-    return total
-
-def item_count(cart):
-    return sum(cart.values())
-
-
-if __name__ == "__main__":
-    cart = {}
-    add_to_cart(cart, "notebook", 2)
-    add_to_cart(cart, "pen", 3)
-    add_to_cart(cart, "backpack", 1)
-    print("Cart:", cart)
-    print("Items:", item_count(cart))
-    total = cart_total(cart)
-    print("Total:", total)
-    print("After discount:", apply_discount(total))
-`
-},
-{
-  slug:"password-checker", title:"Password Strength Checker", level:"Growing", accent:"#6d4fc2",
-  skills:["string methods","conditions","scoring rules","lists"],
-  story:"Every app asks for a strong password, but what makes one strong? Build a checker that scores a password out of 5 — length, uppercase, lowercase, a digit, and a special character — and tells the user exactly what to fix.",
-  reqs:[
-    {label:"strength_score(password) gives 1 point each for: 8+ characters, an uppercase letter, a lowercase letter, a digit, a special character (!@#$%^&*)",
-     fail:"Start score at 0 and add 1 per rule that passes. \"Abcdef1!\" should score 5; \"abc\" should score 1 (lowercase only).",
-     check:`__result = strength_score("Abcdef1!") == 5 and strength_score("abc") == 1 and strength_score("") == 0
-__detail = "strength_score('Abcdef1!') gave " + str(strength_score("Abcdef1!")) + ", strength_score('abc') gave " + str(strength_score("abc"))`},
-    {label:"has_digit(password) and has_upper(password) return True/False correctly",
-     fail:"Loop through the characters: ch.isdigit() and ch.isupper() answer for one character at a time.",
-     check:`__result = has_digit("abc1") == True and has_digit("abc") == False and has_upper("aBc") == True and has_upper("abc") == False
-__detail = "has_digit('abc') gave " + str(has_digit("abc"))`},
-    {label:"strength_label(score) returns \"Weak\" for 0–1, \"Medium\" for 2–3, \"Strong\" for 4–5",
-     fail:"Check the bands in order: score <= 1, then score <= 3, else Strong.",
-     check:`__result = strength_label(0) == "Weak" and strength_label(1) == "Weak" and strength_label(3) == "Medium" and strength_label(5) == "Strong"
-__detail = "strength_label(3) gave " + str(strength_label(3))`},
-    {label:"is_strong(password) returns True only when the score is 4 or more",
-     fail:"Reuse strength_score(password) and compare with 4.",
-     check:`__result = is_strong("Abcdef1!") == True and is_strong("password") == False
-__detail = "is_strong('password') gave " + str(is_strong("password"))`},
-    {label:"missing_rules(password) lists what to fix, using exactly: \"Use at least 8 characters\", \"Add an uppercase letter\", \"Add a lowercase letter\", \"Add a number\", \"Add a special character\"",
-     fail:"Build an empty list and append the matching message for every rule that fails. A perfect password returns [].",
-     check:`__result = sorted(missing_rules("abc")) == sorted(["Use at least 8 characters", "Add an uppercase letter", "Add a number", "Add a special character"]) and missing_rules("Abcdef1!") == []
-__detail = "missing_rules('abc') gave " + str(missing_rules("abc"))`}
-  ],
-  hints:[
-    "Characters know what they are: <code>ch.isdigit()</code>, <code>ch.isupper()</code>, <code>ch.islower()</code>. Loop over the password and check each one.",
-    "For special characters, <code>if ch in \"!@#$%^&*\"</code> asks whether ch is one of those symbols.",
-    "Write small helper functions (has_digit, has_upper, …) and let strength_score and missing_rules reuse them — no repeated loops."
-  ],
-  starter:`# Password Strength Checker
-# Finish each function, then press Run, then "Check my work".
-
-SPECIALS = "!@#$%^&*"
-
-def has_digit(password):
-    # TODO: True if any character is a digit
-    pass
-
-def has_upper(password):
-    # TODO: True if any character is uppercase
-    pass
-
-def has_lower(password):
-    # TODO: True if any character is lowercase
-    pass
-
-def has_special(password):
-    # TODO: True if any character is in SPECIALS
-    pass
-
-def strength_score(password):
-    # TODO: 1 point each for length 8+, upper, lower, digit, special
-    pass
-
-def strength_label(score):
-    # TODO: 0-1 "Weak", 2-3 "Medium", 4-5 "Strong"
-    pass
-
-def is_strong(password):
-    # TODO: True when the score is 4 or more
-    pass
-
-def missing_rules(password):
-    # TODO: list the exact advice messages for each failed rule
-    pass
-
-
-if __name__ == "__main__":
-    for password in ["abc", "password", "Abcdef1!", "Tr0ub4dor&3"]:
-        score = strength_score(password)
-        print(password, "->", score, strength_label(score), missing_rules(password))
-`,
-  solution:`# Password Strength Checker — one possible solution
-
-SPECIALS = "!@#$%^&*"
-
-def has_digit(password):
-    for ch in password:
-        if ch.isdigit():
-            return True
-    return False
-
-def has_upper(password):
-    for ch in password:
-        if ch.isupper():
-            return True
-    return False
-
-def has_lower(password):
-    for ch in password:
-        if ch.islower():
-            return True
-    return False
-
-def has_special(password):
-    for ch in password:
-        if ch in SPECIALS:
-            return True
-    return False
-
-def strength_score(password):
-    score = 0
-    if len(password) >= 8:
-        score += 1
-    if has_upper(password):
-        score += 1
-    if has_lower(password):
-        score += 1
-    if has_digit(password):
-        score += 1
-    if has_special(password):
-        score += 1
-    return score
-
-def strength_label(score):
-    if score <= 1:
-        return "Weak"
-    elif score <= 3:
-        return "Medium"
-    else:
-        return "Strong"
-
-def is_strong(password):
-    return strength_score(password) >= 4
-
-def missing_rules(password):
-    missing = []
-    if len(password) < 8:
-        missing.append("Use at least 8 characters")
-    if not has_upper(password):
-        missing.append("Add an uppercase letter")
-    if not has_lower(password):
-        missing.append("Add a lowercase letter")
-    if not has_digit(password):
-        missing.append("Add a number")
-    if not has_special(password):
-        missing.append("Add a special character")
-    return missing
-
-
-if __name__ == "__main__":
-    for password in ["abc", "password", "Abcdef1!", "Tr0ub4dor&3"]:
-        score = strength_score(password)
-        print(password, "->", score, strength_label(score), missing_rules(password))
-`
-},
-{
-  slug:"word-counter", title:"Word Counter", level:"Growing", accent:"#147a3d",
-  skills:["split","dictionaries","counting","max with key"],
-  story:"Writers, teachers and search engines all count words. Build a mini text analyser: how many words, how often each word appears, which word shows up most, and how many different words there are.",
-  reqs:[
-    {label:"count_words(text) returns the number of words — count_words(\"the cat sat\") is 3, count_words(\"\") is 0",
-     fail:"text.split() breaks text into a list of words; len() counts them. Empty text splits to [].",
-     check:`__result = count_words("the cat sat") == 3 and count_words("") == 0
-__detail = "count_words('the cat sat') gave " + str(count_words("the cat sat"))`},
-    {label:"word_frequencies(text) returns a dict of counts, ignoring case and punctuation — \"The cat, the CAT!\" gives {\"the\": 2, \"cat\": 2}",
-     fail:"Lowercase each word and strip punctuation from its ends: word.lower().strip(\".,!?;:\"). Then count with counts.get(word, 0) + 1.",
-     check:`__result = word_frequencies("The cat, the CAT!") == {"the": 2, "cat": 2}
-__detail = "word_frequencies gave " + str(word_frequencies("The cat, the CAT!"))`},
-    {label:"most_common_word(text) returns the word that appears most — most_common_word(\"dog cat dog bird dog\") is \"dog\", and \"\" for empty text",
-     fail:"Build frequencies first, then max(counts, key=counts.get) finds the word with the biggest count.",
-     check:`__result = most_common_word("dog cat dog bird dog") == "dog" and most_common_word("") == ""
-__detail = "most_common_word gave " + str(most_common_word("dog cat dog bird dog"))`},
-    {label:"unique_word_count(text) returns how many different words there are — \"a b a c b\" is 3",
-     fail:"The number of keys in your frequencies dictionary is exactly this. len(word_frequencies(text)).",
-     check:`__result = unique_word_count("a b a c b") == 3 and unique_word_count("") == 0
-__detail = "unique_word_count gave " + str(unique_word_count("a b a c b"))`},
-    {label:"words_longer_than(text, length) returns a list of words longer than length, in order, lowercase, without repeats",
-     fail:"Walk the cleaned words, keep a result list, and append a word only if it is long enough and not already in the list.",
-     check:`__result = words_longer_than("Python is fun and Python is powerful", 3) == ["python", "powerful"]
-__detail = "words_longer_than gave " + str(words_longer_than("Python is fun and Python is powerful", 3))`}
-  ],
-  hints:[
-    "<code>text.split()</code> turns \"the cat sat\" into [\"the\", \"cat\", \"sat\"] — most of this project is loops over that list.",
-    "Clean each word the same way everywhere: <code>word.lower().strip(\".,!?;:\")</code>. Write a tiny clean() helper and reuse it.",
-    "<code>max(counts, key=counts.get)</code> is a neat trick: it compares dictionary keys by their counts."
-  ],
-  starter:`# Word Counter
-# Finish each function, then press Run, then "Check my work".
-
-def clean(word):
-    # TODO: return the word in lowercase with punctuation stripped
-    # from both ends (.,!?;:)
-    pass
-
-def count_words(text):
-    # TODO: return how many words are in the text
-    pass
-
-def word_frequencies(text):
-    # TODO: return a dict like {"the": 2, "cat": 2}
-    pass
-
-def most_common_word(text):
-    # TODO: return the most frequent word ("" for empty text)
-    pass
-
-def unique_word_count(text):
-    # TODO: return how many different words there are
-    pass
-
-def words_longer_than(text, length):
-    # TODO: lowercase words longer than length, in order, no repeats
-    pass
-
-
-if __name__ == "__main__":
-    text = "Python is fun and Python is powerful. Python, python, PYTHON!"
-    print("Text:", text)
-    print("Words:", count_words(text))
-    print("Frequencies:", word_frequencies(text))
-    print("Most common:", most_common_word(text))
-    print("Unique words:", unique_word_count(text))
-    print("Long words:", words_longer_than(text, 3))
-`,
-  solution:`# Word Counter — one possible solution
-
-def clean(word):
-    return word.lower().strip(".,!?;:")
-
-def count_words(text):
-    return len(text.split())
-
-def word_frequencies(text):
-    counts = {}
-    for raw in text.split():
-        word = clean(raw)
-        if word:
-            counts[word] = counts.get(word, 0) + 1
-    return counts
-
-def most_common_word(text):
-    counts = word_frequencies(text)
-    if not counts:
-        return ""
-    return max(counts, key=counts.get)
-
-def unique_word_count(text):
-    return len(word_frequencies(text))
-
-def words_longer_than(text, length):
-    result = []
-    for raw in text.split():
-        word = clean(raw)
-        if len(word) > length and word not in result:
-            result.append(word)
-    return result
-
-
-if __name__ == "__main__":
-    text = "Python is fun and Python is powerful. Python, python, PYTHON!"
-    print("Text:", text)
-    print("Words:", count_words(text))
-    print("Frequencies:", word_frequencies(text))
-    print("Most common:", most_common_word(text))
-    print("Unique words:", unique_word_count(text))
-    print("Long words:", words_longer_than(text, 3))
-`
-},
-{
-  slug:"guessing-game", title:"Number Guessing Game", level:"Starter", accent:"#c62f2f",
-  skills:["comparisons","loops","counters","abs()"],
-  story:"The computer picks a secret number and the player keeps guessing: too low, too high, or spot on. Build the game's brain — feedback for each guess, counting attempts, and a message based on how quickly the player cracked it.",
-  reqs:[
-    {label:"check_guess(secret, guess) returns \"Too low\", \"Too high\" or \"Correct!\"",
-     fail:"Three cases, three returns: guess < secret, guess > secret, else correct. Mind the exact words and capital letters.",
-     check:`__result = check_guess(42, 10) == "Too low" and check_guess(42, 99) == "Too high" and check_guess(42, 42) == "Correct!"
-__detail = "check_guess(42, 10) gave " + str(check_guess(42, 10))`},
-    {label:"is_close(secret, guess) returns True when the guess is within 5 of the secret but not equal",
-     fail:"abs(secret - guess) gives the distance. Close means distance <= 5 and distance > 0.",
-     check:`__result = is_close(42, 45) == True and is_close(42, 37) == True and is_close(42, 42) == False and is_close(42, 60) == False
-__detail = "is_close(42, 45) gave " + str(is_close(42, 45))`},
-    {label:"play_game(secret, guesses) returns how many attempts the correct guess took — play_game(42, [10, 50, 42]) is 3, and -1 if never guessed",
-     fail:"Loop with enumerate(guesses, start=1) so you know the attempt number. Return it when a guess matches; return -1 after the loop.",
-     check:`__result = play_game(42, [10, 50, 42]) == 3 and play_game(42, [42]) == 1 and play_game(42, [1, 2, 3]) == -1
-__detail = "play_game(42, [10, 50, 42]) gave " + str(play_game(42, [10, 50, 42]))`},
-    {label:"score_message(attempts) returns \"Amazing!\" for 3 or fewer, \"Well done!\" for 4–6, \"Keep practicing!\" after that",
-     fail:"Same band pattern as letter grades: check <= 3 first, then <= 6, else the last message.",
-     check:`__result = score_message(2) == "Amazing!" and score_message(5) == "Well done!" and score_message(9) == "Keep practicing!"
-__detail = "score_message(5) gave " + str(score_message(5))`},
-    {label:"game_summary(secret, guesses) returns text like \"Correct in 3 attempts! Amazing!\" — or \"Out of guesses! The number was 42.\" if never guessed",
-     fail:"Call play_game first. If it returns -1, build the out-of-guesses message; otherwise combine attempts with score_message.",
-     check:`__result = game_summary(42, [10, 50, 42]) == "Correct in 3 attempts! Amazing!" and game_summary(42, [1, 2]) == "Out of guesses! The number was 42."
-__detail = "game_summary gave " + str(game_summary(42, [10, 50, 42]))`}
-  ],
-  hints:[
-    "The secret is a parameter, not random — that keeps the game testable. In Colab you can later swap in <code>random.randint(1, 100)</code> and real <code>input()</code> guesses.",
-    "<code>enumerate(guesses, start=1)</code> gives you (attempt_number, guess) pairs as you loop.",
-    "Build game_summary out of your other functions — play_game and score_message already did the hard work."
-  ],
-  starter:`# Number Guessing Game
-# Finish each function, then press Run, then "Check my work".
-# The secret is passed in as a parameter so the game is easy to test.
-
-def check_guess(secret, guess):
-    # TODO: return "Too low", "Too high" or "Correct!"
-    pass
-
-def is_close(secret, guess):
-    # TODO: True when guess is within 5 of secret but not equal
-    pass
-
-def play_game(secret, guesses):
-    # TODO: return the attempt number of the correct guess,
-    # or -1 if the secret was never guessed
-    pass
-
-def score_message(attempts):
-    # TODO: <=3 "Amazing!", 4-6 "Well done!", else "Keep practicing!"
-    pass
-
-def game_summary(secret, guesses):
-    # TODO: "Correct in X attempts! <message>" or
-    # "Out of guesses! The number was <secret>."
-    pass
-
-
-if __name__ == "__main__":
-    secret = 42
-    guesses = [25, 60, 40, 42]
-    for guess in guesses:
-        print("Guess", guess, "->", check_guess(secret, guess),
-              "(close!)" if is_close(secret, guess) else "")
-    print(game_summary(secret, guesses))
-`,
-  solution:`# Number Guessing Game — one possible solution
-
-def check_guess(secret, guess):
-    if guess < secret:
-        return "Too low"
-    elif guess > secret:
-        return "Too high"
-    else:
-        return "Correct!"
-
-def is_close(secret, guess):
-    distance = abs(secret - guess)
-    return 0 < distance <= 5
-
-def play_game(secret, guesses):
-    for attempt, guess in enumerate(guesses, start=1):
-        if guess == secret:
-            return attempt
-    return -1
-
-def score_message(attempts):
-    if attempts <= 3:
-        return "Amazing!"
-    elif attempts <= 6:
-        return "Well done!"
-    else:
-        return "Keep practicing!"
-
-def game_summary(secret, guesses):
-    attempts = play_game(secret, guesses)
-    if attempts == -1:
-        return f"Out of guesses! The number was {secret}."
-    return f"Correct in {attempts} attempts! {score_message(attempts)}"
-
-
-if __name__ == "__main__":
-    secret = 42
-    guesses = [25, 60, 40, 42]
-    for guess in guesses:
-        print("Guess", guess, "->", check_guess(secret, guess),
-              "(close!)" if is_close(secret, guess) else "")
-    print(game_summary(secret, guesses))
-`
-},
-{
-  slug:"expense-tracker", title:"Expense Tracker", level:"Growing", accent:"#0e7c66",
-  skills:["list of dicts","filtering","totals by category"],
-  story:"Pocket money disappears fast — where does it go? Build a tracker that records each expense with a category, then answers the questions that matter: total spent, spending per category, and the single biggest purchase.",
-  reqs:[
-    {label:"add_expense(expenses, item, category, amount) appends {\"item\": ..., \"category\": ..., \"amount\": ...} and returns the list",
-     fail:"Build the dictionary first, then expenses.append(...). Return expenses so calls can chain.",
-     check:`expenses = []
-add_expense(expenses, "Bus pass", "travel", 200)
-__result = expenses == [{"item": "Bus pass", "category": "travel", "amount": 200}]
-__detail = "expenses ended up as " + str(expenses)`},
-    {label:"total_spent(expenses) returns the sum of all amounts (0 for an empty list)",
-     fail:"Loop and add expense[\"amount\"], or sum(e[\"amount\"] for e in expenses).",
-     check:`data = [{"item": "A", "category": "food", "amount": 120}, {"item": "B", "category": "food", "amount": 80}]
-__result = total_spent(data) == 200 and total_spent([]) == 0
-__detail = "total_spent gave " + str(total_spent(data))`},
-    {label:"category_total(expenses, category) adds up only that category — and ignores capitalisation, so \"Food\" matches \"food\"",
-     fail:"Compare expense[\"category\"].lower() with category.lower() so capital letters never break the match.",
-     check:`data = [{"item": "A", "category": "food", "amount": 120}, {"item": "B", "category": "travel", "amount": 200}, {"item": "C", "category": "Food", "amount": 30}]
-__result = category_total(data, "food") == 150 and category_total(data, "books") == 0
-__detail = "category_total(data, 'food') gave " + str(category_total(data, "food"))`},
-    {label:"biggest_expense(expenses) returns the expense dict with the largest amount, or None for an empty list",
-     fail:"max(expenses, key=lambda e: e[\"amount\"]) picks the biggest dict. Guard the empty list first.",
-     check:`data = [{"item": "A", "category": "food", "amount": 120}, {"item": "B", "category": "travel", "amount": 200}]
-__result = biggest_expense(data) == {"item": "B", "category": "travel", "amount": 200} and biggest_expense([]) is None
-__detail = "biggest_expense gave " + str(biggest_expense(data))`},
-    {label:"categories_used(expenses) returns a sorted list of the different categories, lowercase, no repeats",
-     fail:"Collect categories in a set (sets drop repeats automatically), then sorted(...) turns it into a tidy list.",
-     check:`data = [{"item": "A", "category": "food", "amount": 1}, {"item": "B", "category": "Travel", "amount": 2}, {"item": "C", "category": "food", "amount": 3}]
-__result = categories_used(data) == ["food", "travel"]
-__detail = "categories_used gave " + str(categories_used(data))`}
-  ],
-  hints:[
-    "Each expense is a dictionary inside a list, so you read fields like <code>expense[\"amount\"]</code> inside a loop.",
-    "<code>max(expenses, key=lambda e: e[\"amount\"])</code> — the lambda tells max which field to compare.",
-    "A <code>set</code> is perfect for “different categories”: add everything, repeats vanish, then sort."
-  ],
-  starter:`# Expense Tracker
-# Finish each function, then press Run, then "Check my work".
-# An expense looks like: {"item": "Pizza", "category": "food", "amount": 350}
-
-def add_expense(expenses, item, category, amount):
-    # TODO: append the expense dict and return expenses
-    pass
-
-def total_spent(expenses):
-    # TODO: return the sum of all amounts
-    pass
-
-def category_total(expenses, category):
-    # TODO: sum amounts in that category (ignore capitalisation)
-    pass
-
-def biggest_expense(expenses):
-    # TODO: return the expense with the largest amount, or None
-    pass
-
-def categories_used(expenses):
-    # TODO: sorted list of different categories, lowercase
-    pass
-
-
-if __name__ == "__main__":
-    expenses = []
-    add_expense(expenses, "Pizza", "food", 350)
-    add_expense(expenses, "Bus pass", "travel", 200)
-    add_expense(expenses, "Notebook", "school", 120)
-    add_expense(expenses, "Juice", "food", 80)
-    print("Total spent:", total_spent(expenses))
-    print("On food:", category_total(expenses, "food"))
-    print("Biggest:", biggest_expense(expenses))
-    print("Categories:", categories_used(expenses))
-`,
-  solution:`# Expense Tracker — one possible solution
-
-def add_expense(expenses, item, category, amount):
-    expenses.append({"item": item, "category": category, "amount": amount})
-    return expenses
-
-def total_spent(expenses):
-    total = 0
-    for expense in expenses:
-        total += expense["amount"]
-    return total
-
-def category_total(expenses, category):
-    total = 0
-    for expense in expenses:
-        if expense["category"].lower() == category.lower():
-            total += expense["amount"]
-    return total
-
-def biggest_expense(expenses):
-    if not expenses:
-        return None
-    return max(expenses, key=lambda e: e["amount"])
-
-def categories_used(expenses):
-    found = set()
-    for expense in expenses:
-        found.add(expense["category"].lower())
-    return sorted(found)
-
-
-if __name__ == "__main__":
-    expenses = []
-    add_expense(expenses, "Pizza", "food", 350)
-    add_expense(expenses, "Bus pass", "travel", 200)
-    add_expense(expenses, "Notebook", "school", 120)
-    add_expense(expenses, "Juice", "food", 80)
-    print("Total spent:", total_spent(expenses))
-    print("On food:", category_total(expenses, "food"))
-    print("Biggest:", biggest_expense(expenses))
-    print("Categories:", categories_used(expenses))
-`
-},
-{
-  slug:"todo-manager", title:"To-Do List Manager", level:"Growing", accent:"#2f6fb2",
-  skills:["list of dicts","updating records","filtering"],
-  story:"Homework, practice, chores — a to-do list keeps it all straight. Build the manager behind one: add tasks, tick them off, see what is still pending, and remove tasks that no longer matter.",
-  reqs:[
-    {label:"add_task(tasks, title) appends {\"title\": title, \"done\": False} and returns the list",
-     fail:"New tasks always start not done: {\"title\": title, \"done\": False}.",
-     check:`tasks = []
-add_task(tasks, "Maths homework")
-__result = tasks == [{"title": "Maths homework", "done": False}]
-__detail = "tasks ended up as " + str(tasks)`},
-    {label:"complete_task(tasks, title) marks the matching task done and returns True — or returns False if there is no such task",
-     fail:"Loop to find the title, set task[\"done\"] = True, return True. If the loop finishes with no match, return False.",
-     check:`tasks = [{"title": "A", "done": False}, {"title": "B", "done": False}]
-found = complete_task(tasks, "A")
-missing = complete_task(tasks, "Z")
-__result = found == True and missing == False and tasks[0]["done"] == True and tasks[1]["done"] == False
-__detail = "tasks ended up as " + str(tasks)`},
-    {label:"pending_tasks(tasks) returns the titles of tasks not done yet, in order",
-     fail:"Build a new list: append task[\"title\"] only when task[\"done\"] is False.",
-     check:`tasks = [{"title": "A", "done": True}, {"title": "B", "done": False}, {"title": "C", "done": False}]
-__result = pending_tasks(tasks) == ["B", "C"]
-__detail = "pending_tasks gave " + str(pending_tasks(tasks))`},
-    {label:"completed_count(tasks) returns how many tasks are done",
-     fail:"Counter pattern again — or sum(1 for task in tasks if task[\"done\"]).",
-     check:`tasks = [{"title": "A", "done": True}, {"title": "B", "done": False}, {"title": "C", "done": True}]
-__result = completed_count(tasks) == 2 and completed_count([]) == 0
-__detail = "completed_count gave " + str(completed_count(tasks))`},
-    {label:"remove_task(tasks, title) removes the matching task and returns True — or False if it was not there",
-     fail:"Find the task dict first, then tasks.remove(task). Removing while looping causes bugs, so find, then remove.",
-     check:`tasks = [{"title": "A", "done": False}, {"title": "B", "done": True}]
-removed = remove_task(tasks, "A")
-missing = remove_task(tasks, "Z")
-__result = removed == True and missing == False and tasks == [{"title": "B", "done": True}]
-__detail = "tasks ended up as " + str(tasks)`}
-  ],
-  hints:[
-    "Every task is a dictionary: <code>{\"title\": ..., \"done\": False}</code>. Most functions are one loop over the list.",
-    "complete_task and remove_task share a shape: search, act and return True; fall through the loop and return False.",
-    "pending_tasks returns titles only — a list of strings, not the whole dictionaries."
-  ],
-  starter:`# To-Do List Manager
-# Finish each function, then press Run, then "Check my work".
-# A task looks like: {"title": "Maths homework", "done": False}
-
-def add_task(tasks, title):
-    # TODO: append {"title": title, "done": False} and return tasks
-    pass
-
-def complete_task(tasks, title):
-    # TODO: mark the matching task done; True if found, else False
-    pass
-
-def pending_tasks(tasks):
-    # TODO: return titles of tasks that are not done yet
-    pass
-
-def completed_count(tasks):
-    # TODO: return how many tasks are done
-    pass
-
-def remove_task(tasks, title):
-    # TODO: remove the matching task; True if removed, else False
-    pass
-
-
-if __name__ == "__main__":
-    tasks = []
-    add_task(tasks, "Maths homework")
-    add_task(tasks, "Python practice")
-    add_task(tasks, "Clean desk")
-    complete_task(tasks, "Maths homework")
-    print("Still to do:", pending_tasks(tasks))
-    print("Completed:", completed_count(tasks), "of", len(tasks))
-    remove_task(tasks, "Clean desk")
-    print("After removing one:", pending_tasks(tasks))
-`,
-  solution:`# To-Do List Manager — one possible solution
-
-def add_task(tasks, title):
-    tasks.append({"title": title, "done": False})
-    return tasks
-
-def complete_task(tasks, title):
-    for task in tasks:
-        if task["title"] == title:
-            task["done"] = True
-            return True
-    return False
-
-def pending_tasks(tasks):
-    result = []
-    for task in tasks:
-        if not task["done"]:
-            result.append(task["title"])
-    return result
-
-def completed_count(tasks):
-    count = 0
-    for task in tasks:
-        if task["done"]:
-            count += 1
-    return count
-
-def remove_task(tasks, title):
-    for task in tasks:
-        if task["title"] == title:
-            tasks.remove(task)
-            return True
-    return False
-
-
-if __name__ == "__main__":
-    tasks = []
-    add_task(tasks, "Maths homework")
-    add_task(tasks, "Python practice")
-    add_task(tasks, "Clean desk")
-    complete_task(tasks, "Maths homework")
-    print("Still to do:", pending_tasks(tasks))
-    print("Completed:", completed_count(tasks), "of", len(tasks))
-    remove_task(tasks, "Clean desk")
-    print("After removing one:", pending_tasks(tasks))
-`
-},
-{
-  slug:"library-finder", title:"Library Book Finder", level:"Growing", accent:"#7a4a21",
-  skills:["searching records","substring match","updating state"],
-  story:"The school library has hundreds of books and one very patient librarian. Build the finder she wishes she had: search by title or author, see what is available, and borrow a book so its status updates.",
-  reqs:[
-    {label:"find_by_title(books, text) returns books whose title contains text, ignoring capitalisation",
-     fail:"The pattern is: if text.lower() in book[\"title\"].lower(). The `in` operator checks substrings.",
-     check:`books = [{"title": "The Hobbit", "author": "Tolkien", "available": True}, {"title": "Harry Potter", "author": "Rowling", "available": True}]
-found = find_by_title(books, "hobbit")
-__result = len(found) == 1 and found[0]["title"] == "The Hobbit" and find_by_title(books, "xyz") == []
-__detail = "find_by_title(books, 'hobbit') gave " + str(found)`},
-    {label:"find_by_author(books, text) works the same way on the author field",
-     fail:"Same substring pattern, different field: book[\"author\"].",
-     check:`books = [{"title": "The Hobbit", "author": "J.R.R. Tolkien", "available": True}, {"title": "Matilda", "author": "Roald Dahl", "available": False}]
-found = find_by_author(books, "dahl")
-__result = len(found) == 1 and found[0]["title"] == "Matilda"
-__detail = "find_by_author(books, 'dahl') gave " + str(found)`},
-    {label:"available_titles(books) returns the titles of books that are available, in order",
-     fail:"Filter the list: append book[\"title\"] only when book[\"available\"] is True.",
-     check:`books = [{"title": "A", "author": "X", "available": True}, {"title": "B", "author": "Y", "available": False}, {"title": "C", "author": "Z", "available": True}]
-__result = available_titles(books) == ["A", "C"]
-__detail = "available_titles gave " + str(available_titles(books))`},
-    {label:"borrow_book(books, title) marks an available book unavailable and returns True; False if it is already out or not in the library",
-     fail:"Find the exact title first. Only borrow when book[\"available\"] is True — then flip it to False.",
-     check:`books = [{"title": "A", "author": "X", "available": True}, {"title": "B", "author": "Y", "available": False}]
-first = borrow_book(books, "A")
-again = borrow_book(books, "A")
-out = borrow_book(books, "B")
-missing = borrow_book(books, "Z")
-__result = first == True and again == False and out == False and missing == False and books[0]["available"] == False
-__detail = "borrow results: " + str([first, again, out, missing])`},
-    {label:"count_available(books) returns how many books can be borrowed right now",
-     fail:"len(available_titles(books)) already answers this — reuse your own function.",
-     check:`books = [{"title": "A", "author": "X", "available": True}, {"title": "B", "author": "Y", "available": False}]
-__result = count_available(books) == 1 and count_available([]) == 0
-__detail = "count_available gave " + str(count_available(books))`}
-  ],
-  hints:[
-    "Substring search is one line: <code>if text.lower() in book[\"title\"].lower():</code> — lowercasing both sides makes capitals irrelevant.",
-    "Search functions return a list of book dictionaries; available_titles returns just the title strings.",
-    "borrow_book changes state: after a successful borrow, the same call must fail. That flip from True to False is the whole point."
-  ],
-  starter:`# Library Book Finder
-# Finish each function, then press Run, then "Check my work".
-# A book looks like: {"title": "Matilda", "author": "Roald Dahl", "available": True}
-
-def find_by_title(books, text):
-    # TODO: books whose title contains text (ignore capitalisation)
-    pass
-
-def find_by_author(books, text):
-    # TODO: books whose author contains text (ignore capitalisation)
-    pass
-
-def available_titles(books):
-    # TODO: titles of available books, in order
-    pass
-
-def borrow_book(books, title):
-    # TODO: if that exact book is available, mark it unavailable
-    # and return True; otherwise return False
-    pass
-
-def count_available(books):
-    # TODO: how many books can be borrowed right now
-    pass
-
-
-if __name__ == "__main__":
-    books = [
-        {"title": "The Hobbit", "author": "J.R.R. Tolkien", "available": True},
-        {"title": "Matilda", "author": "Roald Dahl", "available": True},
-        {"title": "Harry Potter and the Philosopher's Stone",
-         "author": "J.K. Rowling", "available": False},
-        {"title": "Charlie and the Chocolate Factory",
-         "author": "Roald Dahl", "available": True},
+  "story": "Every student needs an ID card. The details are already stored in variables — your job is to print them as a neat card, then update the city when Meera moves and print the new city.",
+  "reqs": [
+   {
+    "label": "Print the name from the name variable — the card shows Meera",
+    "fail": "Use print(\"Name:\", name) so the value comes from the variable.",
+    "inputs": [],
+    "expect": [
+     "Meera"
     ]
-    print("Search 'dahl':", [b["title"] for b in (find_by_author(books, "dahl") or [])])
-    print("Available:", available_titles(books))
-    print("Borrow Matilda:", borrow_book(books, "Matilda"))
-    print("Borrow Matilda again:", borrow_book(books, "Matilda"))
-    print("Available now:", count_available(books))
-`,
-  solution:`# Library Book Finder — one possible solution
-
-def find_by_title(books, text):
-    result = []
-    for book in books:
-        if text.lower() in book["title"].lower():
-            result.append(book)
-    return result
-
-def find_by_author(books, text):
-    result = []
-    for book in books:
-        if text.lower() in book["author"].lower():
-            result.append(book)
-    return result
-
-def available_titles(books):
-    result = []
-    for book in books:
-        if book["available"]:
-            result.append(book["title"])
-    return result
-
-def borrow_book(books, title):
-    for book in books:
-        if book["title"] == title and book["available"]:
-            book["available"] = False
-            return True
-    return False
-
-def count_available(books):
-    return len(available_titles(books))
-
-
-if __name__ == "__main__":
-    books = [
-        {"title": "The Hobbit", "author": "J.R.R. Tolkien", "available": True},
-        {"title": "Matilda", "author": "Roald Dahl", "available": True},
-        {"title": "Harry Potter and the Philosopher's Stone",
-         "author": "J.K. Rowling", "available": False},
-        {"title": "Charlie and the Chocolate Factory",
-         "author": "Roald Dahl", "available": True},
+   },
+   {
+    "label": "Print the age and city — the card shows 16 and Pune",
+    "fail": "Add one print line for age and one for city, each with a label.",
+    "inputs": [],
+    "expect": [
+     "re:age[^\\n]*\\b16\\b",
+     "Pune"
     ]
-    print("Search 'dahl':", [b["title"] for b in (find_by_author(books, "dahl") or [])])
-    print("Available:", available_titles(books))
-    print("Borrow Matilda:", borrow_book(books, "Matilda"))
-    print("Borrow Matilda again:", borrow_book(books, "Matilda"))
-    print("Available now:", count_available(books))
-`
-},
-{
-  slug:"bank-account", title:"Simple Bank Account", level:"Challenge", accent:"#1d5c99",
-  skills:["classes","methods","guarding state"],
-  story:"Real banks never let an account go below zero by accident. Build a BankAccount class — your first taste of object-oriented Python — with deposits, withdrawals that refuse overdrafts, and a tidy statement line.",
-  reqs:[
-    {label:"BankAccount(owner, balance=0) creates an account; get_balance() returns the starting balance",
-     fail:"__init__ stores the values on self: self.owner = owner and self.balance = balance. Every method then uses self.balance.",
-     check:`account = BankAccount("Meera", 500)
-empty = BankAccount("Sam")
-__result = account.get_balance() == 500 and empty.get_balance() == 0
-__detail = "balance gave " + str(account.get_balance())`},
-    {label:"deposit(amount) adds money and returns the new balance; depositing 0 or less changes nothing",
-     fail:"Guard first: if amount > 0, add it. Always return self.balance at the end.",
-     check:`account = BankAccount("Meera", 500)
-after = account.deposit(250)
-account.deposit(-100)
-__result = after == 750 and account.get_balance() == 750
-__detail = "balance after deposits gave " + str(account.get_balance())`},
-    {label:"withdraw(amount) takes money out and returns True when there is enough balance",
-     fail:"If 0 < amount <= self.balance: subtract and return True.",
-     check:`account = BankAccount("Meera", 500)
-ok = account.withdraw(200)
-__result = ok == True and account.get_balance() == 300
-__detail = "withdraw gave " + str(ok) + ", balance " + str(account.get_balance())`},
-    {label:"withdraw refuses overdrafts: asking for more than the balance returns False and leaves the balance untouched",
-     fail:"The else branch matters: return False without touching self.balance. Banks are strict like that.",
-     check:`account = BankAccount("Meera", 300)
-ok = account.withdraw(1000)
-__result = ok == False and account.get_balance() == 300
-__detail = "withdraw(1000) gave " + str(ok) + ", balance " + str(account.get_balance())`},
-    {label:"statement() returns text like \"Meera: $750.00\" — owner, colon, money with 2 decimals",
-     fail:"An f-string again: f\"{self.owner}: ${self.balance:.2f}\".",
-     check:`account = BankAccount("Meera", 750)
-__result = account.statement() == "Meera: $750.00"
-__detail = "statement gave " + str(account.statement())`}
+   },
+   {
+    "label": "Print the school — the card shows Sunrise School",
+    "fail": "print(\"School:\", school) puts the label and value on one line.",
+    "inputs": [],
+    "expect": [
+     "Sunrise School"
+    ]
+   },
+   {
+    "label": "Use the labels Name, Age, City and School on the card",
+    "fail": "Labels make the card readable: print(\"Name:\", name) and so on for each line.",
+    "inputs": [],
+    "expect": [
+     "re:name\\s*:",
+     "re:age\\s*:",
+     "re:city\\s*:",
+     "re:school\\s*:"
+    ]
+   },
+   {
+    "label": "Change the city variable to Delhi and print a line showing the new city",
+    "fail": "A variable can be given a new value: city = \"Delhi\", then print(\"New city:\", city).",
+    "inputs": [],
+    "expect": [
+     "Delhi"
+    ]
+   }
   ],
-  hints:[
-    "A class is a blueprint; each account is an object made from it. <code>self</code> means “this particular account”.",
-    "Methods change the object's own data: <code>self.balance += amount</code> updates that account and no other.",
-    "Try making two accounts in the demo and watch them keep separate balances — that is the superpower of classes."
+  "hints": [
+   "Each line of the card is one <code>print()</code>. A label plus a comma plus the variable works: <code>print(\"Name:\", name)</code>.",
+   "Commas in print() become spaces, so you do not need to add spaces yourself.",
+   "To update a variable, assign it again: <code>city = \"Delhi\"</code> replaces the old value completely."
   ],
-  starter:`# Simple Bank Account
-# Finish the class, then press Run, then "Check my work".
-
-class BankAccount:
-    def __init__(self, owner, balance=0):
-        # TODO: store owner and balance on self
-        pass
-
-    def get_balance(self):
-        # TODO: return the current balance
-        pass
-
-    def deposit(self, amount):
-        # TODO: add amount if it is positive; return new balance
-        pass
-
-    def withdraw(self, amount):
-        # TODO: if 0 < amount <= balance, subtract and return True
-        # TODO: otherwise change nothing and return False
-        pass
-
-    def statement(self):
-        # TODO: return text like "Meera: $750.00"
-        pass
-
-
-if __name__ == "__main__":
-    account = BankAccount("Meera", 500)
-    print(account.statement())
-    account.deposit(250)
-    print("After deposit:", account.statement())
-    print("Withdraw 200:", account.withdraw(200), account.statement())
-    print("Withdraw 1000:", account.withdraw(1000), account.statement())
-`,
-  solution:`# Simple Bank Account — one possible solution
-
-class BankAccount:
-    def __init__(self, owner, balance=0):
-        self.owner = owner
-        self.balance = balance
-
-    def get_balance(self):
-        return self.balance
-
-    def deposit(self, amount):
-        if amount > 0:
-            self.balance += amount
-        return self.balance
-
-    def withdraw(self, amount):
-        if 0 < amount <= self.balance:
-            self.balance -= amount
-            return True
-        return False
-
-    def statement(self):
-        return f"{self.owner}: \${self.balance:.2f}"
-
-
-if __name__ == "__main__":
-    account = BankAccount("Meera", 500)
-    print(account.statement())
-    account.deposit(250)
-    print("After deposit:", account.statement())
-    print("Withdraw 200:", account.withdraw(200), account.statement())
-    print("Withdraw 1000:", account.withdraw(1000), account.statement())
-`
-},
-{
-  slug:"cricket-analyzer", title:"Cricket Score Analyzer", level:"Starter", accent:"#147a3d",
-  skills:["lists","run rate","indexing","projection"],
-  story:"A T20 innings is 20 overs of drama. Given the runs scored in each over, build the analyser commentators wish they had: total, run rate, the best over, and a projected final score.",
-  reqs:[
-    {label:"total_runs(overs) returns the sum of runs — total_runs([8, 12, 6]) is 26",
-     fail:"sum(overs) does it in one call.",
-     check:`__result = total_runs([8, 12, 6]) == 26 and total_runs([]) == 0
-__detail = "total_runs gave " + str(total_runs([8, 12, 6]))`},
-    {label:"run_rate(overs) returns runs per over rounded to 2 decimals — run_rate([8, 12, 6, 10]) is 9.0, and 0 for no overs",
-     fail:"Total divided by number of overs, rounded. Guard the empty list so you never divide by zero.",
-     check:`__result = run_rate([8, 12, 6, 10]) == 9.0 and run_rate([10, 7, 8]) == 8.33 and run_rate([]) == 0
-__detail = "run_rate([10, 7, 8]) gave " + str(run_rate([10, 7, 8]))`},
-    {label:"best_over(overs) returns the most runs in a single over; best_over_number(overs) returns which over it was (counting from 1)",
-     fail:"max(overs) for the runs. For the number, overs.index(best) + 1 — index counts from 0, overs count from 1.",
-     check:`__result = best_over([8, 18, 6, 12]) == 18 and best_over_number([8, 18, 6, 12]) == 2 and best_over([]) == 0 and best_over_number([]) == 0
-__detail = "best_over_number gave " + str(best_over_number([8, 18, 6, 12]))`},
-    {label:"big_overs(overs, threshold) counts overs scoring at least threshold runs — big_overs([8, 18, 6, 12], 12) is 2",
-     fail:"Counter pattern: loop, and count when over >= threshold. “At least” includes the threshold itself.",
-     check:`__result = big_overs([8, 18, 6, 12], 12) == 2 and big_overs([4, 5], 12) == 0
-__detail = "big_overs gave " + str(big_overs([8, 18, 6, 12], 12))`},
-    {label:"projected_score(overs, total_overs=20) estimates the final score: run rate × total overs, as a whole number",
-     fail:"Reuse run_rate(overs), multiply by total_overs, and round to a whole number with round(...).",
-     check:`__result = projected_score([10, 10, 10, 10]) == 200 and projected_score([8, 12], 10) == 100
-__detail = "projected_score gave " + str(projected_score([10, 10, 10, 10]))`}
+  "starter": "# My ID Card — Topic 1: First Steps\n# The details are stored in variables. Print them as a card.\n\nname = \"Meera\"\nage = 16\ncity = \"Pune\"\nschool = \"Sunrise School\"\n\nprint(\"=== STUDENT ID CARD ===\")\n# TODO: print the name, age, city and school, each with a label\n#       Example line: print(\"Name:\", name)\n\n# TODO: Meera moves to Delhi. Change the city variable,\n#       then print a line showing the new city.\n",
+  "solution": "# My ID Card — one possible solution\n\nname = \"Meera\"\nage = 16\ncity = \"Pune\"\nschool = \"Sunrise School\"\n\nprint(\"=== STUDENT ID CARD ===\")\nprint(\"Name:\", name)\nprint(\"Age:\", age)\nprint(\"City:\", city)\nprint(\"School:\", school)\n\ncity = \"Delhi\"\nprint(\"New city:\", city)\n",
+  "sampleInputs": []
+ },
+ {
+  "topic": 1,
+  "topicTitle": "First Steps",
+  "slug": "bill-splitter",
+  "title": "Bill Splitter",
+  "level": "Starter",
+  "accent": "#2f6fb2",
+  "kind": "script",
+  "skills": [
+   "Topic 1",
+   "variables",
+   "operators",
+   "print()"
   ],
-  hints:[
-    "overs is just a list of numbers — [8, 12, 6] means 8 runs in over 1, 12 in over 2, and so on.",
-    "<code>overs.index(value)</code> tells you where a value sits, counting from 0. Add 1 to speak cricket.",
-    "projected_score is run_rate in disguise: if they keep scoring at this rate for 20 overs, where do they land?"
+  "story": "Four friends share a restaurant bill of 900. Work out each person's share with variables and arithmetic, print the split, then add a dessert and split the new total too.",
+  "reqs": [
+   {
+    "label": "Print the total bill — Total: 900",
+    "fail": "print(\"Total:\", total_bill) shows the label and the stored value.",
+    "inputs": [],
+    "expect": [
+     "re:total[^\\n]*\\b900(\\.0)?\\b"
+    ]
+   },
+   {
+    "label": "Print how many people are sharing — People: 4",
+    "fail": "The people variable already holds 4; print it with a label.",
+    "inputs": [],
+    "expect": [
+     "re:people[^\\n]*\\b4\\b"
+    ]
+   },
+   {
+    "label": "Work out each share (900 shared by 4) and print Each person pays: 225",
+    "fail": "Share means divide: share = total_bill / people.",
+    "inputs": [],
+    "expect": [
+     "re:each person pays[^\\n]*\\b225(\\.0)?\\b"
+    ]
+   },
+   {
+    "label": "Add a dessert costing 100 and print the new total — New total: 1000",
+    "fail": "Update the variable: total_bill = total_bill + 100, then print it.",
+    "inputs": [],
+    "expect": [
+     "re:new total[^\\n]*\\b1000(\\.0)?\\b"
+    ]
+   },
+   {
+    "label": "Split the new total and print the new share — New share: 250",
+    "fail": "Divide the updated total_bill by people again and print the result.",
+    "inputs": [],
+    "expect": [
+     "re:new share[^\\n]*\\b250(\\.0)?\\b"
+    ]
+   }
   ],
-  starter:`# Cricket Score Analyzer
-# Finish each function, then press Run, then "Check my work".
-# overs = runs scored in each over, e.g. [8, 12, 6] is 3 overs.
-
-def total_runs(overs):
-    # TODO: return the total runs
-    pass
-
-def run_rate(overs):
-    # TODO: runs per over, rounded to 2 decimals (0 if no overs)
-    pass
-
-def best_over(overs):
-    # TODO: most runs in a single over (0 if no overs)
-    pass
-
-def best_over_number(overs):
-    # TODO: which over was the best, counting from 1 (0 if none)
-    pass
-
-def big_overs(overs, threshold):
-    # TODO: count overs scoring at least threshold runs
-    pass
-
-def projected_score(overs, total_overs=20):
-    # TODO: run rate * total overs, as a whole number
-    pass
-
-
-if __name__ == "__main__":
-    overs = [8, 12, 6, 15, 9, 18, 7, 11, 14, 10]
-    print("Overs so far:", len(overs))
-    print("Total:", total_runs(overs))
-    print("Run rate:", run_rate(overs))
-    print("Best over:", best_over(overs), "runs in over", best_over_number(overs))
-    print("Big overs (12+):", big_overs(overs, 12))
-    print("Projected 20-over score:", projected_score(overs))
-`,
-  solution:`# Cricket Score Analyzer — one possible solution
-
-def total_runs(overs):
-    return sum(overs)
-
-def run_rate(overs):
-    if len(overs) == 0:
-        return 0
-    return round(total_runs(overs) / len(overs), 2)
-
-def best_over(overs):
-    if len(overs) == 0:
-        return 0
-    return max(overs)
-
-def best_over_number(overs):
-    if len(overs) == 0:
-        return 0
-    return overs.index(best_over(overs)) + 1
-
-def big_overs(overs, threshold):
-    count = 0
-    for over in overs:
-        if over >= threshold:
-            count += 1
-    return count
-
-def projected_score(overs, total_overs=20):
-    return round(run_rate(overs) * total_overs)
-
-
-if __name__ == "__main__":
-    overs = [8, 12, 6, 15, 9, 18, 7, 11, 14, 10]
-    print("Overs so far:", len(overs))
-    print("Total:", total_runs(overs))
-    print("Run rate:", run_rate(overs))
-    print("Best over:", best_over(overs), "runs in over", best_over_number(overs))
-    print("Big overs (12+):", big_overs(overs, 12))
-    print("Projected 20-over score:", projected_score(overs))
-`
-},
-{
-  slug:"text-adventure", title:"Text Adventure Mini", level:"Challenge", accent:"#6d4fc2",
-  skills:["nested dictionaries","game state","inventory list"],
-  story:"Before graphics, games were made of words: “You are in the hall. Exits: north, east.” Build the engine of a tiny adventure — rooms connected by exits, movement that respects walls, and an inventory to carry what you find.",
-  reqs:[
-    {label:"available_exits(rooms, room) returns a sorted list of directions you can go from that room",
-     fail:"Exits live at rooms[room][\"exits\"], a dictionary. sorted(...) of its keys gives the directions.",
-     check:`__result = available_exits(ROOMS, "hall") == ["east", "north"]
-__detail = "available_exits(ROOMS, 'hall') gave " + str(available_exits(ROOMS, "hall"))`},
-    {label:"move(rooms, current_room, direction) returns the next room — or the current room if there is no exit that way (walls are real!)",
-     fail:"Look up rooms[current_room][\"exits\"].get(direction, current_room) — .get with a fallback handles walls elegantly.",
-     check:`__result = move(ROOMS, "hall", "north") == "kitchen" and move(ROOMS, "hall", "west") == "hall" and move(ROOMS, "kitchen", "south") == "hall"
-__detail = "move(ROOMS, 'hall', 'west') gave " + str(move(ROOMS, "hall", "west"))`},
-    {label:"room_item(rooms, room) returns the item in that room, or None if there is none",
-     fail:"rooms[room].get(\"item\") returns the item or None automatically — that is exactly the behaviour you want.",
-     check:`__result = room_item(ROOMS, "kitchen") == "brass key" and room_item(ROOMS, "hall") is None
-__detail = "room_item(ROOMS, 'kitchen') gave " + str(room_item(ROOMS, "kitchen"))`},
-    {label:"pick_up(inventory, item) adds the item if it is not already carried, and returns the inventory",
-     fail:"Check `if item not in inventory` before appending, so duplicates never sneak in.",
-     check:`bag = []
-pick_up(bag, "brass key")
-pick_up(bag, "brass key")
-pick_up(bag, "torch")
-__result = bag == ["brass key", "torch"]
-__detail = "inventory ended up as " + str(bag)`},
-    {label:"describe_room(rooms, room) returns text naming the room and its exits, like \"You are in the hall. Exits: east, north.\"",
-     fail:"Join the exits with \", \".join(available_exits(rooms, room)) and build the sentence with an f-string.",
-     check:`__result = describe_room(ROOMS, "hall") == "You are in the hall. Exits: east, north."
-__detail = "describe_room gave " + str(describe_room(ROOMS, "hall"))`}
+  "hints": [
+   "Sharing equally is division: <code>share = total_bill / people</code>.",
+   "Store the answer in a new variable first, then print it with a label.",
+   "To add the dessert, reuse the variable: <code>total_bill = total_bill + 100</code> reads the old value, adds 100, stores it back."
   ],
-  hints:[
-    "The map is a dictionary of dictionaries: <code>rooms[\"hall\"][\"exits\"][\"north\"]</code> is \"kitchen\". Read it inside-out.",
-    "<code>dict.get(key, fallback)</code> is your best friend here — missing exits and missing items both become gentle fallbacks instead of crashes.",
-    "In Colab, extend it: add rooms, a locked door that needs the brass key, and a while loop reading <code>input()</code> commands."
+  "starter": "# Bill Splitter — Topic 1: First Steps\n# Four friends, one bill. Split it fairly.\n\ntotal_bill = 900\npeople = 4\n\nprint(\"=== BILL SPLITTER ===\")\n# TODO: print the total bill with the label Total:\n# TODO: print the number of people with the label People:\n# TODO: work out each person's share and print it\n#       with the label: Each person pays:\n\n# TODO: a dessert costing 100 is added. Update total_bill,\n#       print New total:, then split again and print New share:\n",
+  "solution": "# Bill Splitter — one possible solution\n\ntotal_bill = 900\npeople = 4\n\nprint(\"=== BILL SPLITTER ===\")\nprint(\"Total:\", total_bill)\nprint(\"People:\", people)\nshare = total_bill / people\nprint(\"Each person pays:\", share)\n\ntotal_bill = total_bill + 100\nprint(\"New total:\", total_bill)\nnew_share = total_bill / people\nprint(\"New share:\", new_share)\n",
+  "sampleInputs": []
+ },
+ {
+  "topic": 2,
+  "topicTitle": "Numbers, Input & Strings",
+  "slug": "tip-calculator",
+  "title": "Tip Calculator",
+  "level": "Starter",
+  "accent": "#0e7c66",
+  "kind": "script",
+  "skills": [
+   "Topic 2",
+   "input()",
+   "float()",
+   "arithmetic"
   ],
-  starter:`# Text Adventure Mini
-# Finish each function, then press Run, then "Check my work".
-
-ROOMS = {
-    "hall":    {"exits": {"north": "kitchen", "east": "garden"}, "item": None},
-    "kitchen": {"exits": {"south": "hall"}, "item": "brass key"},
-    "garden":  {"exits": {"west": "hall", "north": "shed"}, "item": "torch"},
-    "shed":    {"exits": {"south": "garden"}, "item": "treasure map"},
-}
-
-def available_exits(rooms, room):
-    # TODO: sorted list of directions from this room
-    pass
-
-def move(rooms, current_room, direction):
-    # TODO: return the next room, or current_room if no exit that way
-    pass
-
-def room_item(rooms, room):
-    # TODO: return the item in the room, or None
-    pass
-
-def pick_up(inventory, item):
-    # TODO: add item if not already carried; return inventory
-    pass
-
-def describe_room(rooms, room):
-    # TODO: "You are in the hall. Exits: east, north."
-    pass
-
-
-if __name__ == "__main__":
-    room = "hall"
-    inventory = []
-    print(describe_room(ROOMS, room))
-    room = move(ROOMS, room, "north")
-    print(describe_room(ROOMS, room))
-    item = room_item(ROOMS, room)
-    if item:
-        pick_up(inventory, item)
-        print("Picked up:", item)
-    room = move(ROOMS, room, "west")
-    print("Tried to go west, still in:", room)
-    print("Inventory:", inventory)
-`,
-  solution:`# Text Adventure Mini — one possible solution
-
-ROOMS = {
-    "hall":    {"exits": {"north": "kitchen", "east": "garden"}, "item": None},
-    "kitchen": {"exits": {"south": "hall"}, "item": "brass key"},
-    "garden":  {"exits": {"west": "hall", "north": "shed"}, "item": "torch"},
-    "shed":    {"exits": {"south": "garden"}, "item": "treasure map"},
-}
-
-def available_exits(rooms, room):
-    return sorted(rooms[room]["exits"].keys())
-
-def move(rooms, current_room, direction):
-    return rooms[current_room]["exits"].get(direction, current_room)
-
-def room_item(rooms, room):
-    return rooms[room].get("item")
-
-def pick_up(inventory, item):
-    if item not in inventory:
-        inventory.append(item)
-    return inventory
-
-def describe_room(rooms, room):
-    exits = ", ".join(available_exits(rooms, room))
-    return f"You are in the {room}. Exits: {exits}."
-
-
-if __name__ == "__main__":
-    room = "hall"
-    inventory = []
-    print(describe_room(ROOMS, room))
-    room = move(ROOMS, room, "north")
-    print(describe_room(ROOMS, room))
-    item = room_item(ROOMS, room)
-    if item:
-        pick_up(inventory, item)
-        print("Picked up:", item)
-    room = move(ROOMS, room, "west")
-    print("Tried to go west, still in:", room)
-    print("Inventory:", inventory)
-`
-}
+  "story": "At a restaurant, the bill arrives and you want to leave a fair tip. Ask for the bill amount and the tip percentage, then print the tip and the final total.",
+  "reqs": [
+   {
+    "label": "Ask for the bill and tip percent; for a bill of 200 with 10% tip, print Tip: 20",
+    "fail": "Tip = bill * tip_percent / 100. Convert both inputs with float() first.",
+    "inputs": [
+     "200",
+     "10"
+    ],
+    "expect": [
+     "re:tip[^\\n]*\\b20(\\.0+)?\\b"
+    ]
+   },
+   {
+    "label": "Print the final total — bill 200 with 10% tip gives Total: 220",
+    "fail": "Total is bill + tip. Reuse the tip variable you already worked out.",
+    "inputs": [
+     "200",
+     "10"
+    ],
+    "expect": [
+     "re:total[^\\n]*\\b220(\\.0+)?\\b"
+    ]
+   },
+   {
+    "label": "It works for other values too — bill 450 with 15% tip gives Tip: 67.5",
+    "fail": "If this fails, a number is probably typed into the code instead of using the input variables.",
+    "inputs": [
+     "450",
+     "15"
+    ],
+    "expect": [
+     "re:tip[^\\n]*\\b67\\.5\\b"
+    ]
+   },
+   {
+    "label": "Bill 450 with 15% tip gives Total: 517.5",
+    "fail": "450 + 67.5 = 517.5. Check the total adds the tip, not the percent.",
+    "inputs": [
+     "450",
+     "15"
+    ],
+    "expect": [
+     "re:total[^\\n]*\\b517\\.5\\b"
+    ]
+   },
+   {
+    "label": "A 0% tip is allowed — bill 100 with 0% tip gives Total: 100",
+    "fail": "0% of anything is 0, so the total should stay exactly the bill.",
+    "inputs": [
+     "100",
+     "0"
+    ],
+    "expect": [
+     "re:total[^\\n]*\\b100(\\.0+)?\\b"
+    ]
+   }
+  ],
+  "hints": [
+   "<code>input()</code> always gives text, so convert: <code>bill = float(input(\"Bill amount: \"))</code>.",
+   "Percent means out of 100: <code>tip = bill * tip_percent / 100</code>.",
+   "Print with labels so the reader knows which number is which: <code>print(\"Tip:\", tip)</code>."
+  ],
+  "starter": "# Tip Calculator — Topic 2: Numbers, Input & Strings\n# Ask for the bill and tip percent, then print tip and total.\n# Tip: the Program inputs box already has sample answers for Run.\n\nprint(\"=== TIP CALCULATOR ===\")\n# TODO: ask for the bill amount and store it as a number\n#       bill = float(input(\"Bill amount: \"))\n# TODO: ask for the tip percent the same way\n\n# TODO: work out the tip and the total\n# TODO: print Tip: ... and Total: ...\n",
+  "solution": "# Tip Calculator — one possible solution\n\nprint(\"=== TIP CALCULATOR ===\")\nbill = float(input(\"Bill amount: \"))\ntip_percent = float(input(\"Tip percent: \"))\n\ntip = bill * tip_percent / 100\ntotal = bill + tip\n\nprint(\"Tip:\", round(tip, 2))\nprint(\"Total:\", round(total, 2))\n",
+  "sampleInputs": [
+   "200",
+   "10"
+  ]
+ },
+ {
+  "topic": 2,
+  "topicTitle": "Numbers, Input & Strings",
+  "slug": "username-maker",
+  "title": "Username Maker",
+  "level": "Starter",
+  "accent": "#0e7c66",
+  "kind": "script",
+  "skills": [
+   "Topic 2",
+   "input()",
+   "string methods",
+   "slicing",
+   "len()"
+  ],
+  "story": "A school app needs a username for every student: their full name in small letters with an underscore instead of the space. Build it from whatever name is typed in.",
+  "reqs": [
+   {
+    "label": "For the name Meera Sharma, print Username: meera_sharma",
+    "fail": "lower() makes small letters; replace(\" \", \"_\") swaps the space for an underscore.",
+    "inputs": [
+     "Meera Sharma"
+    ],
+    "expect": [
+     "meera_sharma"
+    ]
+   },
+   {
+    "label": "It works for any name — Arjun Patel becomes arjun_patel",
+    "fail": "Use the typed name variable, not a name typed into the code.",
+    "inputs": [
+     "Arjun Patel"
+    ],
+    "expect": [
+     "arjun_patel"
+    ]
+   },
+   {
+    "label": "Print the length of the username — meera_sharma has Length: 12",
+    "fail": "len(username) counts every character, including the underscore.",
+    "inputs": [
+     "Meera Sharma"
+    ],
+    "expect": [
+     "re:length[^\\n]*\\b12\\b"
+    ]
+   },
+   {
+    "label": "Print the first 3 letters of the username — for Meera Sharma that is mee",
+    "fail": "Slicing takes a piece: username[0:3] gives the first three letters.",
+    "inputs": [
+     "Meera Sharma"
+    ],
+    "expect": [
+     "re:first 3 letters[^\\n]*mee"
+    ]
+   },
+   {
+    "label": "Extra spaces around the name are removed — typing spaces around Kabir Singh still gives kabir_singh",
+    "fail": "strip() removes spaces from both ends before you build the username.",
+    "inputs": [
+     "  Kabir Singh  "
+    ],
+    "expect": [
+     "kabir_singh"
+    ]
+   }
+  ],
+  "hints": [
+   "Chain the clean-up steps: <code>name.strip()</code> first, then <code>.lower()</code>, then <code>.replace(\" \", \"_\")</code>.",
+   "Each string method returns a new string, so store the result: <code>username = name.lower().replace(\" \", \"_\")</code>.",
+   "<code>len(username)</code> counts characters and <code>username[0:3]</code> slices the first three."
+  ],
+  "starter": "# Username Maker — Topic 2: Numbers, Input & Strings\n# Turn a full name into a username like meera_sharma.\n\nname = input(\"Enter your full name: \")\n\n# TODO: remove extra spaces, make it lowercase,\n#       and replace the space with an underscore\n# TODO: print Username: ... , Length: ... ,\n#       and First 3 letters: ...\n",
+  "solution": "# Username Maker — one possible solution\n\nname = input(\"Enter your full name: \")\n\nclean_name = name.strip()\nusername = clean_name.lower().replace(\" \", \"_\")\n\nprint(\"Username:\", username)\nprint(\"Length:\", len(username))\nprint(\"First 3 letters:\", username[0:3])\n",
+  "sampleInputs": [
+   "Meera Sharma"
+  ]
+ },
+ {
+  "topic": 3,
+  "topicTitle": "Decisions: if / elif / else",
+  "slug": "grade-checker",
+  "title": "Grade Checker",
+  "level": "Growing",
+  "accent": "#b25a1d",
+  "kind": "script",
+  "skills": [
+   "Topic 3",
+   "if / elif / else",
+   "comparisons"
+  ],
+  "story": "A teacher types a student's marks and needs the letter grade instantly: A for 90+, B for 75+, C for 60+, D for 40+, otherwise F — plus a clear Pass or Fail.",
+  "reqs": [
+   {
+    "label": "Marks of 95 print Grade: A and Result: Pass",
+    "fail": "Check the highest band first: if marks >= 90.",
+    "inputs": [
+     "95"
+    ],
+    "expect": [
+     "re:grade[^\\n]*\\bA\\b",
+     "re:result[^\\n]*pass"
+    ]
+   },
+   {
+    "label": "Marks of 80 print Grade: B",
+    "fail": "80 is below 90 but at least 75, so the second branch should catch it.",
+    "inputs": [
+     "80"
+    ],
+    "expect": [
+     "re:grade[^\\n]*\\bB\\b"
+    ]
+   },
+   {
+    "label": "Marks of 65 print Grade: C",
+    "fail": "65 reaches the >= 60 branch, not the >= 75 one.",
+    "inputs": [
+     "65"
+    ],
+    "expect": [
+     "re:grade[^\\n]*\\bC\\b"
+    ]
+   },
+   {
+    "label": "Marks of exactly 40 print Grade: D and Result: Pass",
+    "fail": "Boundary marks count: use >= 40, not > 40.",
+    "inputs": [
+     "40"
+    ],
+    "expect": [
+     "re:grade[^\\n]*\\bD\\b",
+     "re:result[^\\n]*pass"
+    ]
+   },
+   {
+    "label": "Marks of 30 print Grade: F and Result: Fail",
+    "fail": "Below 40 falls into the final else for both grade and result.",
+    "inputs": [
+     "30"
+    ],
+    "expect": [
+     "re:grade[^\\n]*\\bF\\b",
+     "re:result[^\\n]*fail"
+    ]
+   }
+  ],
+  "hints": [
+   "Convert the input first: <code>marks = int(input(\"Enter marks: \"))</code> — comparisons need a number.",
+   "Order the chain from the highest band down: <code>>= 90</code>, then <code>>= 75</code>, then <code>>= 60</code>, then <code>>= 40</code>, else F.",
+   "Pass/fail is a second, separate decision: <code>if marks >= 40:</code> Pass, else Fail."
+  ],
+  "starter": "# Grade Checker — Topic 3: Decisions\n# A = 90+, B = 75+, C = 60+, D = 40+, otherwise F.\n# 40 or more is a Pass.\n\nmarks = int(input(\"Enter marks: \"))\n\n# TODO: use if / elif / else to choose the grade letter\n# TODO: decide Pass or Fail\n# TODO: print Grade: ... and Result: ...\n",
+  "solution": "# Grade Checker — one possible solution\n\nmarks = int(input(\"Enter marks: \"))\n\nif marks >= 90:\n    grade = \"A\"\nelif marks >= 75:\n    grade = \"B\"\nelif marks >= 60:\n    grade = \"C\"\nelif marks >= 40:\n    grade = \"D\"\nelse:\n    grade = \"F\"\n\nif marks >= 40:\n    result = \"Pass\"\nelse:\n    result = \"Fail\"\n\nprint(\"Grade:\", grade)\nprint(\"Result:\", result)\n",
+  "sampleInputs": [
+   "95"
+  ]
+ },
+ {
+  "topic": 3,
+  "topicTitle": "Decisions: if / elif / else",
+  "slug": "movie-ticket",
+  "title": "Movie Ticket Price",
+  "level": "Growing",
+  "accent": "#b25a1d",
+  "kind": "script",
+  "skills": [
+   "Topic 3",
+   "if / elif / else",
+   "and / or"
+  ],
+  "story": "A cinema charges 300 for adults, 150 for children under 12, and 200 for seniors aged 60 or more. On Saturday and Sunday everyone pays 50 extra. Ask the age and day, then print the ticket price.",
+  "reqs": [
+   {
+    "label": "An adult (age 30) on Monday pays Ticket price: 300",
+    "fail": "The else branch is the normal adult price.",
+    "inputs": [
+     "30",
+     "Monday"
+    ],
+    "expect": [
+     "re:ticket price[^\\n]*\\b300\\b"
+    ]
+   },
+   {
+    "label": "A child (age 8) on Monday pays Ticket price: 150",
+    "fail": "Under 12 means age < 12.",
+    "inputs": [
+     "8",
+     "Monday"
+    ],
+    "expect": [
+     "re:ticket price[^\\n]*\\b150\\b"
+    ]
+   },
+   {
+    "label": "A senior (age 65) on Wednesday pays Ticket price: 200",
+    "fail": "60 or more means age >= 60.",
+    "inputs": [
+     "65",
+     "Wednesday"
+    ],
+    "expect": [
+     "re:ticket price[^\\n]*\\b200\\b"
+    ]
+   },
+   {
+    "label": "An adult (age 30) on Saturday pays Ticket price: 350",
+    "fail": "Weekend adds 50 after the age price: check day == \"saturday\" or day == \"sunday\".",
+    "inputs": [
+     "30",
+     "Saturday"
+    ],
+    "expect": [
+     "re:ticket price[^\\n]*\\b350\\b"
+    ]
+   },
+   {
+    "label": "A child (age 8) on Sunday pays Ticket price: 200",
+    "fail": "Child price 150 plus weekend 50 makes 200 — both decisions apply.",
+    "inputs": [
+     "8",
+     "Sunday"
+    ],
+    "expect": [
+     "re:ticket price[^\\n]*\\b200\\b"
+    ]
+   }
+  ],
+  "hints": [
+   "Two decisions, one after the other: first the age price with if/elif/else, then the weekend extra.",
+   "Make the day lowercase so \"Saturday\" and \"saturday\" both match: <code>day = input(\"Day: \").lower()</code>.",
+   "<code>or</code> checks either weekend day: <code>if day == \"saturday\" or day == \"sunday\":</code> then add 50."
+  ],
+  "starter": "# Movie Ticket Price — Topic 3: Decisions\n# Adult 300, child (under 12) 150, senior (60+) 200.\n# Saturday and Sunday add 50 for everyone.\n\nage = int(input(\"Enter age: \"))\nday = input(\"Enter day: \")\n\n# TODO: choose the price from the age with if / elif / else\n# TODO: if it is Saturday or Sunday, add 50\n# TODO: print Ticket price: ...\n",
+  "solution": "# Movie Ticket Price — one possible solution\n\nage = int(input(\"Enter age: \"))\nday = input(\"Enter day: \").strip().lower()\n\nif age < 12:\n    price = 150\nelif age >= 60:\n    price = 200\nelse:\n    price = 300\n\nif day == \"saturday\" or day == \"sunday\":\n    price = price + 50\n\nprint(\"Ticket price:\", price)\n",
+  "sampleInputs": [
+   "30",
+   "Saturday"
+  ]
+ },
+ {
+  "topic": 4,
+  "topicTitle": "Loops That Make Sense",
+  "slug": "cricket-analyzer",
+  "title": "Cricket Over Analyzer",
+  "level": "Growing",
+  "accent": "#6d4fc2",
+  "kind": "script",
+  "skills": [
+   "Topic 4",
+   "for loop",
+   "accumulator",
+   "counters"
+  ],
+  "story": "Here is the ball-by-ball score of a batting innings: each number is the runs scored off one ball. Loop through the balls to find the total, the fours, the sixes, the boundaries and the dot balls.",
+  "reqs": [
+   {
+    "label": "Print the total runs — Total runs: 50",
+    "fail": "Accumulator pattern: total starts at 0 and adds each ball.",
+    "inputs": [],
+    "expect": [
+     "re:total runs[^\\n]*\\b50\\b"
+    ]
+   },
+   {
+    "label": "Count the fours and print Fours: 4",
+    "fail": "Inside the loop, if runs == 4: add 1 to the fours counter.",
+    "inputs": [],
+    "expect": [
+     "re:fours[^\\n]*\\b4\\b"
+    ]
+   },
+   {
+    "label": "Count the sixes and print Sixes: 4",
+    "fail": "elif runs == 6: add 1 to the sixes counter.",
+    "inputs": [],
+    "expect": [
+     "re:sixes[^\\n]*\\b4\\b"
+    ]
+   },
+   {
+    "label": "Print the total boundaries — Boundaries: 8",
+    "fail": "Boundaries are fours plus sixes: 4 + 4 = 8.",
+    "inputs": [],
+    "expect": [
+     "re:boundaries[^\\n]*\\b8\\b"
+    ]
+   },
+   {
+    "label": "Count the dot balls (0 runs) and print Dot balls: 2",
+    "fail": "elif runs == 0: add 1 to the dot balls counter.",
+    "inputs": [],
+    "expect": [
+     "re:dot balls[^\\n]*\\b2\\b"
+    ]
+   }
+  ],
+  "hints": [
+   "One loop can do every job: <code>for runs in balls:</code> visits each ball in turn.",
+   "Start every counter at 0 before the loop, then update them inside it.",
+   "Use if/elif inside the loop to sort each ball: 4, 6, 0, or something else."
+  ],
+  "starter": "# Cricket Over Analyzer — Topic 4: Loops\n# Each number is the runs scored off one ball.\n\nballs = [1, 4, 6, 0, 2, 4, 1, 6, 3, 4, 0, 6, 2, 1, 4, 6]\n\nprint(\"=== INNINGS ANALYZER ===\")\n# TODO: set total, fours, sixes and dot_balls to 0\n# TODO: loop through balls, adding to total and counting\n#       fours (4), sixes (6) and dot balls (0)\n# TODO: print Total runs:, Fours:, Sixes:,\n#       Boundaries: (fours + sixes) and Dot balls:\n",
+  "solution": "# Cricket Over Analyzer — one possible solution\n\nballs = [1, 4, 6, 0, 2, 4, 1, 6, 3, 4, 0, 6, 2, 1, 4, 6]\n\ntotal = 0\nfours = 0\nsixes = 0\ndot_balls = 0\n\nfor runs in balls:\n    total = total + runs\n    if runs == 4:\n        fours = fours + 1\n    elif runs == 6:\n        sixes = sixes + 1\n    elif runs == 0:\n        dot_balls = dot_balls + 1\n\nprint(\"=== INNINGS ANALYZER ===\")\nprint(\"Total runs:\", total)\nprint(\"Fours:\", fours)\nprint(\"Sixes:\", sixes)\nprint(\"Boundaries:\", fours + sixes)\nprint(\"Dot balls:\", dot_balls)\n",
+  "sampleInputs": []
+ },
+ {
+  "topic": 4,
+  "topicTitle": "Loops That Make Sense",
+  "slug": "guessing-game",
+  "title": "Number Guessing Game",
+  "level": "Growing",
+  "accent": "#6d4fc2",
+  "kind": "script",
+  "skills": [
+   "Topic 4",
+   "while loop",
+   "break",
+   "counters"
+  ],
+  "story": "The computer has picked a secret number: 42. Keep asking for guesses, say Too low or Too high after each one, and stop with a Correct message and the number of attempts when the player finds it.",
+  "reqs": [
+   {
+    "label": "Guessing 42 straight away prints Correct and Attempts: 1",
+    "fail": "Count the guess, compare it with secret, and break out of the loop when it matches.",
+    "inputs": [
+     "42"
+    ],
+    "expect": [
+     "correct",
+     "re:attempts[^\\n]*\\b1\\b"
+    ]
+   },
+   {
+    "label": "Guessing 10 then 42 prints Too low, then Correct",
+    "fail": "10 is below 42, so the hint is Too low and the loop asks again.",
+    "inputs": [
+     "10",
+     "42"
+    ],
+    "expect": [
+     "too low",
+     "correct"
+    ]
+   },
+   {
+    "label": "Guessing 90 then 42 prints Too high, then Correct",
+    "fail": "90 is above 42, so the hint is Too high.",
+    "inputs": [
+     "90",
+     "42"
+    ],
+    "expect": [
+     "too high",
+     "correct"
+    ]
+   },
+   {
+    "label": "Guesses 10, 90, 42 finish with Attempts: 3",
+    "fail": "Add 1 to attempts for every guess, including the correct one.",
+    "inputs": [
+     "10",
+     "90",
+     "42"
+    ],
+    "expect": [
+     "re:attempts[^\\n]*\\b3\\b",
+     "correct"
+    ]
+   },
+   {
+    "label": "Guesses 40, 41, 42 keep saying Too low and finish with Attempts: 3",
+    "fail": "Close guesses are still too low until the guess equals 42 exactly.",
+    "inputs": [
+     "40",
+     "41",
+     "42"
+    ],
+    "expect": [
+     "too low",
+     "re:attempts[^\\n]*\\b3\\b"
+    ]
+   }
+  ],
+  "hints": [
+   "A <code>while True:</code> loop keeps asking; <code>break</code> is the exit when the guess is right.",
+   "Convert each guess: <code>guess = int(input(\"Your guess: \"))</code> so it can be compared with secret.",
+   "Count first, then compare: <code>attempts = attempts + 1</code> at the top of every round."
+  ],
+  "starter": "# Number Guessing Game — Topic 4: Loops\n# The secret number is 42. Keep guessing until it is found.\n\nsecret = 42\nattempts = 0\n\nprint(\"I am thinking of a number. Can you guess it?\")\n# TODO: start a while True loop that:\n#       - asks for a guess with int(input(...))\n#       - adds 1 to attempts\n#       - if the guess equals secret: print Correct!\n#         and Attempts: ... then break\n#       - elif the guess is smaller: print Too low\n#       - else: print Too high\n",
+  "solution": "# Number Guessing Game — one possible solution\n\nsecret = 42\nattempts = 0\n\nprint(\"I am thinking of a number. Can you guess it?\")\n\nwhile True:\n    guess = int(input(\"Your guess: \"))\n    attempts = attempts + 1\n    if guess == secret:\n        print(\"Correct!\")\n        print(\"Attempts:\", attempts)\n        break\n    elif guess < secret:\n        print(\"Too low\")\n    else:\n        print(\"Too high\")\n",
+  "sampleInputs": [
+   "10",
+   "90",
+   "42"
+  ]
+ },
+ {
+  "topic": 5,
+  "topicTitle": "Lists, Dictionaries & Functions",
+  "slug": "shopping-cart",
+  "title": "Shopping Cart",
+  "level": "Growing",
+  "accent": "#1d7a8c",
+  "kind": "functions",
+  "skills": [
+   "Topic 5",
+   "dictionaries",
+   "def / return",
+   "loops"
+  ],
+  "story": "This is where functions begin. A school shop keeps its prices in a dictionary. Write add_item to fill a cart and cart_total to bill it — orders of 500 or more get 10% off.",
+  "reqs": [
+   {
+    "label": "add_item(cart, item, quantity) adds items — adding pen twice (2, then 1) leaves cart[\"pen\"] == 3, and it returns the cart",
+    "fail": "If the item is already in the cart, add to its quantity; cart.get(item, 0) gives the current amount or 0.",
+    "check": "cart = {}\nadd_item(cart, \"pen\", 2)\nresult = add_item(cart, \"pen\", 1)\n__result = cart == {\"pen\": 3} and result == {\"pen\": 3}\n__detail = \"cart ended up as \" + str(cart)"
+   },
+   {
+    "label": "add_item ignores items the shop does not sell — adding \"rocket\" leaves the cart unchanged",
+    "fail": "Check if item not in PRICES: return cart before changing anything.",
+    "check": "cart = {}\nadd_item(cart, \"pen\", 1)\nadd_item(cart, \"rocket\", 5)\n__result = cart == {\"pen\": 1}\n__detail = \"cart ended up as \" + str(cart)"
+   },
+   {
+    "label": "cart_total(cart) adds up price × quantity — {\"pen\": 2, \"notebook\": 1} costs 2×20 + 60 = 100",
+    "fail": "Loop over cart.items(): each line costs PRICES[item] * quantity. Add the lines up.",
+    "check": "__result = cart_total({\"pen\": 2, \"notebook\": 1}) == 100\n__detail = \"cart_total gave \" + str(cart_total({\"pen\": 2, \"notebook\": 1}))"
+   },
+   {
+    "label": "cart_total takes 10% off totals of 500 or more — a backpack (899) bills 809.1",
+    "fail": "10% off means paying 90%: total * 0.9, rounded to 2 decimals. Only when total >= 500.",
+    "check": "__result = cart_total({\"backpack\": 1}) == 809.1\n__detail = \"cart_total gave \" + str(cart_total({\"backpack\": 1}))"
+   },
+   {
+    "label": "cart_total({}) is 0, and a total of exactly 500 still gets the discount — 5 notebooks + 10 pens bills 450",
+    "fail": "An empty cart loops zero times, so total stays 0. The discount check is >= 500, so exactly 500 counts.",
+    "check": "__result = cart_total({}) == 0 and cart_total({\"notebook\": 5, \"pen\": 10}) == 450\n__detail = \"empty cart gave \" + str(cart_total({})) + \", 500 cart gave \" + str(cart_total({\"notebook\": 5, \"pen\": 10}))"
+   }
+  ],
+  "hints": [
+   "A cart is a dictionary: item name to quantity. <code>cart.get(item, 0)</code> reads the current quantity safely.",
+   "Walk a dictionary with <code>for item, quantity in cart.items():</code> and look each price up in PRICES.",
+   "Apply the discount at the end of cart_total, after the adding-up loop — not inside it."
+  ],
+  "starter": "# Shopping Cart — Topic 5: Lists, Dictionaries & Functions\n# Finish the two functions, then Run and Check my work.\n\nPRICES = {\n    \"notebook\": 60,\n    \"pen\": 20,\n    \"backpack\": 899,\n    \"bottle\": 249,\n    \"calculator\": 349,\n}\n\ndef add_item(cart, item, quantity):\n    # TODO: if item is not in PRICES, return cart unchanged\n    # TODO: otherwise add quantity to cart[item] and return cart\n    pass\n\ndef cart_total(cart):\n    # TODO: add up PRICES[item] * quantity for every item\n    # TODO: if the total is 500 or more, take 10% off\n    # TODO: return the total rounded to 2 decimals\n    pass\n\ncart = {}\nadd_item(cart, \"notebook\", 2)\nadd_item(cart, \"pen\", 3)\nadd_item(cart, \"backpack\", 1)\nprint(\"Cart:\", cart)\nprint(\"Total to pay:\", cart_total(cart))\n",
+  "solution": "# Shopping Cart — one possible solution\n\nPRICES = {\n    \"notebook\": 60,\n    \"pen\": 20,\n    \"backpack\": 899,\n    \"bottle\": 249,\n    \"calculator\": 349,\n}\n\ndef add_item(cart, item, quantity):\n    if item not in PRICES:\n        return cart\n    cart[item] = cart.get(item, 0) + quantity\n    return cart\n\ndef cart_total(cart):\n    total = 0\n    for item, quantity in cart.items():\n        total = total + PRICES[item] * quantity\n    if total >= 500:\n        total = total * 0.9\n    return round(total, 2)\n\ncart = {}\nadd_item(cart, \"notebook\", 2)\nadd_item(cart, \"pen\", 3)\nadd_item(cart, \"backpack\", 1)\nprint(\"Cart:\", cart)\nprint(\"Total to pay:\", cart_total(cart))\n",
+  "sampleInputs": []
+ },
+ {
+  "topic": 5,
+  "topicTitle": "Lists, Dictionaries & Functions",
+  "slug": "expense-tracker",
+  "title": "Expense Tracker",
+  "level": "Growing",
+  "accent": "#1d7a8c",
+  "kind": "functions",
+  "skills": [
+   "Topic 5",
+   "lists of dictionaries",
+   "def / return",
+   "loops"
+  ],
+  "story": "Expenses are stored as a list of dictionaries, each with a category and an amount. Write functions to total everything, total one category, and find the single biggest expense.",
+  "reqs": [
+   {
+    "label": "total_spent(expenses) adds every amount — food 250 + travel 100 + food 150 is 500",
+    "fail": "Loop through the list and add expense[\"amount\"] to a running total.",
+    "check": "data = [{\"category\": \"food\", \"amount\": 250}, {\"category\": \"travel\", \"amount\": 100}, {\"category\": \"food\", \"amount\": 150}]\n__result = total_spent(data) == 500\n__detail = \"total_spent gave \" + str(total_spent(data))"
+   },
+   {
+    "label": "total_spent([]) is 0 for an empty list",
+    "fail": "Start total at 0; an empty list never enters the loop, so 0 is returned.",
+    "check": "__result = total_spent([]) == 0\n__detail = \"total_spent([]) gave \" + str(total_spent([]))"
+   },
+   {
+    "label": "category_total(expenses, \"food\") adds only food — 250 + 150 = 400 from the sample data",
+    "fail": "Inside the loop, only add when expense[\"category\"] == category.",
+    "check": "data = [{\"category\": \"food\", \"amount\": 250}, {\"category\": \"travel\", \"amount\": 100}, {\"category\": \"food\", \"amount\": 150}]\n__result = category_total(data, \"food\") == 400\n__detail = \"category_total gave \" + str(category_total(data, \"food\"))"
+   },
+   {
+    "label": "category_total for a category that never appears is 0",
+    "fail": "No matches means the counter never moves from 0 — that is the answer, not an error.",
+    "check": "data = [{\"category\": \"food\", \"amount\": 250}]\n__result = category_total(data, \"travel\") == 0\n__detail = \"category_total gave \" + str(category_total(data, \"travel\"))"
+   },
+   {
+    "label": "biggest_expense(expenses) returns the expense dictionary with the largest amount",
+    "fail": "Keep a biggest variable, start with the first expense, and replace it whenever a larger amount appears.",
+    "check": "data = [{\"category\": \"food\", \"amount\": 250}, {\"category\": \"rent\", \"amount\": 5000}, {\"category\": \"travel\", \"amount\": 100}]\nbig = biggest_expense(data)\n__result = isinstance(big, dict) and big.get(\"category\") == \"rent\" and big.get(\"amount\") == 5000\n__detail = \"biggest_expense gave \" + str(big)"
+   }
+  ],
+  "hints": [
+   "Each expense is a dictionary, so <code>expense[\"amount\"]</code> and <code>expense[\"category\"]</code> read its two values.",
+   "total_spent and category_total are the same accumulator loop — category_total just adds an if inside.",
+   "For biggest_expense, compare amounts but remember the whole dictionary, so you can return it."
+  ],
+  "starter": "# Expense Tracker — Topic 5: Lists, Dictionaries & Functions\n# Finish the three functions, then Run and Check my work.\n\ndef total_spent(expenses):\n    # TODO: return the sum of every expense amount\n    pass\n\ndef category_total(expenses, category):\n    # TODO: return the sum for one category only\n    pass\n\ndef biggest_expense(expenses):\n    # TODO: return the expense dictionary with the largest amount\n    pass\n\nexpenses = [\n    {\"category\": \"food\", \"amount\": 250},\n    {\"category\": \"travel\", \"amount\": 100},\n    {\"category\": \"food\", \"amount\": 150},\n    {\"category\": \"books\", \"amount\": 400},\n]\nprint(\"Total spent:\", total_spent(expenses))\nprint(\"Food total:\", category_total(expenses, \"food\"))\nprint(\"Biggest:\", biggest_expense(expenses))\n",
+  "solution": "# Expense Tracker — one possible solution\n\ndef total_spent(expenses):\n    total = 0\n    for expense in expenses:\n        total = total + expense[\"amount\"]\n    return total\n\ndef category_total(expenses, category):\n    total = 0\n    for expense in expenses:\n        if expense[\"category\"] == category:\n            total = total + expense[\"amount\"]\n    return total\n\ndef biggest_expense(expenses):\n    biggest = expenses[0]\n    for expense in expenses:\n        if expense[\"amount\"] > biggest[\"amount\"]:\n            biggest = expense\n    return biggest\n\nexpenses = [\n    {\"category\": \"food\", \"amount\": 250},\n    {\"category\": \"travel\", \"amount\": 100},\n    {\"category\": \"food\", \"amount\": 150},\n    {\"category\": \"books\", \"amount\": 400},\n]\nprint(\"Total spent:\", total_spent(expenses))\nprint(\"Food total:\", category_total(expenses, \"food\"))\nprint(\"Biggest:\", biggest_expense(expenses))\n",
+  "sampleInputs": []
+ },
+ {
+  "topic": 6,
+  "topicTitle": "Bug Hunter: Errors & Debugging",
+  "slug": "fix-calculator",
+  "title": "Fix the Broken Calculator",
+  "level": "Challenge",
+  "accent": "#b23a48",
+  "kind": "script",
+  "skills": [
+   "Topic 6",
+   "SyntaxError",
+   "TypeError",
+   "logic bugs"
+  ],
+  "story": "Someone wrote a calculator that asks for two numbers and an operation (+, -, * or /) and prints Result: ... — but it has 4 bugs and will not run at all. Hunt them down: one syntax bug, one type bug, one logic bug, and a division-by-zero guard that does not guard. Dividing by zero should print Cannot divide by zero instead of crashing.",
+  "reqs": [
+   {
+    "label": "10 + 5 prints Result: 15",
+    "fail": "First make it run: check the end of the if line. Then check the inputs are numbers, not text.",
+    "inputs": [
+     "10",
+     "5",
+     "+"
+    ],
+    "expect": [
+     "re:result[^\\n]*\\b15(\\.0+)?\\b"
+    ]
+   },
+   {
+    "label": "10 - 5 prints Result: 5",
+    "fail": "Trace the subtraction branch by hand — is it really subtracting?",
+    "inputs": [
+     "10",
+     "5",
+     "-"
+    ],
+    "expect": [
+     "re:result[^\\n]*\\b5(\\.0+)?\\b"
+    ]
+   },
+   {
+    "label": "6 * 7 prints Result: 42",
+    "fail": "Multiplication of text repeats it instead of multiplying — the inputs must be converted with float().",
+    "inputs": [
+     "6",
+     "7",
+     "*"
+    ],
+    "expect": [
+     "re:result[^\\n]*\\b42(\\.0+)?\\b"
+    ]
+   },
+   {
+    "label": "20 / 4 prints Result: 5",
+    "fail": "Division should give 5 (5.0 is fine too).",
+    "inputs": [
+     "20",
+     "4",
+     "/"
+    ],
+    "expect": [
+     "re:result[^\\n]*\\b5(\\.0+)?\\b"
+    ]
+   },
+   {
+    "label": "10 / 0 prints Cannot divide by zero and does not crash",
+    "fail": "The guard prints the warning but the division still runs. The division must only happen in the else branch.",
+    "inputs": [
+     "10",
+     "0",
+     "/"
+    ],
+    "expect": [
+     "cannot divide by zero"
+    ]
+   }
+  ],
+  "hints": [
+   "Run it first and read the error's last line — it names the line with the syntax bug. Every if/elif line ends with a colon.",
+   "<code>input()</code> gives text. Without <code>float()</code>, + joins text and * repeats it.",
+   "Read each branch slowly: one of them does the wrong operation, and the zero guard needs an <code>else</code> so the division is skipped."
+  ],
+  "starter": "# Fix the Broken Calculator — Topic 6: Bug Hunter\n# This program has 4 bugs. Find and fix them all.\n# It should ask for two numbers and an operation (+ - * /),\n# print Result: ..., and refuse to divide by zero.\n\nnum1 = input(\"First number: \")\nnum2 = input(\"Second number: \")\noperation = input(\"Operation (+ - * /): \")\n\nif operation == \"+\"\n    result = num1 + num2\nelif operation == \"-\":\n    result = num1 + num2\nelif operation == \"*\":\n    result = num1 * num2\nelif operation == \"/\":\n    if num2 == 0:\n        print(\"Cannot divide by zero\")\n    result = num1 / num2\n\nprint(\"Result:\", result)\n",
+  "solution": "# Fix the Broken Calculator — one possible solution\n# Bugs fixed: missing colon, inputs converted with float(),\n# subtraction really subtracts, division by zero is guarded.\n\nnum1 = float(input(\"First number: \"))\nnum2 = float(input(\"Second number: \"))\noperation = input(\"Operation (+ - * /): \")\n\nif operation == \"/\" and num2 == 0:\n    print(\"Cannot divide by zero\")\nelse:\n    if operation == \"+\":\n        result = num1 + num2\n    elif operation == \"-\":\n        result = num1 - num2\n    elif operation == \"*\":\n        result = num1 * num2\n    else:\n        result = num1 / num2\n    print(\"Result:\", result)\n",
+  "sampleInputs": [
+   "10",
+   "5",
+   "+"
+  ]
+ },
+ {
+  "topic": 6,
+  "topicTitle": "Bug Hunter: Errors & Debugging",
+  "slug": "fix-grade-program",
+  "title": "Fix the Broken Grade Program",
+  "level": "Challenge",
+  "accent": "#b23a48",
+  "kind": "script",
+  "skills": [
+   "Topic 6",
+   "condition order",
+   "NameError",
+   "logic bugs"
+  ],
+  "story": "This grade program should print Grade: A/B/C/D/F (A 90+, B 75+, C 60+, D 40+, else F) and Result: Pass or Fail — but it has 4 bugs: a syntax bug, a condition-order bug, a boundary bug, and a spelling bug in a print. Fix them all.",
+  "reqs": [
+   {
+    "label": "Marks of 95 print Grade: A and Result: Pass",
+    "fail": "Start by making it run — check the end of the first if line.",
+    "inputs": [
+     "95"
+    ],
+    "expect": [
+     "re:grade[^\\n]*\\bA\\b",
+     "re:result[^\\n]*pass"
+    ]
+   },
+   {
+    "label": "Marks of 80 print Grade: B",
+    "fail": "80 never reaches the B branch. In a chain, the strictest condition must come first.",
+    "inputs": [
+     "80"
+    ],
+    "expect": [
+     "re:grade[^\\n]*\\bB\\b"
+    ]
+   },
+   {
+    "label": "Marks of 65 print Grade: C",
+    "fail": "65 is at least 60 but below 75, so C is correct once the order is fixed.",
+    "inputs": [
+     "65"
+    ],
+    "expect": [
+     "re:grade[^\\n]*\\bC\\b"
+    ]
+   },
+   {
+    "label": "Marks of exactly 40 print Grade: D and Result: Pass",
+    "fail": "40 is a pass. Compare > 40 with >= 40 at the boundary.",
+    "inputs": [
+     "40"
+    ],
+    "expect": [
+     "re:grade[^\\n]*\\bD\\b",
+     "re:result[^\\n]*pass"
+    ]
+   },
+   {
+    "label": "Marks of 30 print Grade: F and Result: Fail",
+    "fail": "The final else branches handle below-40 marks — once the print spelling is fixed.",
+    "inputs": [
+     "30"
+    ],
+    "expect": [
+     "re:grade[^\\n]*\\bF\\b",
+     "re:result[^\\n]*fail"
+    ]
+   }
+  ],
+  "hints": [
+   "Run it and read the error: a missing colon stops Python before anything else can work.",
+   "Python stops at the first true condition, so check <code>>= 75</code> before <code>>= 60</code> or B can never happen.",
+   "A NameError means a name is spelled differently in two places — compare the print line with the variable name, letter by letter."
+  ],
+  "starter": "# Fix the Broken Grade Program — Topic 6: Bug Hunter\n# This program has 4 bugs. Find and fix them all.\n# A = 90+, B = 75+, C = 60+, D = 40+, otherwise F.\n# 40 or more is a Pass.\n\nmarks = int(input(\"Enter marks: \"))\n\nif marks >= 90\n    grade = \"A\"\nelif marks >= 60:\n    grade = \"C\"\nelif marks >= 75:\n    grade = \"B\"\nelif marks >= 40:\n    grade = \"D\"\nelse:\n    grade = \"F\"\n\nif marks > 40:\n    result = \"Pass\"\nelse:\n    result = \"Fail\"\n\nprint(\"Grade:\", grade)\nprint(\"Result:\", resut)\n",
+  "solution": "# Fix the Broken Grade Program — one possible solution\n# Bugs fixed: missing colon, B checked before C,\n# >= 40 boundary, and the result spelling in the print.\n\nmarks = int(input(\"Enter marks: \"))\n\nif marks >= 90:\n    grade = \"A\"\nelif marks >= 75:\n    grade = \"B\"\nelif marks >= 60:\n    grade = \"C\"\nelif marks >= 40:\n    grade = \"D\"\nelse:\n    grade = \"F\"\n\nif marks >= 40:\n    result = \"Pass\"\nelse:\n    result = \"Fail\"\n\nprint(\"Grade:\", grade)\nprint(\"Result:\", result)\n",
+  "sampleInputs": [
+   "80"
+  ]
+ }
 ];
 
 var currentProject = null;
@@ -5073,15 +4554,15 @@ var lastCheckResults = null;
 function buildProfileKey(){
   return currentProfile ? currentProfile.student.toLowerCase() : "guest";
 }
-function buildCodeKey(slug){ return "vk_build_code_" + buildProfileKey() + "_" + slug; }
+function buildCodeKey(slug){ return "vk_build2_code_" + buildProfileKey() + "_" + slug; }
 function getBuildDone(){
-  var d = lsGet("vk_build_done_" + buildProfileKey());
+  var d = lsGet("vk_build2_done_" + buildProfileKey());
   return (d && typeof d === "object") ? d : {};
 }
 function setBuildDone(slug){
   var d = getBuildDone();
   d[slug] = true;
-  lsSet("vk_build_done_" + buildProfileKey(), d);
+  lsSet("vk_build2_done_" + buildProfileKey(), d);
 }
 function savedBuildCode(p){
   var code = lsGet(buildCodeKey(p.slug));
@@ -5093,7 +4574,16 @@ function renderBuildGrid(){
   if(!grid) return;
   var doneMap = getBuildDone();
   grid.innerHTML = "";
+  var lastTopic = 0;
   BUILD_PROJECTS.forEach(function(p, i){
+    if(p.topic !== lastTopic){
+      lastTopic = p.topic;
+      var head = document.createElement("div");
+      head.className = "build-topic-head";
+      head.innerHTML = "<h3>Topic " + p.topic + " · " + esc(p.topicTitle) + "</h3>" +
+        "<p>Matches Test 0" + p.topic + " — uses only what this topic and the earlier ones teach.</p>";
+      grid.appendChild(head);
+    }
     var card = document.createElement("article");
     card.className = "card proj-card";
     card.style.setProperty("--accent", p.accent);
@@ -5103,7 +4593,7 @@ function renderBuildGrid(){
     var badge = isDone ? '<span class="done-badge">✓ Completed</span>' : "";
     var btnLabel = isDone ? "Open again" : (hasWork ? "Continue project" : "Start project");
     card.innerHTML =
-      '<div class="card-top"><span class="card-num">PROJECT ' + (i < 9 ? "0" : "") + (i + 1) + "</span>" + badge + "</div>" +
+      '<div class="card-top"><span class="card-num">TOPIC ' + p.topic + " · PROJECT " + (i + 1) + "</span>" + badge + "</div>" +
       "<h3>" + esc(p.title) + "</h3><p>" + esc(p.story) + "</p>" +
       '<div class="chips">' + chips + "</div>" +
       '<div class="card-meta"><span class="level-label">' + esc(p.level) + "</span>" +
@@ -5116,7 +4606,6 @@ function renderBuildGrid(){
     btn.addEventListener("click", function(){ openProject(btn.getAttribute("data-project")); });
   });
 }
-
 function openBuild(){
   renderBuildGrid();
   $("buildListWrap").hidden = false;
@@ -5136,7 +4625,7 @@ function openProject(slug){
   shownHints = 0;
   lastCheckResults = null;
   $("wsTitle").textContent = p.title;
-  $("wsLevelPill").textContent = p.level + " · " + p.reqs.length + " requirements";
+  $("wsLevelPill").textContent = "Topic " + p.topic + " · " + p.topicTitle + " · " + p.level;
   $("wsDonePill").hidden = !getBuildDone()[p.slug];
   $("wsStory").textContent = p.story;
   $("wsSkills").innerHTML = p.skills.map(function(s){
@@ -5144,7 +4633,7 @@ function openProject(slug){
   }).join("");
   $("wsFileName").textContent = p.slug + ".py";
   $("colabLink").href = "https://colab.research.google.com/github/vkansal17/python-practice/blob/main/projects/" + p.slug + ".ipynb";
-  $("programInputs").value = "";
+  $("programInputs").value = (p.sampleInputs || []).join("\n");
   $("checkSummary").hidden = true;
   setConsoleDim("Press “Run my code” and whatever your program prints will appear here.");
   loadProjectCode();
@@ -5306,12 +4795,12 @@ var pyState = "idle";   /* idle | loading | ready | failed */
 var pyPromise = null;
 
 var PY_HARNESS = `
-import io, contextlib, json, traceback
+import io, contextlib, json, traceback, re, sys
 
 _TIPS = {
     "SyntaxError": "Python could not read this line. Check for a missing colon, bracket or quote.",
-    "IndentationError": "The spacing at the start of a line is off. Lines inside a function or if block need 4 spaces.",
-    "NameError": "A name is used before it exists. Check spelling, and that the variable or function is defined above.",
+    "IndentationError": "The spacing at the start of a line is off. Lines inside an if, for or while block need 4 spaces.",
+    "NameError": "A name is used before it exists. Check spelling, and that the variable is created above this line.",
     "TypeError": "Two things that do not mix were combined, like text + number. int(), float() or str() can convert.",
     "ValueError": "A value was the wrong shape, for example int('abc'). Check what is being converted.",
     "ZeroDivisionError": "Something was divided by zero. Guard that case with an if before dividing.",
@@ -5319,6 +4808,7 @@ _TIPS = {
     "KeyError": "That dictionary key does not exist. Check the spelling, or use .get(key, fallback).",
     "AttributeError": "That value does not have the method or attribute you asked for. Check the name after the dot.",
     "EOFError": "Add one answer per line in the Program inputs box, then run again.",
+    "RuntimeError": "Your program ran for a very long time, so it was stopped. Check your loops can finish — a while loop needs something inside that changes.",
 }
 
 def _friendly_error(exc):
@@ -5348,13 +4838,39 @@ def _make_input(lines):
         return value
     return fake_input
 
+def _limited_exec(code, ns):
+    count = [0]
+    def tracer(frame, event, arg):
+        if frame.f_code.co_filename == "main.py" and event == "line":
+            count[0] += 1
+            if count[0] > 200000:
+                raise RuntimeError("Program ran too long and was stopped.")
+        return tracer
+    sys.settrace(tracer)
+    try:
+        exec(compile(code, "main.py", "exec"), ns)
+    finally:
+        sys.settrace(None)
+
+def _expect_ok(expect, out):
+    if expect.startswith("re:"):
+        return re.search(expect[3:], out, re.IGNORECASE | re.MULTILINE) is not None
+    try:
+        wanted = float(expect)
+    except ValueError:
+        return expect.lower() in out.lower()
+    for found in re.findall(r"-?\d+(?:\.\d+)?", out):
+        if abs(float(found) - wanted) < 0.01:
+            return True
+    return False
+
 def _run_student(code, inputs_json):
     out = io.StringIO()
     error = None
     ns = {"__name__": "__main__", "input": _make_input(json.loads(inputs_json))}
     try:
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
-            exec(compile(code, "main.py", "exec"), ns)
+            _limited_exec(code, ns)
     except BaseException as exc:
         error = _friendly_error(exc)
     return json.dumps({"out": out.getvalue(), "error": error})
@@ -5362,15 +4878,31 @@ def _run_student(code, inputs_json):
 def _check_student(code, checks_json):
     results = []
     for check in json.loads(checks_json):
-        ns = {"__name__": "student", "input": _make_input([])}
-        try:
-            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
-                exec(compile(code, "main.py", "exec"), ns)
-                exec(compile(check, "check", "exec"), ns)
-            results.append({"ok": bool(ns.get("__result", False)),
-                            "detail": str(ns.get("__detail", "")), "error": None})
-        except BaseException as exc:
-            results.append({"ok": False, "detail": "", "error": _friendly_error(exc)})
+        if check.get("kind") == "functions":
+            ns = {"__name__": "student", "input": _make_input([])}
+            try:
+                with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                    _limited_exec(code, ns)
+                    exec(compile(check["check"], "check", "exec"), ns)
+                results.append({"ok": bool(ns.get("__result", False)),
+                                "detail": str(ns.get("__detail", "")), "error": None})
+            except BaseException as exc:
+                results.append({"ok": False, "detail": "", "error": _friendly_error(exc)})
+        else:
+            out = io.StringIO()
+            ns = {"__name__": "__main__", "input": _make_input(check.get("inputs", []))}
+            try:
+                with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+                    _limited_exec(code, ns)
+                text = out.getvalue()
+                ok = all(_expect_ok(e, text) for e in check.get("expect", []))
+                detail = ""
+                if not ok:
+                    shown = " | ".join(text.strip().splitlines())[:180]
+                    detail = "Your program printed: " + shown if shown else "Your program printed nothing."
+                results.append({"ok": ok, "detail": detail, "error": None})
+            except BaseException as exc:
+                results.append({"ok": False, "detail": "", "error": _friendly_error(exc)})
     return json.dumps(results)
 `;
 
@@ -5463,7 +4995,9 @@ $("runCodeBtn").addEventListener("click", function(){
 
 $("checkCodeBtn").addEventListener("click", function(){
   withEngine(function(py){
-    var checks = currentProject.reqs.map(function(r){ return r.check; });
+    var checks = currentProject.reqs.map(function(r){
+      return { kind: currentProject.kind, check: r.check || "", inputs: r.inputs || [], expect: r.expect || [] };
+    });
     var raw = py.globals.get("_check_student")($("codeEditor").value, JSON.stringify(checks));
     var results = JSON.parse(raw);
     lastCheckResults = results;
