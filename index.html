@@ -395,6 +395,111 @@
     .topnav{margin-left:0}
     .dash-head .btn{flex:1}
   }
+
+  /* ---------- Build: hands-on coding projects ---------- */
+  .build-shell{padding-top:34px}
+  .build-head{max-width:44rem;margin-bottom:8px}
+  .build-head h2{font-size:clamp(1.7rem,3.6vw,2.3rem);font-weight:800;letter-spacing:-.02em;margin:14px 0 10px}
+  .build-head h2 .hl{background:linear-gradient(transparent 62%,var(--yellow) 62%,var(--yellow) 94%,transparent 94%);padding:0 2px}
+  .build-head p{color:var(--muted);font-size:1.03rem;margin:0}
+  .engine-note{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:20px 0 4px;
+    background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:12px 16px;
+    font-size:.92rem;color:var(--muted)}
+  .engine-note b{color:var(--ink)}
+  .engine-dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--yellow);box-shadow:inset 0 0 0 2px var(--blue)}
+  .engine-dot.ready{background:var(--green);box-shadow:none}
+  .engine-dot.failed{background:var(--red);box-shadow:none}
+  .engine-note .btn{margin-left:auto;padding:8px 16px;min-height:40px;font-size:.9rem}
+  .build-banner{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;display:flex;gap:22px;align-items:center;flex-wrap:wrap;box-shadow:var(--shadow)}
+  .build-banner h3{font-size:1.3rem;margin-bottom:6px}
+  .build-banner p{margin:0;color:var(--muted);max-width:38rem;font-size:.96rem}
+  .build-banner .btn{margin-left:auto}
+  .proj-card .done-badge{background:var(--green-bg);color:var(--green);font-weight:700;font-size:.8rem;
+    border-radius:999px;padding:4px 11px}
+  .proj-card .level-label{font-weight:700;color:var(--ink)}
+
+  .ws-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+  .ws-grid{display:grid;grid-template-columns:minmax(300px,.85fr) minmax(0,1.35fr);gap:20px;align-items:start}
+  .ws-panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;box-shadow:var(--shadow);margin-bottom:20px}
+  .ws-panel h3{font-size:1.12rem;margin-bottom:8px}
+  .ws-panel .story{color:var(--muted);margin:0 0 6px;font-size:.98rem}
+  .ws-meta{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 4px}
+  .req-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:9px}
+  .req-list li{display:flex;gap:11px;align-items:flex-start;background:var(--surface2);
+    border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:.95rem}
+  .req-list .req-mark{flex:none;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;
+    font-weight:800;font-size:.82rem;background:var(--surface);border:2px solid var(--line);color:var(--muted);margin-top:1px}
+  .req-list li.pass{border-color:var(--green);background:var(--green-bg)}
+  .req-list li.pass .req-mark{background:var(--green);border-color:var(--green);color:#fff}
+  .req-list li.fail{border-color:var(--red)}
+  .req-list li.fail .req-mark{background:var(--red);border-color:var(--red);color:#fff}
+  .req-list .req-detail{display:block;color:var(--muted);font-size:.87rem;margin-top:3px}
+  .req-list li.fail .req-detail{color:var(--red)}
+  .hint-list{display:grid;gap:10px;margin-top:12px}
+  .hint-item{background:var(--surface2);border:1px dashed var(--line);border-radius:12px;
+    padding:12px 15px;font-size:.94rem;color:var(--muted)}
+  .hint-item b{color:var(--ink)}
+  .hint-item code{font-family:"JetBrains Mono",monospace;font-size:.88em;background:var(--surface);
+    border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--ink)}
+
+  .editor-panel{background:var(--code-bg);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);
+    box-shadow:var(--shadow);overflow:hidden;margin-bottom:20px}
+  .editor-head{display:flex;align-items:center;gap:7px;padding:10px 14px;flex-wrap:wrap;
+    border-bottom:1px solid rgba(255,255,255,.09)}
+  .editor-head i{width:11px;height:11px;border-radius:50%;display:block;flex:none}
+  .editor-head .r{background:#ff5f57}.editor-head .y{background:#febc2e}.editor-head .g{background:#28c840}
+  .editor-head .fname{margin-left:6px;color:#8fa8c4;font-family:"JetBrains Mono",monospace;font-size:.8rem}
+  .editor-head .save-state{color:#7d93ad;font-size:.8rem;margin-left:4px}
+  .editor-tools{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+  .tool-btn{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#dbe7f5;
+    font-weight:700;font-size:.85rem;border-radius:9px;padding:8px 13px;min-height:38px}
+  .tool-btn:hover{background:rgba(255,255,255,.14)}
+  .editor-body{display:flex;align-items:stretch}
+  .gutter{flex:none;width:46px;padding:16px 10px 16px 0;text-align:right;overflow:hidden;
+    font-family:"JetBrains Mono",monospace;font-size:.88rem;line-height:1.65;color:#5b7290;
+    border-right:1px solid rgba(255,255,255,.08);user-select:none;white-space:pre}
+  .code-editor{flex:1;min-width:0;height:460px;min-height:300px;resize:vertical;border:0;outline:none;
+    background:transparent;color:var(--code-ink);padding:16px 18px;
+    font-family:"JetBrains Mono",monospace;font-size:.92rem;line-height:1.65;tab-size:4;
+    white-space:pre;overflow:auto}
+  .code-editor:focus{background:rgba(255,255,255,.025)}
+  .inputs-row{padding:14px 16px 4px;border-top:1px solid rgba(255,255,255,.09)}
+  .inputs-row label{display:block;color:#b9cbdf;font-weight:700;font-size:.88rem;margin-bottom:7px}
+  .inputs-row label span{color:#7d93ad;font-weight:500}
+  .inputs-box{width:100%;min-height:58px;resize:vertical;border:1px solid rgba(255,255,255,.16);
+    border-radius:10px;background:rgba(255,255,255,.05);color:var(--code-ink);padding:10px 13px;
+    font-family:"JetBrains Mono",monospace;font-size:.9rem;line-height:1.55}
+  .inputs-box:focus{outline:2px solid var(--blue);outline-offset:1px}
+  .run-row{display:flex;gap:11px;flex-wrap:wrap;padding:14px 16px 16px}
+  .run-row .btn{flex:1;min-width:150px}
+  .console{border-top:1px solid rgba(255,255,255,.09);padding:14px 16px 16px}
+  .console h4{margin:0 0 9px;color:#8fa8c4;font-family:"JetBrains Mono",monospace;
+    font-size:.78rem;letter-spacing:.09em;text-transform:uppercase}
+  .console pre{margin:0;min-height:64px;max-height:300px;overflow:auto;white-space:pre-wrap;word-break:break-word;
+    font-family:"JetBrains Mono",monospace;font-size:.9rem;line-height:1.65;color:#dbe7f5}
+  .console pre .err{color:#ff9d9d}
+  .console pre .dim{color:#7d93ad}
+  .check-summary{border-radius:13px;padding:14px 17px;font-size:.97rem;margin-bottom:20px;
+    border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow)}
+  .check-summary.all-pass{background:var(--green-bg);border-color:var(--green)}
+  .check-summary b{font-family:"Sora",sans-serif}
+  .colab-box{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .colab-box p{margin:0;color:var(--muted);font-size:.92rem;flex:1;min-width:220px}
+  .colab-box .btn{text-decoration:none}
+  @media (max-width:960px){
+    .ws-grid{grid-template-columns:1fr}
+    .code-editor{height:380px;min-height:280px}
+  }
+  @media (max-width:600px){
+    .build-banner .btn{margin-left:0;width:100%}
+    .ws-panel{padding:18px 16px}
+    .gutter{width:38px}
+    .code-editor{padding:14px 12px;font-size:.86rem}
+    .run-row .btn{min-width:0}
+    .colab-box .btn{width:100%}
+  }
 </style>
 </head>
 <body>
@@ -402,10 +507,11 @@
   <header class="topbar" id="topbar">
     <div class="brand">
       <span class="brand-mark">&lt;/&gt;</span>
-      <span>Learn Python from Vikas Kansal<small>Practice tests with hints, reasoning &amp; progress tracking</small></span>
+      <span>Learn Python from Vikas Kansal<small>Practice tests, hands-on coding projects &amp; progress tracking</small></span>
     </div>
     <nav class="topnav" aria-label="Main">
       <button class="navtab" id="navPractice" aria-pressed="true">Practice</button>
+      <button class="navtab" id="navBuild" aria-pressed="false">Build</button>
       <button class="navtab" id="navDashboard" aria-pressed="false">Dashboard</button>
       <button class="profile-chip" id="profileChip">Choose profile</button>
     </nav>
@@ -464,6 +570,17 @@
       </div>
       <button class="btn btn-yellow" id="examBtn">
         Start simulation
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </section>
+
+    <section class="build-banner">
+      <div>
+        <h3>Build — write real code, not just answers</h3>
+        <p>12 hands-on projects, from a tip calculator to a mini text adventure. Each one gives you starter code in an editor right on this page, a Run button, gentle checks for every requirement, and a link to continue in Google Colab. Separate from the tests — no scores, just building.</p>
+      </div>
+      <button class="btn btn-primary" id="homeBuildBtn">
+        Open Build projects
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </button>
     </section>
@@ -559,6 +676,115 @@
       <p>Tap a question to see the reasoning again. The ones you missed are worth a second look — that is where the marks hide next time.</p>
     </div>
     <div id="reviewList"></div>
+  </main>
+
+  <!-- ============ BUILD: hands-on coding projects ============ -->
+  <main id="buildView" class="build-shell" hidden>
+    <div id="buildListWrap">
+      <section class="build-head">
+        <span class="eyebrow"><span class="dot"></span> 12 projects · real code · run it right here</span>
+        <h2>Build something <span class="hl">real.</span></h2>
+        <p>Tests check what you recognise; projects check what you can create. Pick a project, finish the starter code in the editor, press Run to see it work, then use “Check my work” to tick off each requirement. Your code saves on this device as you type, and every project can also open in Google Colab.</p>
+      </section>
+      <p class="engine-note" id="engineNote" aria-live="polite">
+        <span class="engine-dot" id="engineDot"></span>
+        <span id="engineText"><b>Python engine:</b> loads when you open this tab — it lets your code run inside this page.</span>
+        <button class="btn btn-ghost" id="engineRetryBtn" hidden>Try loading again</button>
+      </p>
+      <div class="section-head">
+        <h2>Choose a project</h2>
+        <p>Start with a Starter project. A green tick means every check passed — you can still reopen it and keep improving the code.</p>
+      </div>
+      <section class="grid" id="buildGrid" aria-label="Coding projects"></section>
+      <p class="foot-note">Projects are practice, not tests — they don't change your test scores or the dashboard.</p>
+    </div>
+
+    <div id="buildWorkspace" hidden>
+      <div class="ws-top">
+        <button class="back-btn" id="buildBackBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+          All projects
+        </button>
+        <span class="quiz-title" id="wsTitle"></span>
+        <div class="quiz-pills">
+          <span class="pill" id="wsLevelPill"></span>
+          <span class="pill" id="wsDonePill" hidden>✓ All checks passed</span>
+        </div>
+      </div>
+
+      <div class="ws-grid">
+        <div>
+          <section class="ws-panel">
+            <h3>The job</h3>
+            <p class="story" id="wsStory"></p>
+            <div class="ws-meta" id="wsSkills"></div>
+            <h3 style="margin-top:20px">Requirements</h3>
+            <p class="story">“Check my work” tests each of these with real values and ticks them off one by one.</p>
+            <ul class="req-list" id="wsReqs"></ul>
+          </section>
+
+          <section class="ws-panel">
+            <h3>Stuck? Take a hint</h3>
+            <p class="story">Hints reveal one at a time — try the smallest nudge first.</p>
+            <div class="hint-list" id="wsHints"></div>
+            <div class="picker-actions">
+              <button class="btn btn-ghost" id="hintNextBtn">Show a hint</button>
+              <button class="btn btn-ghost" id="solutionBtn">Show one possible solution</button>
+            </div>
+          </section>
+
+          <section class="ws-panel">
+            <h3>Continue in Google Colab</h3>
+            <div class="colab-box">
+              <p>Opens a copy in Colab — needs a Google account. Your in-page code stays here. Tip: use “Copy code” in the editor first if you want to paste your version into the notebook.</p>
+              <a class="btn btn-yellow" id="colabLink" href="https://colab.research.google.com/" target="_blank" rel="noopener">
+                Open in Google Colab
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+              </a>
+            </div>
+          </section>
+        </div>
+
+        <div>
+          <section class="editor-panel" aria-label="Code editor">
+            <div class="editor-head">
+              <i class="r"></i><i class="y"></i><i class="g"></i>
+              <span class="fname" id="wsFileName">main.py</span>
+              <span class="save-state" id="wsSaveState"></span>
+              <div class="editor-tools">
+                <button class="tool-btn" id="copyCodeBtn" type="button">Copy code</button>
+                <button class="tool-btn" id="resetCodeBtn" type="button">Reset to starter</button>
+              </div>
+            </div>
+            <div class="editor-body">
+              <div class="gutter" id="editorGutter" aria-hidden="true">1</div>
+              <textarea class="code-editor" id="codeEditor" spellcheck="false" autocomplete="off"
+                        autocapitalize="off" aria-label="Python code editor"></textarea>
+            </div>
+            <div class="inputs-row">
+              <label for="programInputs">Program inputs <span>— if your code uses input(), type one answer per line here; they are fed in order when you press Run.</span></label>
+              <textarea class="inputs-box" id="programInputs" spellcheck="false"
+                        placeholder="Example:&#10;Meera&#10;92"></textarea>
+            </div>
+            <div class="run-row">
+              <button class="btn btn-yellow" id="runCodeBtn">
+                <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M7 4.5v15l13-7.5z"/></svg>
+                Run my code
+              </button>
+              <button class="btn btn-primary" id="checkCodeBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>
+                Check my work
+              </button>
+            </div>
+            <div class="console">
+              <h4>Output</h4>
+              <pre id="consoleOut" aria-live="polite"><span class="dim">Press “Run my code” and whatever your program prints will appear here.</span></pre>
+            </div>
+          </section>
+          <div class="check-summary" id="checkSummary" hidden aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
   </main>
 
   <!-- ============ DASHBOARD ============ -->
@@ -2420,6 +2646,7 @@ $("profilePinForm").addEventListener("submit", function(e){
   dashMistakeStudent = pickerStudent;
   updateProfileUI();
   renderHome();
+  if(typeof onProfileChangedForBuild === "function") onProfileChangedForBuild();
   closeProfilePicker();
   flushQueue();
   if(pendingStart){ var go = pendingStart; pendingStart = null; go(); }
@@ -2964,9 +3191,12 @@ function show(view){
   $("homeView").hidden = view !== "home";
   $("quizView").hidden = view !== "quiz";
   $("resultView").hidden = view !== "result";
+  $("buildView").hidden = view !== "build";
   $("dashboardView").hidden = view !== "dashboard";
   $("topbar").hidden = view === "quiz";
-  $("navPractice").setAttribute("aria-pressed", view !== "dashboard" ? "true" : "false");
+  $("navPractice").setAttribute("aria-pressed",
+    (view === "home" || view === "quiz" || view === "result") ? "true" : "false");
+  $("navBuild").setAttribute("aria-pressed", view === "build" ? "true" : "false");
   $("navDashboard").setAttribute("aria-pressed", view === "dashboard" ? "true" : "false");
   window.scrollTo(0,0);
 }
@@ -3414,6 +3644,1856 @@ function startExam(){
   startTest({ id:"exam", title:"Exam Simulation", questions: shuffle(picks) }, "test");
 }
 $("examBtn").addEventListener("click", startExam);
+
+/* ================= Build: hands-on coding projects =================
+   Separate from the tests: no scores are recorded and nothing is sent to
+   the progress sheet. Code runs in the browser via Pyodide, loaded lazily
+   the first time the Build tab opens. Work is saved per profile on-device. */
+var BUILD_PROJECTS = [
+{
+  slug:"tip-calculator", title:"Tip Calculator", level:"Starter", accent:"#2f6fb2",
+  skills:["functions","maths","rounding","formatting money"],
+  story:"You are at a restaurant with friends. The bill arrives, everyone wants to leave a fair tip, and then split the total evenly. Build the little calculator that does the maths so nobody has to argue over the last rupee or dollar.",
+  reqs:[
+    {label:"calculate_tip(bill, tip_percent) returns the tip amount — calculate_tip(200, 10) is 20.0",
+     fail:"Tip = bill × tip_percent ÷ 100. Try calculate_tip(200, 10) in your head first: 10% of 200 is 20.",
+     check:`__result = calculate_tip(200, 10) == 20.0 and calculate_tip(450, 15) == 67.5
+__detail = "calculate_tip(200, 10) gave " + str(calculate_tip(200, 10)) + ", calculate_tip(450, 15) gave " + str(calculate_tip(450, 15))`},
+    {label:"total_with_tip(bill, tip_percent) returns bill + tip — total_with_tip(200, 10) is 220.0",
+     fail:"Reuse your own calculate_tip inside total_with_tip instead of redoing the maths.",
+     check:`__result = total_with_tip(200, 10) == 220.0 and total_with_tip(100, 0) == 100
+__detail = "total_with_tip(200, 10) gave " + str(total_with_tip(200, 10))`},
+    {label:"split_bill(total, people) returns each person's share, rounded to 2 decimals — split_bill(550, 4) is 137.5",
+     fail:"Divide, then round(..., 2). split_bill(100, 3) should give 33.33, not 33.333333.",
+     check:`__result = split_bill(550, 4) == 137.5 and split_bill(100, 3) == 33.33
+__detail = "split_bill(100, 3) gave " + str(split_bill(100, 3))`},
+    {label:"split_bill protects against 0 people — split_bill(300, 0) returns 300 instead of crashing",
+     fail:"Check people first: if people is 0 or less, just return the total. Dividing by zero crashes Python.",
+     check:`__result = split_bill(300, 0) == 300
+__detail = "split_bill(300, 0) gave " + str(split_bill(300, 0))`},
+    {label:"format_money(amount) returns text like \"$12.50\" — always with exactly 2 decimal places",
+     fail:"An f-string can force 2 decimals: f\"${amount:.2f}\" — the :.2f part is the magic.",
+     check:`__result = format_money(12.5) == "$12.50" and format_money(100) == "$100.00"
+__detail = "format_money(12.5) gave " + str(format_money(12.5))`}
+  ],
+  hints:[
+    "Percent means “out of 100”, so a tip is <code>bill * tip_percent / 100</code>.",
+    "Money should not have endless decimals. Wrap answers in <code>round(value, 2)</code>.",
+    "For formatting, try <code>f\"${amount:.2f}\"</code> — run it with 12.5 and with 100 to see both become tidy money text."
+  ],
+  starter:`# Tip Calculator
+# Finish each function, then press Run, then "Check my work".
+
+def calculate_tip(bill, tip_percent):
+    # TODO: return the tip amount (bill * tip_percent / 100), rounded to 2 decimals
+    pass
+
+def total_with_tip(bill, tip_percent):
+    # TODO: return bill + tip (reuse calculate_tip!)
+    pass
+
+def split_bill(total, people):
+    # TODO: if people is 0 or less, return total
+    # TODO: otherwise return total / people, rounded to 2 decimals
+    pass
+
+def format_money(amount):
+    # TODO: return text like "$12.50" (always 2 decimal places)
+    pass
+
+
+if __name__ == "__main__":
+    bill = 850
+    tip_percent = 10
+    people = 4
+    total = total_with_tip(bill, tip_percent)
+    print("Bill:", format_money(bill))
+    print("Tip:", format_money(calculate_tip(bill, tip_percent)))
+    print("Total:", format_money(total))
+    print("Each person pays:", format_money(split_bill(total, people)))
+`,
+  solution:`# Tip Calculator — one possible solution
+
+def calculate_tip(bill, tip_percent):
+    return round(bill * tip_percent / 100, 2)
+
+def total_with_tip(bill, tip_percent):
+    return round(bill + calculate_tip(bill, tip_percent), 2)
+
+def split_bill(total, people):
+    if people <= 0:
+        return total
+    return round(total / people, 2)
+
+def format_money(amount):
+    return f"\${amount:.2f}"
+
+
+if __name__ == "__main__":
+    bill = 850
+    tip_percent = 10
+    people = 4
+    total = total_with_tip(bill, tip_percent)
+    print("Bill:", format_money(bill))
+    print("Tip:", format_money(calculate_tip(bill, tip_percent)))
+    print("Total:", format_money(total))
+    print("Each person pays:", format_money(split_bill(total, people)))
+`
+},
+{
+  slug:"grade-report", title:"Grade Report", level:"Starter", accent:"#0e7c66",
+  skills:["lists","average","max / min","if / elif"],
+  story:"A teacher has a list of marks for a student and wants a quick report: the average, the best and worst marks, a letter grade, and whether the student passed. You are building that report card brain.",
+  reqs:[
+    {label:"average(marks) returns the mean — average([80, 90, 100]) is 90.0, and average([]) is 0",
+     fail:"sum(marks) / len(marks) does the job — but guard the empty list first so you never divide by zero.",
+     check:`__result = average([80, 90, 100]) == 90.0 and average([]) == 0
+__detail = "average([80, 90, 100]) gave " + str(average([80, 90, 100]))`},
+    {label:"highest_mark(marks) and lowest_mark(marks) return the biggest and smallest marks (0 for an empty list)",
+     fail:"Python has max() and min() built in — your job is just the empty-list guard.",
+     check:`__result = highest_mark([72, 95, 60]) == 95 and lowest_mark([72, 95, 60]) == 60 and highest_mark([]) == 0 and lowest_mark([]) == 0
+__detail = "highest gave " + str(highest_mark([72, 95, 60])) + ", lowest gave " + str(lowest_mark([72, 95, 60]))`},
+    {label:"letter_grade(avg) returns \"A\" for 90+, \"B\" for 80+, \"C\" for 70+, \"D\" for 60+, otherwise \"F\"",
+     fail:"Order matters: check >= 90 first, then >= 80, and so on down. If you check >= 60 first, everyone gets a D.",
+     check:`__result = letter_grade(95) == "A" and letter_grade(90) == "A" and letter_grade(89) == "B" and letter_grade(75) == "C" and letter_grade(60) == "D" and letter_grade(59) == "F"
+__detail = "letter_grade(89) gave " + str(letter_grade(89)) + ", letter_grade(59) gave " + str(letter_grade(59))`},
+    {label:"has_passed(marks) returns True when the average is 60 or more, otherwise False",
+     fail:"Reuse average(marks) and compare it with 60. Return the comparison itself — it is already True or False.",
+     check:`__result = has_passed([70, 80, 90]) == True and has_passed([40, 50]) == False
+__detail = "has_passed([40, 50]) gave " + str(has_passed([40, 50]))`},
+    {label:"count_above(marks, cutoff) counts marks strictly above the cutoff — count_above([50, 80, 90], 75) is 2",
+     fail:"Loop through the marks with a counter that starts at 0, and add 1 whenever a mark is greater than cutoff.",
+     check:`__result = count_above([50, 80, 90], 75) == 2 and count_above([75, 75], 75) == 0
+__detail = "count_above([50, 80, 90], 75) gave " + str(count_above([50, 80, 90], 75))`}
+  ],
+  hints:[
+    "Three built-ins do heavy lifting here: <code>sum()</code>, <code>len()</code>, <code>max()</code> and <code>min()</code>.",
+    "For letter_grade, write the if/elif chain from the highest band downwards — the first true condition wins.",
+    "count_above is the classic counter pattern: <code>count = 0</code>, loop, <code>if mark > cutoff: count += 1</code>, then return count."
+  ],
+  starter:`# Grade Report
+# Finish each function, then press Run, then "Check my work".
+
+def average(marks):
+    # TODO: return 0 for an empty list, else sum / count
+    pass
+
+def highest_mark(marks):
+    # TODO: return the biggest mark (0 if the list is empty)
+    pass
+
+def lowest_mark(marks):
+    # TODO: return the smallest mark (0 if the list is empty)
+    pass
+
+def letter_grade(avg):
+    # TODO: 90+ -> "A", 80+ -> "B", 70+ -> "C", 60+ -> "D", else "F"
+    pass
+
+def has_passed(marks):
+    # TODO: True when the average is 60 or more
+    pass
+
+def count_above(marks, cutoff):
+    # TODO: count how many marks are strictly above cutoff
+    pass
+
+
+if __name__ == "__main__":
+    marks = [78, 92, 85, 64, 90]
+    print("Marks:", marks)
+    print("Average:", average(marks))
+    print("Highest:", highest_mark(marks), " Lowest:", lowest_mark(marks))
+    print("Grade:", letter_grade(average(marks)))
+    print("Passed:", has_passed(marks))
+    print("Marks above 80:", count_above(marks, 80))
+`,
+  solution:`# Grade Report — one possible solution
+
+def average(marks):
+    if len(marks) == 0:
+        return 0
+    return sum(marks) / len(marks)
+
+def highest_mark(marks):
+    if len(marks) == 0:
+        return 0
+    return max(marks)
+
+def lowest_mark(marks):
+    if len(marks) == 0:
+        return 0
+    return min(marks)
+
+def letter_grade(avg):
+    if avg >= 90:
+        return "A"
+    elif avg >= 80:
+        return "B"
+    elif avg >= 70:
+        return "C"
+    elif avg >= 60:
+        return "D"
+    else:
+        return "F"
+
+def has_passed(marks):
+    return average(marks) >= 60
+
+def count_above(marks, cutoff):
+    count = 0
+    for mark in marks:
+        if mark > cutoff:
+            count += 1
+    return count
+
+
+if __name__ == "__main__":
+    marks = [78, 92, 85, 64, 90]
+    print("Marks:", marks)
+    print("Average:", average(marks))
+    print("Highest:", highest_mark(marks), " Lowest:", lowest_mark(marks))
+    print("Grade:", letter_grade(average(marks)))
+    print("Passed:", has_passed(marks))
+    print("Marks above 80:", count_above(marks, 80))
+`
+},
+{
+  slug:"shopping-cart", title:"Shopping Cart", level:"Starter", accent:"#b25a1d",
+  skills:["dictionaries","loops","totals","discounts"],
+  story:"A small school shop sells notebooks, pens and backpacks. Customers add items to a cart, and orders of 500 or more get 10% off. Build the cart logic the shop's billing counter would use.",
+  reqs:[
+    {label:"add_to_cart(cart, item, quantity) adds items — adding \"pen\" twice (2, then 1) leaves cart[\"pen\"] == 3",
+     fail:"If the item is already in the cart, add to its quantity; otherwise create it. cart.get(item, 0) helps.",
+     check:`cart = {}
+add_to_cart(cart, "pen", 2)
+add_to_cart(cart, "pen", 1)
+__result = cart == {"pen": 3}
+__detail = "cart ended up as " + str(cart)`},
+    {label:"add_to_cart ignores items the shop does not sell — adding \"rocket\" leaves the cart unchanged",
+     fail:"Check `if item not in PRICES: return cart` before changing anything.",
+     check:`cart = {}
+add_to_cart(cart, "pen", 1)
+add_to_cart(cart, "rocket", 5)
+__result = cart == {"pen": 1}
+__detail = "cart ended up as " + str(cart)`},
+    {label:"cart_total(cart) returns the total price — {\"pen\": 2, \"notebook\": 1} costs 2×20 + 60 = 100",
+     fail:"Loop over cart.items(): each line costs PRICES[item] * quantity. Add the lines up.",
+     check:`__result = cart_total({"pen": 2, "notebook": 1}) == 100 and cart_total({}) == 0
+__detail = "cart_total gave " + str(cart_total({"pen": 2, "notebook": 1}))`},
+    {label:"apply_discount(total) takes 10% off totals of 500 or more — apply_discount(500) is 450, apply_discount(400) stays 400",
+     fail:"10% off means paying 90%: total * 0.9. Only when total >= 500.",
+     check:`__result = apply_discount(500) == 450 and apply_discount(400) == 400
+__detail = "apply_discount(500) gave " + str(apply_discount(500))`},
+    {label:"item_count(cart) returns the total number of items — {\"pen\": 2, \"notebook\": 1} is 3",
+     fail:"Add up cart.values() — sum() can do it in one line.",
+     check:`__result = item_count({"pen": 2, "notebook": 1}) == 3 and item_count({}) == 0
+__detail = "item_count gave " + str(item_count({"pen": 2, "notebook": 1}))`}
+  ],
+  hints:[
+    "A cart is a dictionary: item name → quantity. <code>cart.get(item, 0)</code> gives the current quantity, or 0 if it is new.",
+    "To walk through a dictionary, use <code>for item, quantity in cart.items():</code>.",
+    "Prices live in the PRICES dictionary, so the price of an item is always <code>PRICES[item]</code>."
+  ],
+  starter:`# Shopping Cart
+# Finish each function, then press Run, then "Check my work".
+
+PRICES = {
+    "notebook": 60,
+    "pen": 20,
+    "backpack": 899,
+    "bottle": 249,
+    "calculator": 349,
+}
+
+def add_to_cart(cart, item, quantity):
+    # TODO: if item is not in PRICES, return cart unchanged
+    # TODO: otherwise add quantity to cart[item] and return cart
+    pass
+
+def cart_total(cart):
+    # TODO: add up PRICES[item] * quantity for every item
+    pass
+
+def apply_discount(total):
+    # TODO: 10% off when total is 500 or more, else return total
+    pass
+
+def item_count(cart):
+    # TODO: return the total number of items in the cart
+    pass
+
+
+if __name__ == "__main__":
+    cart = {}
+    add_to_cart(cart, "notebook", 2)
+    add_to_cart(cart, "pen", 3)
+    add_to_cart(cart, "backpack", 1)
+    print("Cart:", cart)
+    print("Items:", item_count(cart))
+    total = cart_total(cart)
+    print("Total:", total)
+    print("After discount:", apply_discount(total))
+`,
+  solution:`# Shopping Cart — one possible solution
+
+PRICES = {
+    "notebook": 60,
+    "pen": 20,
+    "backpack": 899,
+    "bottle": 249,
+    "calculator": 349,
+}
+
+def add_to_cart(cart, item, quantity):
+    if item not in PRICES:
+        return cart
+    cart[item] = cart.get(item, 0) + quantity
+    return cart
+
+def cart_total(cart):
+    total = 0
+    for item, quantity in cart.items():
+        total += PRICES[item] * quantity
+    return total
+
+def apply_discount(total):
+    if total >= 500:
+        return total * 0.9
+    return total
+
+def item_count(cart):
+    return sum(cart.values())
+
+
+if __name__ == "__main__":
+    cart = {}
+    add_to_cart(cart, "notebook", 2)
+    add_to_cart(cart, "pen", 3)
+    add_to_cart(cart, "backpack", 1)
+    print("Cart:", cart)
+    print("Items:", item_count(cart))
+    total = cart_total(cart)
+    print("Total:", total)
+    print("After discount:", apply_discount(total))
+`
+},
+{
+  slug:"password-checker", title:"Password Strength Checker", level:"Growing", accent:"#6d4fc2",
+  skills:["string methods","conditions","scoring rules","lists"],
+  story:"Every app asks for a strong password, but what makes one strong? Build a checker that scores a password out of 5 — length, uppercase, lowercase, a digit, and a special character — and tells the user exactly what to fix.",
+  reqs:[
+    {label:"strength_score(password) gives 1 point each for: 8+ characters, an uppercase letter, a lowercase letter, a digit, a special character (!@#$%^&*)",
+     fail:"Start score at 0 and add 1 per rule that passes. \"Abcdef1!\" should score 5; \"abc\" should score 1 (lowercase only).",
+     check:`__result = strength_score("Abcdef1!") == 5 and strength_score("abc") == 1 and strength_score("") == 0
+__detail = "strength_score('Abcdef1!') gave " + str(strength_score("Abcdef1!")) + ", strength_score('abc') gave " + str(strength_score("abc"))`},
+    {label:"has_digit(password) and has_upper(password) return True/False correctly",
+     fail:"Loop through the characters: ch.isdigit() and ch.isupper() answer for one character at a time.",
+     check:`__result = has_digit("abc1") == True and has_digit("abc") == False and has_upper("aBc") == True and has_upper("abc") == False
+__detail = "has_digit('abc') gave " + str(has_digit("abc"))`},
+    {label:"strength_label(score) returns \"Weak\" for 0–1, \"Medium\" for 2–3, \"Strong\" for 4–5",
+     fail:"Check the bands in order: score <= 1, then score <= 3, else Strong.",
+     check:`__result = strength_label(0) == "Weak" and strength_label(1) == "Weak" and strength_label(3) == "Medium" and strength_label(5) == "Strong"
+__detail = "strength_label(3) gave " + str(strength_label(3))`},
+    {label:"is_strong(password) returns True only when the score is 4 or more",
+     fail:"Reuse strength_score(password) and compare with 4.",
+     check:`__result = is_strong("Abcdef1!") == True and is_strong("password") == False
+__detail = "is_strong('password') gave " + str(is_strong("password"))`},
+    {label:"missing_rules(password) lists what to fix, using exactly: \"Use at least 8 characters\", \"Add an uppercase letter\", \"Add a lowercase letter\", \"Add a number\", \"Add a special character\"",
+     fail:"Build an empty list and append the matching message for every rule that fails. A perfect password returns [].",
+     check:`__result = sorted(missing_rules("abc")) == sorted(["Use at least 8 characters", "Add an uppercase letter", "Add a number", "Add a special character"]) and missing_rules("Abcdef1!") == []
+__detail = "missing_rules('abc') gave " + str(missing_rules("abc"))`}
+  ],
+  hints:[
+    "Characters know what they are: <code>ch.isdigit()</code>, <code>ch.isupper()</code>, <code>ch.islower()</code>. Loop over the password and check each one.",
+    "For special characters, <code>if ch in \"!@#$%^&*\"</code> asks whether ch is one of those symbols.",
+    "Write small helper functions (has_digit, has_upper, …) and let strength_score and missing_rules reuse them — no repeated loops."
+  ],
+  starter:`# Password Strength Checker
+# Finish each function, then press Run, then "Check my work".
+
+SPECIALS = "!@#$%^&*"
+
+def has_digit(password):
+    # TODO: True if any character is a digit
+    pass
+
+def has_upper(password):
+    # TODO: True if any character is uppercase
+    pass
+
+def has_lower(password):
+    # TODO: True if any character is lowercase
+    pass
+
+def has_special(password):
+    # TODO: True if any character is in SPECIALS
+    pass
+
+def strength_score(password):
+    # TODO: 1 point each for length 8+, upper, lower, digit, special
+    pass
+
+def strength_label(score):
+    # TODO: 0-1 "Weak", 2-3 "Medium", 4-5 "Strong"
+    pass
+
+def is_strong(password):
+    # TODO: True when the score is 4 or more
+    pass
+
+def missing_rules(password):
+    # TODO: list the exact advice messages for each failed rule
+    pass
+
+
+if __name__ == "__main__":
+    for password in ["abc", "password", "Abcdef1!", "Tr0ub4dor&3"]:
+        score = strength_score(password)
+        print(password, "->", score, strength_label(score), missing_rules(password))
+`,
+  solution:`# Password Strength Checker — one possible solution
+
+SPECIALS = "!@#$%^&*"
+
+def has_digit(password):
+    for ch in password:
+        if ch.isdigit():
+            return True
+    return False
+
+def has_upper(password):
+    for ch in password:
+        if ch.isupper():
+            return True
+    return False
+
+def has_lower(password):
+    for ch in password:
+        if ch.islower():
+            return True
+    return False
+
+def has_special(password):
+    for ch in password:
+        if ch in SPECIALS:
+            return True
+    return False
+
+def strength_score(password):
+    score = 0
+    if len(password) >= 8:
+        score += 1
+    if has_upper(password):
+        score += 1
+    if has_lower(password):
+        score += 1
+    if has_digit(password):
+        score += 1
+    if has_special(password):
+        score += 1
+    return score
+
+def strength_label(score):
+    if score <= 1:
+        return "Weak"
+    elif score <= 3:
+        return "Medium"
+    else:
+        return "Strong"
+
+def is_strong(password):
+    return strength_score(password) >= 4
+
+def missing_rules(password):
+    missing = []
+    if len(password) < 8:
+        missing.append("Use at least 8 characters")
+    if not has_upper(password):
+        missing.append("Add an uppercase letter")
+    if not has_lower(password):
+        missing.append("Add a lowercase letter")
+    if not has_digit(password):
+        missing.append("Add a number")
+    if not has_special(password):
+        missing.append("Add a special character")
+    return missing
+
+
+if __name__ == "__main__":
+    for password in ["abc", "password", "Abcdef1!", "Tr0ub4dor&3"]:
+        score = strength_score(password)
+        print(password, "->", score, strength_label(score), missing_rules(password))
+`
+},
+{
+  slug:"word-counter", title:"Word Counter", level:"Growing", accent:"#147a3d",
+  skills:["split","dictionaries","counting","max with key"],
+  story:"Writers, teachers and search engines all count words. Build a mini text analyser: how many words, how often each word appears, which word shows up most, and how many different words there are.",
+  reqs:[
+    {label:"count_words(text) returns the number of words — count_words(\"the cat sat\") is 3, count_words(\"\") is 0",
+     fail:"text.split() breaks text into a list of words; len() counts them. Empty text splits to [].",
+     check:`__result = count_words("the cat sat") == 3 and count_words("") == 0
+__detail = "count_words('the cat sat') gave " + str(count_words("the cat sat"))`},
+    {label:"word_frequencies(text) returns a dict of counts, ignoring case and punctuation — \"The cat, the CAT!\" gives {\"the\": 2, \"cat\": 2}",
+     fail:"Lowercase each word and strip punctuation from its ends: word.lower().strip(\".,!?;:\"). Then count with counts.get(word, 0) + 1.",
+     check:`__result = word_frequencies("The cat, the CAT!") == {"the": 2, "cat": 2}
+__detail = "word_frequencies gave " + str(word_frequencies("The cat, the CAT!"))`},
+    {label:"most_common_word(text) returns the word that appears most — most_common_word(\"dog cat dog bird dog\") is \"dog\", and \"\" for empty text",
+     fail:"Build frequencies first, then max(counts, key=counts.get) finds the word with the biggest count.",
+     check:`__result = most_common_word("dog cat dog bird dog") == "dog" and most_common_word("") == ""
+__detail = "most_common_word gave " + str(most_common_word("dog cat dog bird dog"))`},
+    {label:"unique_word_count(text) returns how many different words there are — \"a b a c b\" is 3",
+     fail:"The number of keys in your frequencies dictionary is exactly this. len(word_frequencies(text)).",
+     check:`__result = unique_word_count("a b a c b") == 3 and unique_word_count("") == 0
+__detail = "unique_word_count gave " + str(unique_word_count("a b a c b"))`},
+    {label:"words_longer_than(text, length) returns a list of words longer than length, in order, lowercase, without repeats",
+     fail:"Walk the cleaned words, keep a result list, and append a word only if it is long enough and not already in the list.",
+     check:`__result = words_longer_than("Python is fun and Python is powerful", 3) == ["python", "powerful"]
+__detail = "words_longer_than gave " + str(words_longer_than("Python is fun and Python is powerful", 3))`}
+  ],
+  hints:[
+    "<code>text.split()</code> turns \"the cat sat\" into [\"the\", \"cat\", \"sat\"] — most of this project is loops over that list.",
+    "Clean each word the same way everywhere: <code>word.lower().strip(\".,!?;:\")</code>. Write a tiny clean() helper and reuse it.",
+    "<code>max(counts, key=counts.get)</code> is a neat trick: it compares dictionary keys by their counts."
+  ],
+  starter:`# Word Counter
+# Finish each function, then press Run, then "Check my work".
+
+def clean(word):
+    # TODO: return the word in lowercase with punctuation stripped
+    # from both ends (.,!?;:)
+    pass
+
+def count_words(text):
+    # TODO: return how many words are in the text
+    pass
+
+def word_frequencies(text):
+    # TODO: return a dict like {"the": 2, "cat": 2}
+    pass
+
+def most_common_word(text):
+    # TODO: return the most frequent word ("" for empty text)
+    pass
+
+def unique_word_count(text):
+    # TODO: return how many different words there are
+    pass
+
+def words_longer_than(text, length):
+    # TODO: lowercase words longer than length, in order, no repeats
+    pass
+
+
+if __name__ == "__main__":
+    text = "Python is fun and Python is powerful. Python, python, PYTHON!"
+    print("Text:", text)
+    print("Words:", count_words(text))
+    print("Frequencies:", word_frequencies(text))
+    print("Most common:", most_common_word(text))
+    print("Unique words:", unique_word_count(text))
+    print("Long words:", words_longer_than(text, 3))
+`,
+  solution:`# Word Counter — one possible solution
+
+def clean(word):
+    return word.lower().strip(".,!?;:")
+
+def count_words(text):
+    return len(text.split())
+
+def word_frequencies(text):
+    counts = {}
+    for raw in text.split():
+        word = clean(raw)
+        if word:
+            counts[word] = counts.get(word, 0) + 1
+    return counts
+
+def most_common_word(text):
+    counts = word_frequencies(text)
+    if not counts:
+        return ""
+    return max(counts, key=counts.get)
+
+def unique_word_count(text):
+    return len(word_frequencies(text))
+
+def words_longer_than(text, length):
+    result = []
+    for raw in text.split():
+        word = clean(raw)
+        if len(word) > length and word not in result:
+            result.append(word)
+    return result
+
+
+if __name__ == "__main__":
+    text = "Python is fun and Python is powerful. Python, python, PYTHON!"
+    print("Text:", text)
+    print("Words:", count_words(text))
+    print("Frequencies:", word_frequencies(text))
+    print("Most common:", most_common_word(text))
+    print("Unique words:", unique_word_count(text))
+    print("Long words:", words_longer_than(text, 3))
+`
+},
+{
+  slug:"guessing-game", title:"Number Guessing Game", level:"Starter", accent:"#c62f2f",
+  skills:["comparisons","loops","counters","abs()"],
+  story:"The computer picks a secret number and the player keeps guessing: too low, too high, or spot on. Build the game's brain — feedback for each guess, counting attempts, and a message based on how quickly the player cracked it.",
+  reqs:[
+    {label:"check_guess(secret, guess) returns \"Too low\", \"Too high\" or \"Correct!\"",
+     fail:"Three cases, three returns: guess < secret, guess > secret, else correct. Mind the exact words and capital letters.",
+     check:`__result = check_guess(42, 10) == "Too low" and check_guess(42, 99) == "Too high" and check_guess(42, 42) == "Correct!"
+__detail = "check_guess(42, 10) gave " + str(check_guess(42, 10))`},
+    {label:"is_close(secret, guess) returns True when the guess is within 5 of the secret but not equal",
+     fail:"abs(secret - guess) gives the distance. Close means distance <= 5 and distance > 0.",
+     check:`__result = is_close(42, 45) == True and is_close(42, 37) == True and is_close(42, 42) == False and is_close(42, 60) == False
+__detail = "is_close(42, 45) gave " + str(is_close(42, 45))`},
+    {label:"play_game(secret, guesses) returns how many attempts the correct guess took — play_game(42, [10, 50, 42]) is 3, and -1 if never guessed",
+     fail:"Loop with enumerate(guesses, start=1) so you know the attempt number. Return it when a guess matches; return -1 after the loop.",
+     check:`__result = play_game(42, [10, 50, 42]) == 3 and play_game(42, [42]) == 1 and play_game(42, [1, 2, 3]) == -1
+__detail = "play_game(42, [10, 50, 42]) gave " + str(play_game(42, [10, 50, 42]))`},
+    {label:"score_message(attempts) returns \"Amazing!\" for 3 or fewer, \"Well done!\" for 4–6, \"Keep practicing!\" after that",
+     fail:"Same band pattern as letter grades: check <= 3 first, then <= 6, else the last message.",
+     check:`__result = score_message(2) == "Amazing!" and score_message(5) == "Well done!" and score_message(9) == "Keep practicing!"
+__detail = "score_message(5) gave " + str(score_message(5))`},
+    {label:"game_summary(secret, guesses) returns text like \"Correct in 3 attempts! Amazing!\" — or \"Out of guesses! The number was 42.\" if never guessed",
+     fail:"Call play_game first. If it returns -1, build the out-of-guesses message; otherwise combine attempts with score_message.",
+     check:`__result = game_summary(42, [10, 50, 42]) == "Correct in 3 attempts! Amazing!" and game_summary(42, [1, 2]) == "Out of guesses! The number was 42."
+__detail = "game_summary gave " + str(game_summary(42, [10, 50, 42]))`}
+  ],
+  hints:[
+    "The secret is a parameter, not random — that keeps the game testable. In Colab you can later swap in <code>random.randint(1, 100)</code> and real <code>input()</code> guesses.",
+    "<code>enumerate(guesses, start=1)</code> gives you (attempt_number, guess) pairs as you loop.",
+    "Build game_summary out of your other functions — play_game and score_message already did the hard work."
+  ],
+  starter:`# Number Guessing Game
+# Finish each function, then press Run, then "Check my work".
+# The secret is passed in as a parameter so the game is easy to test.
+
+def check_guess(secret, guess):
+    # TODO: return "Too low", "Too high" or "Correct!"
+    pass
+
+def is_close(secret, guess):
+    # TODO: True when guess is within 5 of secret but not equal
+    pass
+
+def play_game(secret, guesses):
+    # TODO: return the attempt number of the correct guess,
+    # or -1 if the secret was never guessed
+    pass
+
+def score_message(attempts):
+    # TODO: <=3 "Amazing!", 4-6 "Well done!", else "Keep practicing!"
+    pass
+
+def game_summary(secret, guesses):
+    # TODO: "Correct in X attempts! <message>" or
+    # "Out of guesses! The number was <secret>."
+    pass
+
+
+if __name__ == "__main__":
+    secret = 42
+    guesses = [25, 60, 40, 42]
+    for guess in guesses:
+        print("Guess", guess, "->", check_guess(secret, guess),
+              "(close!)" if is_close(secret, guess) else "")
+    print(game_summary(secret, guesses))
+`,
+  solution:`# Number Guessing Game — one possible solution
+
+def check_guess(secret, guess):
+    if guess < secret:
+        return "Too low"
+    elif guess > secret:
+        return "Too high"
+    else:
+        return "Correct!"
+
+def is_close(secret, guess):
+    distance = abs(secret - guess)
+    return 0 < distance <= 5
+
+def play_game(secret, guesses):
+    for attempt, guess in enumerate(guesses, start=1):
+        if guess == secret:
+            return attempt
+    return -1
+
+def score_message(attempts):
+    if attempts <= 3:
+        return "Amazing!"
+    elif attempts <= 6:
+        return "Well done!"
+    else:
+        return "Keep practicing!"
+
+def game_summary(secret, guesses):
+    attempts = play_game(secret, guesses)
+    if attempts == -1:
+        return f"Out of guesses! The number was {secret}."
+    return f"Correct in {attempts} attempts! {score_message(attempts)}"
+
+
+if __name__ == "__main__":
+    secret = 42
+    guesses = [25, 60, 40, 42]
+    for guess in guesses:
+        print("Guess", guess, "->", check_guess(secret, guess),
+              "(close!)" if is_close(secret, guess) else "")
+    print(game_summary(secret, guesses))
+`
+},
+{
+  slug:"expense-tracker", title:"Expense Tracker", level:"Growing", accent:"#0e7c66",
+  skills:["list of dicts","filtering","totals by category"],
+  story:"Pocket money disappears fast — where does it go? Build a tracker that records each expense with a category, then answers the questions that matter: total spent, spending per category, and the single biggest purchase.",
+  reqs:[
+    {label:"add_expense(expenses, item, category, amount) appends {\"item\": ..., \"category\": ..., \"amount\": ...} and returns the list",
+     fail:"Build the dictionary first, then expenses.append(...). Return expenses so calls can chain.",
+     check:`expenses = []
+add_expense(expenses, "Bus pass", "travel", 200)
+__result = expenses == [{"item": "Bus pass", "category": "travel", "amount": 200}]
+__detail = "expenses ended up as " + str(expenses)`},
+    {label:"total_spent(expenses) returns the sum of all amounts (0 for an empty list)",
+     fail:"Loop and add expense[\"amount\"], or sum(e[\"amount\"] for e in expenses).",
+     check:`data = [{"item": "A", "category": "food", "amount": 120}, {"item": "B", "category": "food", "amount": 80}]
+__result = total_spent(data) == 200 and total_spent([]) == 0
+__detail = "total_spent gave " + str(total_spent(data))`},
+    {label:"category_total(expenses, category) adds up only that category — and ignores capitalisation, so \"Food\" matches \"food\"",
+     fail:"Compare expense[\"category\"].lower() with category.lower() so capital letters never break the match.",
+     check:`data = [{"item": "A", "category": "food", "amount": 120}, {"item": "B", "category": "travel", "amount": 200}, {"item": "C", "category": "Food", "amount": 30}]
+__result = category_total(data, "food") == 150 and category_total(data, "books") == 0
+__detail = "category_total(data, 'food') gave " + str(category_total(data, "food"))`},
+    {label:"biggest_expense(expenses) returns the expense dict with the largest amount, or None for an empty list",
+     fail:"max(expenses, key=lambda e: e[\"amount\"]) picks the biggest dict. Guard the empty list first.",
+     check:`data = [{"item": "A", "category": "food", "amount": 120}, {"item": "B", "category": "travel", "amount": 200}]
+__result = biggest_expense(data) == {"item": "B", "category": "travel", "amount": 200} and biggest_expense([]) is None
+__detail = "biggest_expense gave " + str(biggest_expense(data))`},
+    {label:"categories_used(expenses) returns a sorted list of the different categories, lowercase, no repeats",
+     fail:"Collect categories in a set (sets drop repeats automatically), then sorted(...) turns it into a tidy list.",
+     check:`data = [{"item": "A", "category": "food", "amount": 1}, {"item": "B", "category": "Travel", "amount": 2}, {"item": "C", "category": "food", "amount": 3}]
+__result = categories_used(data) == ["food", "travel"]
+__detail = "categories_used gave " + str(categories_used(data))`}
+  ],
+  hints:[
+    "Each expense is a dictionary inside a list, so you read fields like <code>expense[\"amount\"]</code> inside a loop.",
+    "<code>max(expenses, key=lambda e: e[\"amount\"])</code> — the lambda tells max which field to compare.",
+    "A <code>set</code> is perfect for “different categories”: add everything, repeats vanish, then sort."
+  ],
+  starter:`# Expense Tracker
+# Finish each function, then press Run, then "Check my work".
+# An expense looks like: {"item": "Pizza", "category": "food", "amount": 350}
+
+def add_expense(expenses, item, category, amount):
+    # TODO: append the expense dict and return expenses
+    pass
+
+def total_spent(expenses):
+    # TODO: return the sum of all amounts
+    pass
+
+def category_total(expenses, category):
+    # TODO: sum amounts in that category (ignore capitalisation)
+    pass
+
+def biggest_expense(expenses):
+    # TODO: return the expense with the largest amount, or None
+    pass
+
+def categories_used(expenses):
+    # TODO: sorted list of different categories, lowercase
+    pass
+
+
+if __name__ == "__main__":
+    expenses = []
+    add_expense(expenses, "Pizza", "food", 350)
+    add_expense(expenses, "Bus pass", "travel", 200)
+    add_expense(expenses, "Notebook", "school", 120)
+    add_expense(expenses, "Juice", "food", 80)
+    print("Total spent:", total_spent(expenses))
+    print("On food:", category_total(expenses, "food"))
+    print("Biggest:", biggest_expense(expenses))
+    print("Categories:", categories_used(expenses))
+`,
+  solution:`# Expense Tracker — one possible solution
+
+def add_expense(expenses, item, category, amount):
+    expenses.append({"item": item, "category": category, "amount": amount})
+    return expenses
+
+def total_spent(expenses):
+    total = 0
+    for expense in expenses:
+        total += expense["amount"]
+    return total
+
+def category_total(expenses, category):
+    total = 0
+    for expense in expenses:
+        if expense["category"].lower() == category.lower():
+            total += expense["amount"]
+    return total
+
+def biggest_expense(expenses):
+    if not expenses:
+        return None
+    return max(expenses, key=lambda e: e["amount"])
+
+def categories_used(expenses):
+    found = set()
+    for expense in expenses:
+        found.add(expense["category"].lower())
+    return sorted(found)
+
+
+if __name__ == "__main__":
+    expenses = []
+    add_expense(expenses, "Pizza", "food", 350)
+    add_expense(expenses, "Bus pass", "travel", 200)
+    add_expense(expenses, "Notebook", "school", 120)
+    add_expense(expenses, "Juice", "food", 80)
+    print("Total spent:", total_spent(expenses))
+    print("On food:", category_total(expenses, "food"))
+    print("Biggest:", biggest_expense(expenses))
+    print("Categories:", categories_used(expenses))
+`
+},
+{
+  slug:"todo-manager", title:"To-Do List Manager", level:"Growing", accent:"#2f6fb2",
+  skills:["list of dicts","updating records","filtering"],
+  story:"Homework, practice, chores — a to-do list keeps it all straight. Build the manager behind one: add tasks, tick them off, see what is still pending, and remove tasks that no longer matter.",
+  reqs:[
+    {label:"add_task(tasks, title) appends {\"title\": title, \"done\": False} and returns the list",
+     fail:"New tasks always start not done: {\"title\": title, \"done\": False}.",
+     check:`tasks = []
+add_task(tasks, "Maths homework")
+__result = tasks == [{"title": "Maths homework", "done": False}]
+__detail = "tasks ended up as " + str(tasks)`},
+    {label:"complete_task(tasks, title) marks the matching task done and returns True — or returns False if there is no such task",
+     fail:"Loop to find the title, set task[\"done\"] = True, return True. If the loop finishes with no match, return False.",
+     check:`tasks = [{"title": "A", "done": False}, {"title": "B", "done": False}]
+found = complete_task(tasks, "A")
+missing = complete_task(tasks, "Z")
+__result = found == True and missing == False and tasks[0]["done"] == True and tasks[1]["done"] == False
+__detail = "tasks ended up as " + str(tasks)`},
+    {label:"pending_tasks(tasks) returns the titles of tasks not done yet, in order",
+     fail:"Build a new list: append task[\"title\"] only when task[\"done\"] is False.",
+     check:`tasks = [{"title": "A", "done": True}, {"title": "B", "done": False}, {"title": "C", "done": False}]
+__result = pending_tasks(tasks) == ["B", "C"]
+__detail = "pending_tasks gave " + str(pending_tasks(tasks))`},
+    {label:"completed_count(tasks) returns how many tasks are done",
+     fail:"Counter pattern again — or sum(1 for task in tasks if task[\"done\"]).",
+     check:`tasks = [{"title": "A", "done": True}, {"title": "B", "done": False}, {"title": "C", "done": True}]
+__result = completed_count(tasks) == 2 and completed_count([]) == 0
+__detail = "completed_count gave " + str(completed_count(tasks))`},
+    {label:"remove_task(tasks, title) removes the matching task and returns True — or False if it was not there",
+     fail:"Find the task dict first, then tasks.remove(task). Removing while looping causes bugs, so find, then remove.",
+     check:`tasks = [{"title": "A", "done": False}, {"title": "B", "done": True}]
+removed = remove_task(tasks, "A")
+missing = remove_task(tasks, "Z")
+__result = removed == True and missing == False and tasks == [{"title": "B", "done": True}]
+__detail = "tasks ended up as " + str(tasks)`}
+  ],
+  hints:[
+    "Every task is a dictionary: <code>{\"title\": ..., \"done\": False}</code>. Most functions are one loop over the list.",
+    "complete_task and remove_task share a shape: search, act and return True; fall through the loop and return False.",
+    "pending_tasks returns titles only — a list of strings, not the whole dictionaries."
+  ],
+  starter:`# To-Do List Manager
+# Finish each function, then press Run, then "Check my work".
+# A task looks like: {"title": "Maths homework", "done": False}
+
+def add_task(tasks, title):
+    # TODO: append {"title": title, "done": False} and return tasks
+    pass
+
+def complete_task(tasks, title):
+    # TODO: mark the matching task done; True if found, else False
+    pass
+
+def pending_tasks(tasks):
+    # TODO: return titles of tasks that are not done yet
+    pass
+
+def completed_count(tasks):
+    # TODO: return how many tasks are done
+    pass
+
+def remove_task(tasks, title):
+    # TODO: remove the matching task; True if removed, else False
+    pass
+
+
+if __name__ == "__main__":
+    tasks = []
+    add_task(tasks, "Maths homework")
+    add_task(tasks, "Python practice")
+    add_task(tasks, "Clean desk")
+    complete_task(tasks, "Maths homework")
+    print("Still to do:", pending_tasks(tasks))
+    print("Completed:", completed_count(tasks), "of", len(tasks))
+    remove_task(tasks, "Clean desk")
+    print("After removing one:", pending_tasks(tasks))
+`,
+  solution:`# To-Do List Manager — one possible solution
+
+def add_task(tasks, title):
+    tasks.append({"title": title, "done": False})
+    return tasks
+
+def complete_task(tasks, title):
+    for task in tasks:
+        if task["title"] == title:
+            task["done"] = True
+            return True
+    return False
+
+def pending_tasks(tasks):
+    result = []
+    for task in tasks:
+        if not task["done"]:
+            result.append(task["title"])
+    return result
+
+def completed_count(tasks):
+    count = 0
+    for task in tasks:
+        if task["done"]:
+            count += 1
+    return count
+
+def remove_task(tasks, title):
+    for task in tasks:
+        if task["title"] == title:
+            tasks.remove(task)
+            return True
+    return False
+
+
+if __name__ == "__main__":
+    tasks = []
+    add_task(tasks, "Maths homework")
+    add_task(tasks, "Python practice")
+    add_task(tasks, "Clean desk")
+    complete_task(tasks, "Maths homework")
+    print("Still to do:", pending_tasks(tasks))
+    print("Completed:", completed_count(tasks), "of", len(tasks))
+    remove_task(tasks, "Clean desk")
+    print("After removing one:", pending_tasks(tasks))
+`
+},
+{
+  slug:"library-finder", title:"Library Book Finder", level:"Growing", accent:"#7a4a21",
+  skills:["searching records","substring match","updating state"],
+  story:"The school library has hundreds of books and one very patient librarian. Build the finder she wishes she had: search by title or author, see what is available, and borrow a book so its status updates.",
+  reqs:[
+    {label:"find_by_title(books, text) returns books whose title contains text, ignoring capitalisation",
+     fail:"The pattern is: if text.lower() in book[\"title\"].lower(). The `in` operator checks substrings.",
+     check:`books = [{"title": "The Hobbit", "author": "Tolkien", "available": True}, {"title": "Harry Potter", "author": "Rowling", "available": True}]
+found = find_by_title(books, "hobbit")
+__result = len(found) == 1 and found[0]["title"] == "The Hobbit" and find_by_title(books, "xyz") == []
+__detail = "find_by_title(books, 'hobbit') gave " + str(found)`},
+    {label:"find_by_author(books, text) works the same way on the author field",
+     fail:"Same substring pattern, different field: book[\"author\"].",
+     check:`books = [{"title": "The Hobbit", "author": "J.R.R. Tolkien", "available": True}, {"title": "Matilda", "author": "Roald Dahl", "available": False}]
+found = find_by_author(books, "dahl")
+__result = len(found) == 1 and found[0]["title"] == "Matilda"
+__detail = "find_by_author(books, 'dahl') gave " + str(found)`},
+    {label:"available_titles(books) returns the titles of books that are available, in order",
+     fail:"Filter the list: append book[\"title\"] only when book[\"available\"] is True.",
+     check:`books = [{"title": "A", "author": "X", "available": True}, {"title": "B", "author": "Y", "available": False}, {"title": "C", "author": "Z", "available": True}]
+__result = available_titles(books) == ["A", "C"]
+__detail = "available_titles gave " + str(available_titles(books))`},
+    {label:"borrow_book(books, title) marks an available book unavailable and returns True; False if it is already out or not in the library",
+     fail:"Find the exact title first. Only borrow when book[\"available\"] is True — then flip it to False.",
+     check:`books = [{"title": "A", "author": "X", "available": True}, {"title": "B", "author": "Y", "available": False}]
+first = borrow_book(books, "A")
+again = borrow_book(books, "A")
+out = borrow_book(books, "B")
+missing = borrow_book(books, "Z")
+__result = first == True and again == False and out == False and missing == False and books[0]["available"] == False
+__detail = "borrow results: " + str([first, again, out, missing])`},
+    {label:"count_available(books) returns how many books can be borrowed right now",
+     fail:"len(available_titles(books)) already answers this — reuse your own function.",
+     check:`books = [{"title": "A", "author": "X", "available": True}, {"title": "B", "author": "Y", "available": False}]
+__result = count_available(books) == 1 and count_available([]) == 0
+__detail = "count_available gave " + str(count_available(books))`}
+  ],
+  hints:[
+    "Substring search is one line: <code>if text.lower() in book[\"title\"].lower():</code> — lowercasing both sides makes capitals irrelevant.",
+    "Search functions return a list of book dictionaries; available_titles returns just the title strings.",
+    "borrow_book changes state: after a successful borrow, the same call must fail. That flip from True to False is the whole point."
+  ],
+  starter:`# Library Book Finder
+# Finish each function, then press Run, then "Check my work".
+# A book looks like: {"title": "Matilda", "author": "Roald Dahl", "available": True}
+
+def find_by_title(books, text):
+    # TODO: books whose title contains text (ignore capitalisation)
+    pass
+
+def find_by_author(books, text):
+    # TODO: books whose author contains text (ignore capitalisation)
+    pass
+
+def available_titles(books):
+    # TODO: titles of available books, in order
+    pass
+
+def borrow_book(books, title):
+    # TODO: if that exact book is available, mark it unavailable
+    # and return True; otherwise return False
+    pass
+
+def count_available(books):
+    # TODO: how many books can be borrowed right now
+    pass
+
+
+if __name__ == "__main__":
+    books = [
+        {"title": "The Hobbit", "author": "J.R.R. Tolkien", "available": True},
+        {"title": "Matilda", "author": "Roald Dahl", "available": True},
+        {"title": "Harry Potter and the Philosopher's Stone",
+         "author": "J.K. Rowling", "available": False},
+        {"title": "Charlie and the Chocolate Factory",
+         "author": "Roald Dahl", "available": True},
+    ]
+    print("Search 'dahl':", [b["title"] for b in (find_by_author(books, "dahl") or [])])
+    print("Available:", available_titles(books))
+    print("Borrow Matilda:", borrow_book(books, "Matilda"))
+    print("Borrow Matilda again:", borrow_book(books, "Matilda"))
+    print("Available now:", count_available(books))
+`,
+  solution:`# Library Book Finder — one possible solution
+
+def find_by_title(books, text):
+    result = []
+    for book in books:
+        if text.lower() in book["title"].lower():
+            result.append(book)
+    return result
+
+def find_by_author(books, text):
+    result = []
+    for book in books:
+        if text.lower() in book["author"].lower():
+            result.append(book)
+    return result
+
+def available_titles(books):
+    result = []
+    for book in books:
+        if book["available"]:
+            result.append(book["title"])
+    return result
+
+def borrow_book(books, title):
+    for book in books:
+        if book["title"] == title and book["available"]:
+            book["available"] = False
+            return True
+    return False
+
+def count_available(books):
+    return len(available_titles(books))
+
+
+if __name__ == "__main__":
+    books = [
+        {"title": "The Hobbit", "author": "J.R.R. Tolkien", "available": True},
+        {"title": "Matilda", "author": "Roald Dahl", "available": True},
+        {"title": "Harry Potter and the Philosopher's Stone",
+         "author": "J.K. Rowling", "available": False},
+        {"title": "Charlie and the Chocolate Factory",
+         "author": "Roald Dahl", "available": True},
+    ]
+    print("Search 'dahl':", [b["title"] for b in (find_by_author(books, "dahl") or [])])
+    print("Available:", available_titles(books))
+    print("Borrow Matilda:", borrow_book(books, "Matilda"))
+    print("Borrow Matilda again:", borrow_book(books, "Matilda"))
+    print("Available now:", count_available(books))
+`
+},
+{
+  slug:"bank-account", title:"Simple Bank Account", level:"Challenge", accent:"#1d5c99",
+  skills:["classes","methods","guarding state"],
+  story:"Real banks never let an account go below zero by accident. Build a BankAccount class — your first taste of object-oriented Python — with deposits, withdrawals that refuse overdrafts, and a tidy statement line.",
+  reqs:[
+    {label:"BankAccount(owner, balance=0) creates an account; get_balance() returns the starting balance",
+     fail:"__init__ stores the values on self: self.owner = owner and self.balance = balance. Every method then uses self.balance.",
+     check:`account = BankAccount("Meera", 500)
+empty = BankAccount("Sam")
+__result = account.get_balance() == 500 and empty.get_balance() == 0
+__detail = "balance gave " + str(account.get_balance())`},
+    {label:"deposit(amount) adds money and returns the new balance; depositing 0 or less changes nothing",
+     fail:"Guard first: if amount > 0, add it. Always return self.balance at the end.",
+     check:`account = BankAccount("Meera", 500)
+after = account.deposit(250)
+account.deposit(-100)
+__result = after == 750 and account.get_balance() == 750
+__detail = "balance after deposits gave " + str(account.get_balance())`},
+    {label:"withdraw(amount) takes money out and returns True when there is enough balance",
+     fail:"If 0 < amount <= self.balance: subtract and return True.",
+     check:`account = BankAccount("Meera", 500)
+ok = account.withdraw(200)
+__result = ok == True and account.get_balance() == 300
+__detail = "withdraw gave " + str(ok) + ", balance " + str(account.get_balance())`},
+    {label:"withdraw refuses overdrafts: asking for more than the balance returns False and leaves the balance untouched",
+     fail:"The else branch matters: return False without touching self.balance. Banks are strict like that.",
+     check:`account = BankAccount("Meera", 300)
+ok = account.withdraw(1000)
+__result = ok == False and account.get_balance() == 300
+__detail = "withdraw(1000) gave " + str(ok) + ", balance " + str(account.get_balance())`},
+    {label:"statement() returns text like \"Meera: $750.00\" — owner, colon, money with 2 decimals",
+     fail:"An f-string again: f\"{self.owner}: ${self.balance:.2f}\".",
+     check:`account = BankAccount("Meera", 750)
+__result = account.statement() == "Meera: $750.00"
+__detail = "statement gave " + str(account.statement())`}
+  ],
+  hints:[
+    "A class is a blueprint; each account is an object made from it. <code>self</code> means “this particular account”.",
+    "Methods change the object's own data: <code>self.balance += amount</code> updates that account and no other.",
+    "Try making two accounts in the demo and watch them keep separate balances — that is the superpower of classes."
+  ],
+  starter:`# Simple Bank Account
+# Finish the class, then press Run, then "Check my work".
+
+class BankAccount:
+    def __init__(self, owner, balance=0):
+        # TODO: store owner and balance on self
+        pass
+
+    def get_balance(self):
+        # TODO: return the current balance
+        pass
+
+    def deposit(self, amount):
+        # TODO: add amount if it is positive; return new balance
+        pass
+
+    def withdraw(self, amount):
+        # TODO: if 0 < amount <= balance, subtract and return True
+        # TODO: otherwise change nothing and return False
+        pass
+
+    def statement(self):
+        # TODO: return text like "Meera: $750.00"
+        pass
+
+
+if __name__ == "__main__":
+    account = BankAccount("Meera", 500)
+    print(account.statement())
+    account.deposit(250)
+    print("After deposit:", account.statement())
+    print("Withdraw 200:", account.withdraw(200), account.statement())
+    print("Withdraw 1000:", account.withdraw(1000), account.statement())
+`,
+  solution:`# Simple Bank Account — one possible solution
+
+class BankAccount:
+    def __init__(self, owner, balance=0):
+        self.owner = owner
+        self.balance = balance
+
+    def get_balance(self):
+        return self.balance
+
+    def deposit(self, amount):
+        if amount > 0:
+            self.balance += amount
+        return self.balance
+
+    def withdraw(self, amount):
+        if 0 < amount <= self.balance:
+            self.balance -= amount
+            return True
+        return False
+
+    def statement(self):
+        return f"{self.owner}: \${self.balance:.2f}"
+
+
+if __name__ == "__main__":
+    account = BankAccount("Meera", 500)
+    print(account.statement())
+    account.deposit(250)
+    print("After deposit:", account.statement())
+    print("Withdraw 200:", account.withdraw(200), account.statement())
+    print("Withdraw 1000:", account.withdraw(1000), account.statement())
+`
+},
+{
+  slug:"cricket-analyzer", title:"Cricket Score Analyzer", level:"Starter", accent:"#147a3d",
+  skills:["lists","run rate","indexing","projection"],
+  story:"A T20 innings is 20 overs of drama. Given the runs scored in each over, build the analyser commentators wish they had: total, run rate, the best over, and a projected final score.",
+  reqs:[
+    {label:"total_runs(overs) returns the sum of runs — total_runs([8, 12, 6]) is 26",
+     fail:"sum(overs) does it in one call.",
+     check:`__result = total_runs([8, 12, 6]) == 26 and total_runs([]) == 0
+__detail = "total_runs gave " + str(total_runs([8, 12, 6]))`},
+    {label:"run_rate(overs) returns runs per over rounded to 2 decimals — run_rate([8, 12, 6, 10]) is 9.0, and 0 for no overs",
+     fail:"Total divided by number of overs, rounded. Guard the empty list so you never divide by zero.",
+     check:`__result = run_rate([8, 12, 6, 10]) == 9.0 and run_rate([10, 7, 8]) == 8.33 and run_rate([]) == 0
+__detail = "run_rate([10, 7, 8]) gave " + str(run_rate([10, 7, 8]))`},
+    {label:"best_over(overs) returns the most runs in a single over; best_over_number(overs) returns which over it was (counting from 1)",
+     fail:"max(overs) for the runs. For the number, overs.index(best) + 1 — index counts from 0, overs count from 1.",
+     check:`__result = best_over([8, 18, 6, 12]) == 18 and best_over_number([8, 18, 6, 12]) == 2 and best_over([]) == 0 and best_over_number([]) == 0
+__detail = "best_over_number gave " + str(best_over_number([8, 18, 6, 12]))`},
+    {label:"big_overs(overs, threshold) counts overs scoring at least threshold runs — big_overs([8, 18, 6, 12], 12) is 2",
+     fail:"Counter pattern: loop, and count when over >= threshold. “At least” includes the threshold itself.",
+     check:`__result = big_overs([8, 18, 6, 12], 12) == 2 and big_overs([4, 5], 12) == 0
+__detail = "big_overs gave " + str(big_overs([8, 18, 6, 12], 12))`},
+    {label:"projected_score(overs, total_overs=20) estimates the final score: run rate × total overs, as a whole number",
+     fail:"Reuse run_rate(overs), multiply by total_overs, and round to a whole number with round(...).",
+     check:`__result = projected_score([10, 10, 10, 10]) == 200 and projected_score([8, 12], 10) == 100
+__detail = "projected_score gave " + str(projected_score([10, 10, 10, 10]))`}
+  ],
+  hints:[
+    "overs is just a list of numbers — [8, 12, 6] means 8 runs in over 1, 12 in over 2, and so on.",
+    "<code>overs.index(value)</code> tells you where a value sits, counting from 0. Add 1 to speak cricket.",
+    "projected_score is run_rate in disguise: if they keep scoring at this rate for 20 overs, where do they land?"
+  ],
+  starter:`# Cricket Score Analyzer
+# Finish each function, then press Run, then "Check my work".
+# overs = runs scored in each over, e.g. [8, 12, 6] is 3 overs.
+
+def total_runs(overs):
+    # TODO: return the total runs
+    pass
+
+def run_rate(overs):
+    # TODO: runs per over, rounded to 2 decimals (0 if no overs)
+    pass
+
+def best_over(overs):
+    # TODO: most runs in a single over (0 if no overs)
+    pass
+
+def best_over_number(overs):
+    # TODO: which over was the best, counting from 1 (0 if none)
+    pass
+
+def big_overs(overs, threshold):
+    # TODO: count overs scoring at least threshold runs
+    pass
+
+def projected_score(overs, total_overs=20):
+    # TODO: run rate * total overs, as a whole number
+    pass
+
+
+if __name__ == "__main__":
+    overs = [8, 12, 6, 15, 9, 18, 7, 11, 14, 10]
+    print("Overs so far:", len(overs))
+    print("Total:", total_runs(overs))
+    print("Run rate:", run_rate(overs))
+    print("Best over:", best_over(overs), "runs in over", best_over_number(overs))
+    print("Big overs (12+):", big_overs(overs, 12))
+    print("Projected 20-over score:", projected_score(overs))
+`,
+  solution:`# Cricket Score Analyzer — one possible solution
+
+def total_runs(overs):
+    return sum(overs)
+
+def run_rate(overs):
+    if len(overs) == 0:
+        return 0
+    return round(total_runs(overs) / len(overs), 2)
+
+def best_over(overs):
+    if len(overs) == 0:
+        return 0
+    return max(overs)
+
+def best_over_number(overs):
+    if len(overs) == 0:
+        return 0
+    return overs.index(best_over(overs)) + 1
+
+def big_overs(overs, threshold):
+    count = 0
+    for over in overs:
+        if over >= threshold:
+            count += 1
+    return count
+
+def projected_score(overs, total_overs=20):
+    return round(run_rate(overs) * total_overs)
+
+
+if __name__ == "__main__":
+    overs = [8, 12, 6, 15, 9, 18, 7, 11, 14, 10]
+    print("Overs so far:", len(overs))
+    print("Total:", total_runs(overs))
+    print("Run rate:", run_rate(overs))
+    print("Best over:", best_over(overs), "runs in over", best_over_number(overs))
+    print("Big overs (12+):", big_overs(overs, 12))
+    print("Projected 20-over score:", projected_score(overs))
+`
+},
+{
+  slug:"text-adventure", title:"Text Adventure Mini", level:"Challenge", accent:"#6d4fc2",
+  skills:["nested dictionaries","game state","inventory list"],
+  story:"Before graphics, games were made of words: “You are in the hall. Exits: north, east.” Build the engine of a tiny adventure — rooms connected by exits, movement that respects walls, and an inventory to carry what you find.",
+  reqs:[
+    {label:"available_exits(rooms, room) returns a sorted list of directions you can go from that room",
+     fail:"Exits live at rooms[room][\"exits\"], a dictionary. sorted(...) of its keys gives the directions.",
+     check:`__result = available_exits(ROOMS, "hall") == ["east", "north"]
+__detail = "available_exits(ROOMS, 'hall') gave " + str(available_exits(ROOMS, "hall"))`},
+    {label:"move(rooms, current_room, direction) returns the next room — or the current room if there is no exit that way (walls are real!)",
+     fail:"Look up rooms[current_room][\"exits\"].get(direction, current_room) — .get with a fallback handles walls elegantly.",
+     check:`__result = move(ROOMS, "hall", "north") == "kitchen" and move(ROOMS, "hall", "west") == "hall" and move(ROOMS, "kitchen", "south") == "hall"
+__detail = "move(ROOMS, 'hall', 'west') gave " + str(move(ROOMS, "hall", "west"))`},
+    {label:"room_item(rooms, room) returns the item in that room, or None if there is none",
+     fail:"rooms[room].get(\"item\") returns the item or None automatically — that is exactly the behaviour you want.",
+     check:`__result = room_item(ROOMS, "kitchen") == "brass key" and room_item(ROOMS, "hall") is None
+__detail = "room_item(ROOMS, 'kitchen') gave " + str(room_item(ROOMS, "kitchen"))`},
+    {label:"pick_up(inventory, item) adds the item if it is not already carried, and returns the inventory",
+     fail:"Check `if item not in inventory` before appending, so duplicates never sneak in.",
+     check:`bag = []
+pick_up(bag, "brass key")
+pick_up(bag, "brass key")
+pick_up(bag, "torch")
+__result = bag == ["brass key", "torch"]
+__detail = "inventory ended up as " + str(bag)`},
+    {label:"describe_room(rooms, room) returns text naming the room and its exits, like \"You are in the hall. Exits: east, north.\"",
+     fail:"Join the exits with \", \".join(available_exits(rooms, room)) and build the sentence with an f-string.",
+     check:`__result = describe_room(ROOMS, "hall") == "You are in the hall. Exits: east, north."
+__detail = "describe_room gave " + str(describe_room(ROOMS, "hall"))`}
+  ],
+  hints:[
+    "The map is a dictionary of dictionaries: <code>rooms[\"hall\"][\"exits\"][\"north\"]</code> is \"kitchen\". Read it inside-out.",
+    "<code>dict.get(key, fallback)</code> is your best friend here — missing exits and missing items both become gentle fallbacks instead of crashes.",
+    "In Colab, extend it: add rooms, a locked door that needs the brass key, and a while loop reading <code>input()</code> commands."
+  ],
+  starter:`# Text Adventure Mini
+# Finish each function, then press Run, then "Check my work".
+
+ROOMS = {
+    "hall":    {"exits": {"north": "kitchen", "east": "garden"}, "item": None},
+    "kitchen": {"exits": {"south": "hall"}, "item": "brass key"},
+    "garden":  {"exits": {"west": "hall", "north": "shed"}, "item": "torch"},
+    "shed":    {"exits": {"south": "garden"}, "item": "treasure map"},
+}
+
+def available_exits(rooms, room):
+    # TODO: sorted list of directions from this room
+    pass
+
+def move(rooms, current_room, direction):
+    # TODO: return the next room, or current_room if no exit that way
+    pass
+
+def room_item(rooms, room):
+    # TODO: return the item in the room, or None
+    pass
+
+def pick_up(inventory, item):
+    # TODO: add item if not already carried; return inventory
+    pass
+
+def describe_room(rooms, room):
+    # TODO: "You are in the hall. Exits: east, north."
+    pass
+
+
+if __name__ == "__main__":
+    room = "hall"
+    inventory = []
+    print(describe_room(ROOMS, room))
+    room = move(ROOMS, room, "north")
+    print(describe_room(ROOMS, room))
+    item = room_item(ROOMS, room)
+    if item:
+        pick_up(inventory, item)
+        print("Picked up:", item)
+    room = move(ROOMS, room, "west")
+    print("Tried to go west, still in:", room)
+    print("Inventory:", inventory)
+`,
+  solution:`# Text Adventure Mini — one possible solution
+
+ROOMS = {
+    "hall":    {"exits": {"north": "kitchen", "east": "garden"}, "item": None},
+    "kitchen": {"exits": {"south": "hall"}, "item": "brass key"},
+    "garden":  {"exits": {"west": "hall", "north": "shed"}, "item": "torch"},
+    "shed":    {"exits": {"south": "garden"}, "item": "treasure map"},
+}
+
+def available_exits(rooms, room):
+    return sorted(rooms[room]["exits"].keys())
+
+def move(rooms, current_room, direction):
+    return rooms[current_room]["exits"].get(direction, current_room)
+
+def room_item(rooms, room):
+    return rooms[room].get("item")
+
+def pick_up(inventory, item):
+    if item not in inventory:
+        inventory.append(item)
+    return inventory
+
+def describe_room(rooms, room):
+    exits = ", ".join(available_exits(rooms, room))
+    return f"You are in the {room}. Exits: {exits}."
+
+
+if __name__ == "__main__":
+    room = "hall"
+    inventory = []
+    print(describe_room(ROOMS, room))
+    room = move(ROOMS, room, "north")
+    print(describe_room(ROOMS, room))
+    item = room_item(ROOMS, room)
+    if item:
+        pick_up(inventory, item)
+        print("Picked up:", item)
+    room = move(ROOMS, room, "west")
+    print("Tried to go west, still in:", room)
+    print("Inventory:", inventory)
+`
+}
+];
+
+var currentProject = null;
+var shownHints = 0;
+var lastCheckResults = null;
+
+function buildProfileKey(){
+  return currentProfile ? currentProfile.student.toLowerCase() : "guest";
+}
+function buildCodeKey(slug){ return "vk_build_code_" + buildProfileKey() + "_" + slug; }
+function getBuildDone(){
+  var d = lsGet("vk_build_done_" + buildProfileKey());
+  return (d && typeof d === "object") ? d : {};
+}
+function setBuildDone(slug){
+  var d = getBuildDone();
+  d[slug] = true;
+  lsSet("vk_build_done_" + buildProfileKey(), d);
+}
+function savedBuildCode(p){
+  var code = lsGet(buildCodeKey(p.slug));
+  return (typeof code === "string" && code.trim()) ? code : null;
+}
+
+function renderBuildGrid(){
+  var grid = $("buildGrid");
+  if(!grid) return;
+  var doneMap = getBuildDone();
+  grid.innerHTML = "";
+  BUILD_PROJECTS.forEach(function(p, i){
+    var card = document.createElement("article");
+    card.className = "card proj-card";
+    card.style.setProperty("--accent", p.accent);
+    var chips = p.skills.map(function(s){ return '<span class="chip">' + esc(s) + "</span>"; }).join("");
+    var isDone = !!doneMap[p.slug];
+    var hasWork = !!savedBuildCode(p);
+    var badge = isDone ? '<span class="done-badge">✓ Completed</span>' : "";
+    var btnLabel = isDone ? "Open again" : (hasWork ? "Continue project" : "Start project");
+    card.innerHTML =
+      '<div class="card-top"><span class="card-num">PROJECT ' + (i < 9 ? "0" : "") + (i + 1) + "</span>" + badge + "</div>" +
+      "<h3>" + esc(p.title) + "</h3><p>" + esc(p.story) + "</p>" +
+      '<div class="chips">' + chips + "</div>" +
+      '<div class="card-meta"><span class="level-label">' + esc(p.level) + "</span>" +
+      "<span>" + p.reqs.length + " requirements</span></div>" +
+      '<button class="btn btn-primary" data-project="' + p.slug + '">' + btnLabel +
+      ' <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>';
+    grid.appendChild(card);
+  });
+  grid.querySelectorAll("[data-project]").forEach(function(btn){
+    btn.addEventListener("click", function(){ openProject(btn.getAttribute("data-project")); });
+  });
+}
+
+function openBuild(){
+  renderBuildGrid();
+  $("buildListWrap").hidden = false;
+  $("buildWorkspace").hidden = true;
+  show("build");
+  ensurePyodide();
+}
+$("navBuild").addEventListener("click", openBuild);
+$("homeBuildBtn").addEventListener("click", openBuild);
+$("buildBackBtn").addEventListener("click", openBuild);
+$("engineRetryBtn").addEventListener("click", function(){ ensurePyodide(true); });
+
+function openProject(slug){
+  var p = BUILD_PROJECTS.filter(function(x){ return x.slug === slug; })[0];
+  if(!p) return;
+  currentProject = p;
+  shownHints = 0;
+  lastCheckResults = null;
+  $("wsTitle").textContent = p.title;
+  $("wsLevelPill").textContent = p.level + " · " + p.reqs.length + " requirements";
+  $("wsDonePill").hidden = !getBuildDone()[p.slug];
+  $("wsStory").textContent = p.story;
+  $("wsSkills").innerHTML = p.skills.map(function(s){
+    return '<span class="chip">' + esc(s) + "</span>";
+  }).join("");
+  $("wsFileName").textContent = p.slug + ".py";
+  $("colabLink").href = "https://colab.research.google.com/github/vkansal17/python-practice/blob/main/projects/" + p.slug + ".ipynb";
+  $("programInputs").value = "";
+  $("checkSummary").hidden = true;
+  setConsoleDim("Press “Run my code” and whatever your program prints will appear here.");
+  loadProjectCode();
+  renderReqs(null);
+  renderHints();
+  $("buildListWrap").hidden = true;
+  $("buildWorkspace").hidden = false;
+  show("build");
+  ensurePyodide();
+}
+
+function loadProjectCode(){
+  if(!currentProject) return;
+  var saved = savedBuildCode(currentProject);
+  $("codeEditor").value = saved || currentProject.starter;
+  $("wsSaveState").textContent = saved ? "· your saved code" : "· starter code";
+  updateGutter();
+  $("wsDonePill").hidden = !getBuildDone()[currentProject.slug];
+}
+
+function onProfileChangedForBuild(){
+  renderBuildGrid();
+  if(currentProject && !$("buildWorkspace").hidden){
+    lastCheckResults = null;
+    $("checkSummary").hidden = true;
+    loadProjectCode();
+    renderReqs(null);
+  }
+}
+
+function renderReqs(results){
+  var list = $("wsReqs");
+  list.innerHTML = "";
+  currentProject.reqs.forEach(function(req, i){
+    var li = document.createElement("li");
+    var mark = "○", detail = "";
+    if(results){
+      var r = results[i];
+      if(r.ok){
+        li.className = "pass"; mark = "✓";
+        if(r.detail) detail = r.detail;
+      } else {
+        li.className = "fail"; mark = "✗";
+        detail = r.error ? friendlyErrorText(r.error)
+          : req.fail + (r.detail ? " (" + r.detail + ")" : "");
+      }
+    }
+    li.innerHTML = '<span class="req-mark">' + mark + "</span><span>" + esc(req.label) +
+      (detail ? '<span class="req-detail">' + esc(detail) + "</span>" : "") + "</span>";
+    list.appendChild(li);
+  });
+}
+
+function renderHints(){
+  var box = $("wsHints");
+  box.innerHTML = "";
+  for(var i = 0; i < shownHints; i++){
+    var div = document.createElement("div");
+    div.className = "hint-item";
+    div.innerHTML = "<b>Hint " + (i + 1) + ":</b> " + inline(currentProject.hints[i]);
+    box.appendChild(div);
+  }
+  var btn = $("hintNextBtn");
+  if(shownHints >= currentProject.hints.length){
+    btn.textContent = "All hints shown";
+    btn.disabled = true;
+  } else {
+    btn.textContent = shownHints === 0 ? "Show a hint" : "Show another hint";
+    btn.disabled = false;
+  }
+}
+$("hintNextBtn").addEventListener("click", function(){
+  if(shownHints < currentProject.hints.length){ shownHints++; renderHints(); }
+});
+
+/* ---------- Editor ---------- */
+function updateGutter(){
+  var editor = $("codeEditor");
+  var count = editor.value.split("\n").length;
+  var nums = [];
+  for(var i = 1; i <= count; i++) nums.push(i);
+  $("editorGutter").textContent = nums.join("\n");
+  $("editorGutter").scrollTop = editor.scrollTop;
+}
+function saveEditorCode(){
+  if(!currentProject) return;
+  lsSet(buildCodeKey(currentProject.slug), $("codeEditor").value);
+  $("wsSaveState").textContent = "· saved on this device";
+}
+$("codeEditor").addEventListener("input", function(){ updateGutter(); saveEditorCode(); });
+$("codeEditor").addEventListener("scroll", function(){
+  $("editorGutter").scrollTop = $("codeEditor").scrollTop;
+});
+$("codeEditor").addEventListener("keydown", function(e){
+  var editor = $("codeEditor");
+  if(e.key === "Tab"){
+    e.preventDefault();
+    var start = editor.selectionStart, end = editor.selectionEnd;
+    editor.setRangeText("    ", start, end, "end");
+    updateGutter(); saveEditorCode();
+  } else if(e.key === "Enter"){
+    var pos = editor.selectionStart;
+    var before = editor.value.slice(0, pos);
+    var lineStart = before.lastIndexOf("\n") + 1;
+    var line = before.slice(lineStart);
+    var indent = (line.match(/^[ ]*/) || [""])[0];
+    if(/:\s*$/.test(line)) indent += "    ";
+    if(indent){
+      e.preventDefault();
+      editor.setRangeText("\n" + indent, pos, editor.selectionEnd, "end");
+      updateGutter(); saveEditorCode();
+    }
+  }
+});
+
+$("resetCodeBtn").addEventListener("click", function(){
+  if(!currentProject) return;
+  showModal("Reset to starter code?",
+    "Your current code for " + currentProject.title + " will be replaced with the original starter code. This cannot be undone — use Copy code first if you want to keep your version.",
+    "Yes, reset", function(){
+      $("codeEditor").value = currentProject.starter;
+      saveEditorCode();
+      lastCheckResults = null;
+      $("checkSummary").hidden = true;
+      renderReqs(null);
+      updateGutter();
+      setConsoleDim("Starter code restored. Press “Run my code” to see what it does so far.");
+    });
+});
+$("solutionBtn").addEventListener("click", function(){
+  if(!currentProject) return;
+  showModal("Show one possible solution?",
+    "This replaces the code in your editor with a worked solution for " + currentProject.title + ". Try the hints first if you can — and use Copy code to keep your own version before you peek.",
+    "Show solution", function(){
+      $("codeEditor").value = currentProject.solution;
+      saveEditorCode();
+      updateGutter();
+      setConsoleDim("Solution loaded. Press “Run my code”, read it line by line, then try “Check my work”. Reset brings back the starter code so you can rebuild it yourself.");
+    });
+});
+$("copyCodeBtn").addEventListener("click", function(){
+  var btn = $("copyCodeBtn");
+  var code = $("codeEditor").value;
+  function done(){ btn.textContent = "Copied!"; setTimeout(function(){ btn.textContent = "Copy code"; }, 1800); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(code).then(done, function(){ fallbackCopy(); });
+  } else { fallbackCopy(); }
+  function fallbackCopy(){
+    $("codeEditor").select();
+    try { document.execCommand("copy"); } catch(e){}
+    done();
+  }
+});
+
+/* ---------- Pyodide: Python running in the browser ---------- */
+var PYODIDE_CDN = "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/";
+var pyodide = null;
+var pyState = "idle";   /* idle | loading | ready | failed */
+var pyPromise = null;
+
+var PY_HARNESS = `
+import io, contextlib, json, traceback
+
+_TIPS = {
+    "SyntaxError": "Python could not read this line. Check for a missing colon, bracket or quote.",
+    "IndentationError": "The spacing at the start of a line is off. Lines inside a function or if block need 4 spaces.",
+    "NameError": "A name is used before it exists. Check spelling, and that the variable or function is defined above.",
+    "TypeError": "Two things that do not mix were combined, like text + number. int(), float() or str() can convert.",
+    "ValueError": "A value was the wrong shape, for example int('abc'). Check what is being converted.",
+    "ZeroDivisionError": "Something was divided by zero. Guard that case with an if before dividing.",
+    "IndexError": "A list position does not exist. Remember indexes start at 0 and the last one is len(list) - 1.",
+    "KeyError": "That dictionary key does not exist. Check the spelling, or use .get(key, fallback).",
+    "AttributeError": "That value does not have the method or attribute you asked for. Check the name after the dot.",
+    "EOFError": "Add one answer per line in the Program inputs box, then run again.",
+}
+
+def _friendly_error(exc):
+    if isinstance(exc, SyntaxError):
+        message = "SyntaxError: " + (exc.msg or "invalid syntax")
+        line_no = exc.lineno
+    else:
+        message = "".join(traceback.format_exception_only(type(exc), exc)).strip()
+        line_no = None
+        tb = exc.__traceback__
+        while tb is not None:
+            if tb.tb_frame.f_code.co_filename == "main.py":
+                line_no = tb.tb_lineno
+            tb = tb.tb_next
+    return {"message": message, "line": line_no,
+            "tip": _TIPS.get(type(exc).__name__, ""), "type": type(exc).__name__}
+
+def _make_input(lines):
+    remaining = list(lines)
+    def fake_input(prompt=""):
+        if prompt:
+            print(prompt, end="")
+        if not remaining:
+            raise EOFError("Your program asked for input, but no answers were left.")
+        value = remaining.pop(0)
+        print(value)
+        return value
+    return fake_input
+
+def _run_student(code, inputs_json):
+    out = io.StringIO()
+    error = None
+    ns = {"__name__": "__main__", "input": _make_input(json.loads(inputs_json))}
+    try:
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+            exec(compile(code, "main.py", "exec"), ns)
+    except BaseException as exc:
+        error = _friendly_error(exc)
+    return json.dumps({"out": out.getvalue(), "error": error})
+
+def _check_student(code, checks_json):
+    results = []
+    for check in json.loads(checks_json):
+        ns = {"__name__": "student", "input": _make_input([])}
+        try:
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                exec(compile(code, "main.py", "exec"), ns)
+                exec(compile(check, "check", "exec"), ns)
+            results.append({"ok": bool(ns.get("__result", False)),
+                            "detail": str(ns.get("__detail", "")), "error": None})
+        except BaseException as exc:
+            results.append({"ok": False, "detail": "", "error": _friendly_error(exc)})
+    return json.dumps(results)
+`;
+
+function setEngineUI(state, message){
+  var dot = $("engineDot"), text = $("engineText"), retry = $("engineRetryBtn");
+  dot.className = "engine-dot" + (state === "ready" ? " ready" : state === "failed" ? " failed" : "");
+  text.innerHTML = message;
+  retry.hidden = state !== "failed";
+}
+function ensurePyodide(forceRetry){
+  if(pyState === "ready") return Promise.resolve(pyodide);
+  if(pyState === "loading" && pyPromise) return pyPromise;
+  if(pyState === "failed" && !forceRetry) return Promise.reject(new Error("engine failed"));
+  pyState = "loading";
+  setEngineUI("loading", "<b>Python engine:</b> loading Python into your browser… the first load takes a few seconds, after that Run is instant.");
+  pyPromise = new Promise(function(resolve, reject){
+    function boot(){
+      window.loadPyodide({ indexURL: PYODIDE_CDN }).then(function(py){
+        py.runPython(PY_HARNESS);
+        pyodide = py;
+        pyState = "ready";
+        setEngineUI("ready", "<b>Python engine:</b> ready — your code runs right here in the page. Pick a project and press Run.");
+        resolve(py);
+      }).catch(function(err){ fail(err); });
+    }
+    function fail(err){
+      pyState = "failed";
+      pyPromise = null;
+      setEngineUI("failed", "<b>Python engine:</b> could not load, so Run and Check are paused. Check your internet connection and try again — your code is still saved here, the tests and dashboard work as normal, and every project can open in Google Colab instead.");
+      reject(err);
+    }
+    if(window.loadPyodide){ boot(); return; }
+    var script = document.createElement("script");
+    script.src = PYODIDE_CDN + "pyodide.js";
+    script.onload = boot;
+    script.onerror = fail;
+    document.head.appendChild(script);
+  });
+  /* Avoid unhandled-rejection noise when loading in the background. */
+  pyPromise.catch(function(){});
+  return pyPromise;
+}
+
+function setConsoleDim(text){
+  $("consoleOut").innerHTML = '<span class="dim">' + esc(text) + "</span>";
+}
+function friendlyErrorText(error){
+  var where = error.line ? "Line " + error.line + " — " : "";
+  return where + error.message + (error.tip ? " " + error.tip : "");
+}
+function renderConsole(result){
+  var html = "";
+  if(result.out) html += esc(result.out.replace(/\n$/, ""));
+  if(result.error){
+    if(html) html += "\n";
+    html += '<span class="err">⚠ ' + esc(friendlyErrorText(result.error)) + "</span>";
+  }
+  if(!html){
+    html = '<span class="dim">Your program ran, but printed nothing. Add a print() to see what your code is doing.</span>';
+  }
+  $("consoleOut").innerHTML = html;
+}
+
+var buildBusy = false;
+function setBuildBusy(busy, label){
+  buildBusy = busy;
+  $("runCodeBtn").disabled = busy;
+  $("checkCodeBtn").disabled = busy;
+  if(label) setConsoleDim(label);
+}
+function withEngine(action){
+  if(buildBusy || !currentProject) return;
+  setBuildBusy(true, pyState === "ready" ? "Running…" : "Loading Python engine…");
+  ensurePyodide(true).then(function(py){
+    /* Let the "Running…" state paint before Python takes the thread. */
+    return new Promise(function(r){ setTimeout(r, 30); }).then(function(){ action(py); });
+  }).catch(function(){
+    setConsoleDim("The Python engine could not load, so code cannot run in this page right now. Your code is saved — try loading again, or open this project in Google Colab below.");
+  }).then(function(){ setBuildBusy(false); });
+}
+
+$("runCodeBtn").addEventListener("click", function(){
+  withEngine(function(py){
+    var inputs = $("programInputs").value.split("\n");
+    if(inputs.length === 1 && inputs[0] === "") inputs = [];
+    var raw = py.globals.get("_run_student")($("codeEditor").value, JSON.stringify(inputs));
+    renderConsole(JSON.parse(raw));
+  });
+});
+
+$("checkCodeBtn").addEventListener("click", function(){
+  withEngine(function(py){
+    var checks = currentProject.reqs.map(function(r){ return r.check; });
+    var raw = py.globals.get("_check_student")($("codeEditor").value, JSON.stringify(checks));
+    var results = JSON.parse(raw);
+    lastCheckResults = results;
+    renderReqs(results);
+    var passed = results.filter(function(r){ return r.ok; }).length;
+    var summary = $("checkSummary");
+    summary.hidden = false;
+    if(passed === results.length){
+      var wasDone = !!getBuildDone()[currentProject.slug];
+      setBuildDone(currentProject.slug);
+      $("wsDonePill").hidden = false;
+      summary.className = "check-summary all-pass";
+      summary.innerHTML = "<b>All " + results.length + " requirements passing — project complete!</b> " +
+        "You built a working " + esc(currentProject.title) + ". Try stretching it: change the demo values, add a feature of your own, or open it in Colab and keep going.";
+      setConsoleDim("Every check passed. Press “Run my code” to watch your finished program work.");
+      if(!wasDone) confetti();
+    } else {
+      summary.className = "check-summary";
+      var firstError = results.filter(function(r){ return r.error; })[0];
+      summary.innerHTML = "<b>" + passed + " of " + results.length + " requirements passing.</b> " +
+        (firstError
+          ? "Your code hit an error before some checks could run — the requirement list on the left shows where. Fix that first, then check again."
+          : "Look at the ✗ requirements on the left — each one has a nudge for what to try next. Small steps: fix one, check again.");
+      setConsoleDim("Checks finished: " + passed + " of " + results.length + " passing. Details are in the Requirements list.");
+    }
+    summary.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+});
+
+renderBuildGrid();
 
 /* ================= Modal ================= */
 function showModal(title, text, confirmLabel, cb){
