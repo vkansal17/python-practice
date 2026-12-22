@@ -623,9 +623,9 @@
   <main id="homeView">
     <section class="hero">
       <div>
-        <span class="eyebrow"><span class="dot"></span> 12 lessons · 900 questions · 9 topics</span>
+        <span class="eyebrow"><span class="dot"></span> 13 lessons · 900 questions · 9 topics</span>
         <h1>Python, one smart question <span class="hl">at a time.</span></h1>
-        <p class="lede">Practical questions on real code and the theory around it — predicting output, tracing logic, hunting bugs, and the computer-systems and cyber-safety ideas from your Class XI syllabus. Every topic has a full bank of 100 questions, and every answer comes with a friendly explanation, so a wrong pick still teaches you something.</p>
+        <p class="lede">Practical questions on real code and the theory around it — predicting output, tracing logic, hunting bugs, and the computer-systems, flowchart and cyber-safety ideas from your Class XI syllabus. Every topic has a full bank of 100 questions, and every answer comes with a friendly explanation, so a wrong pick still teaches you something.</p>
         <div class="hero-stats">
           <div><b>9</b><span>topics</span></div>
           <div><b>100</b><span>questions per topic</span></div>
@@ -644,7 +644,7 @@
     <section class="build-banner">
       <div>
         <h3>Learn — read the concepts in order</h3>
-        <p>New to a topic, or shaky on one? 12 short lessons walk through the whole syllabus in the order that makes sense — how computers work and binary first, then Python step by step, debugging, and staying safe online. Each lesson ends with a button straight into its practice questions, and into Build projects where relevant.<span id="learnBannerProgress"></span></p>
+        <p>New to a topic, or shaky on one? 13 short lessons walk through the whole syllabus in the order that makes sense — how computers work, binary and flowcharts first, then Python step by step, debugging, and staying safe online. Each lesson ends with a button straight into its practice questions, and into Build projects where relevant.<span id="learnBannerProgress"></span></p>
       </div>
       <button class="btn btn-primary" id="homeLearnBtn">
         Start learning
@@ -904,9 +904,9 @@
   <main id="learnView" class="learn-shell" hidden>
     <div id="learnListWrap">
       <section class="learn-head">
-        <span class="eyebrow"><span class="dot"></span> <span id="learnEyebrowText">12 lessons · read in order</span></span>
+        <span class="eyebrow"><span class="dot"></span> <span id="learnEyebrowText">13 lessons · read in order</span></span>
         <h2>Learn the concepts, <span class="hl">step by step.</span></h2>
-        <p>Short reading lessons in the order that makes sense — how computers work first, then Python from first steps to modules, debugging, and staying safe online. Each lesson builds on the ones before it, shows real code with its output, and ends with a button into the matching practice questions — and into Build projects where the topic has them.</p>
+        <p>Short reading lessons in the order that makes sense — how computers work, number systems and flowcharts first, then Python from first steps to modules, debugging, and staying safe online. Each lesson builds on the ones before it, shows real code with its output, and ends with a button into the matching practice questions — and into Build projects where the topic has them.</p>
       </section>
       <section class="learn-progress" aria-label="Reading progress">
         <div class="learn-progress-head">
@@ -2780,9 +2780,9 @@ TESTS.push(
   ])
 },
 {
-  id:"t8", num:"TEST 08", title:"Computer Systems & Boolean Logic", accent:"#4a4e8f", level:2,
-  desc:"How computers are built and how they think in binary: hardware, memory and software, number systems, Boolean algebra and logic gates.",
-  chips:["CPU & memory", "number systems", "logic gates", "truth tables"],
+  id:"t8", num:"TEST 08", title:"Computer Systems, Boolean & Flowcharts", accent:"#4a4e8f", level:2,
+  desc:"How computers are built and how they think: hardware, memory and software, number systems, Boolean algebra, logic gates, and algorithms & flowcharts.",
+  chips:["CPU & memory", "number systems", "logic gates", "algorithms & flowcharts"],
   questions: rowsToQuestions([
     ["Computer organisation", "Which part of the computer is called its brain, doing the processing?", "", "The CPU (Central Processing Unit)", "The monitor", "The hard disk", "The keyboard", "Processing happens in one central chip.", "The CPU executes instructions and coordinates everything else, which is why it is called the brain of the computer. Storage and input/output devices support it but do not process.", "CPU = the brain that processes."],
     ["Computer organisation", "Inside the CPU, which unit performs arithmetic and logical operations like addition and comparison?", "", "The ALU (Arithmetic Logic Unit)", "The control unit", "The cache", "The bus", "Its name contains the two kinds of operation it does.", "The ALU performs arithmetic (add, subtract) and logic (AND, OR, comparisons). The control unit directs traffic; the ALU does the actual calculating.", "ALU calculates and compares."],
@@ -3287,6 +3287,64 @@ var REPLACEMENT_ROWS = {
 TESTS.forEach(function(t){
   t.questions = t.questions.map(function(q){
     var r = REPLACEMENT_ROWS[q.qid];
+    if(!r) return q;
+    var fresh = G(r[0], r[1], r[2], r[3], [r[4], r[5], r[6]], r[7], r[8], r[9]);
+    fresh.qid = q.qid;
+    return fresh;
+  });
+});
+
+
+/* ================= Syllabus-alignment swaps =================
+   Aligned to the updated Class XI syllabus site (Python4CS chapterwise
+   notes): algorithms & flowcharts, tokens / keywords / identifiers /
+   literals / complex numbers / dynamic typing, operator precedence,
+   augmented assignment, print sep/end, string classification and
+   lstrip/rstrip, loop-else, list comprehensions, statistics.mode,
+   deleting a whole tuple, tuple relational comparison and creating
+   tuples at runtime. Each swap replaces a question from a
+   most-repeated pattern group (or an over-represented skill) in the
+   same slot, so qids, the 100-per-topic count and progress tracking
+   are unchanged. Row format matches REPLACEMENT_ROWS above; every
+   code snippet was executed in CPython to verify the marked answer. */
+var SYLLABUS_ROWS = {
+  "t1-q21": ["Keywords", "Which of these is a Python keyword — a reserved word you cannot use as a variable name?", "", "`for`", "`total_marks`", "`print`", "`marks2`", "Keywords are words Python keeps for its own grammar, like if and while.", "for is a keyword: it starts a loop, so Python will not let you name a variable for. total_marks and marks2 are ordinary identifiers you invent, and print is a built-in function, not a keyword. Keywords include if, else, while, class, import, return, True, False and None.", "Keywords are reserved for Python — never use them as names."],
+  "t1-q33": ["Tokens", "In the line `total = price * 2`, how many tokens does Python read?", "", "`5` — total, =, price, * and 2", "`3` — total, price and 2", "`4` — total, =, price and *", "`2` — the left side and the right side", "A token is the smallest meaningful piece of a program. Count every name, symbol and value.", "Python splits the line into five tokens: the identifier total, the operator =, the identifier price, the operator * and the literal 2. Spaces are not tokens; they just separate them. Reading a program token by token is the first step Python takes.", "Tokens are the smallest pieces: names, operators, literals, punctuation."],
+  "t1-q46": ["Data types", "What does this print?", "z = 3 + 4j\nprint(type(z))", "`<class 'complex'>`", "`<class 'float'>`", "`<class 'int'>`", "`<class 'str'>`", "The letter j after the 4 is the clue — this is not an ordinary decimal.", "3 + 4j is a complex number: a real part (3) plus an imaginary part (4j). Python writes the imaginary unit as j, and type(z) is complex. Complex numbers turn up in advanced maths and engineering; z.real is 3.0 and z.imag is 4.0.", "A number with a j part, like 3 + 4j, is complex."],
+  "t1-q54": ["Identifiers", "What does this print?", "marks = 80\nMarks = 90\nprint(marks)", "`80`", "`90`", "`170`", "An error — the name is used twice", "Identifiers are case-sensitive. Are marks and Marks the same name?", "marks and Marks are two different identifiers because Python is case-sensitive, so print(marks) shows 80 and the 90 sits in a separate variable. This is why consistent naming matters: one capital letter creates a brand-new variable instead of updating the old one.", "marks, Marks and MARKS are three different identifiers."],
+  "t1-q69": ["Dynamic typing", "What does this print?", "x = 10\nx = \"ten\"\nprint(type(x))", "`<class 'str'>`", "`<class 'int'>`", "An error — x was declared as a number", "`<class 'bool'>`", "In Python the type belongs to the value, not to the variable name.", "x first holds the int 10, then holds the str \"ten\" — perfectly legal, because Python is dynamically typed: you never declare a variable's type, and it can hold a different type later. The type travels with the value currently stored.", "Dynamic typing: a variable can hold an int now and text later."],
+  "t1-q76": ["Literals", "Which of these is a string literal?", "", "`\"hello\"`", "`hello` (a bare name)", "`print`", "`=`", "A literal is a fixed value written directly in the code. Text literals wear quotes.", "\"hello\" is a string literal — a fixed text value written in the program. Bare hello would be an identifier (a variable name), print is a built-in function and = is an operator. Other literals: 42 (int), 3.14 (float), True (bool) and None.", "Literal = fixed value written in code: 42, 3.14, \"hello\", True."],
+  "t2-q27": ["Operator precedence", "What does this print?", "print(2 + 3 * 4 ** 2)", "`50`", "`146`", "`400`", "`20`", "Work in precedence order: ** first, then *, then +.", "4 ** 2 = 16 first, then 3 * 16 = 48, then 2 + 48 = 50. Reading strictly left to right would give a wrong answer — precedence, not position, decides the order. Brackets override precedence whenever you want a different order.", "Precedence: brackets, then **, then * /, then + -."],
+  "t2-q30": ["Operator precedence", "What does this print?", "print(True or False and False)", "`True`", "`False`", "An error — you cannot mix and with or", "`None`", "and binds more tightly than or, so group the and part first.", "False and False is False, and then True or False is True. Because and has higher precedence than or, the expression means True or (False and False). When mixing and/or, brackets make your meaning obvious to every reader.", "and is worked out before or; not comes before both."],
+  "t2-q31": ["Augmented assignment", "After this code runs, what value does `x` hold?", "x = 20\nx //= 3\nx %= 4", "`2`", "`6`", "`20`", "`0`", "//= stores the whole part of the division; %= then stores the remainder.", "x //= 3 means x = 20 // 3 = 6. Then x %= 4 means x = 6 % 4 = 2. Every operator has an augmented form — +=, -=, *=, /=, //=, %=, **= — each meaning: calculate with the current value and store the result back.", "x //= n and x %= n update x in place, like += does."],
+  "t2-q28": ["print() sep & end", "What exactly appears on the screen?", "print(\"A\", \"B\", sep=\"-\", end=\"!\")\nprint(\"C\")", "`A-B!C` (all on one line)", "`A-B!` then `C` on the next line", "`A B!C`", "`A-B C`", "sep replaces the space between items; end replaces the new line after printing.", "sep=\"-\" joins A and B with a hyphen, and end=\"!\" puts ! instead of a new line, so the next print continues on the same line: A-B!C. By default sep is a single space and end is a new line.", "sep joins the items; end is what print leaves behind."],
+  "t2-q92": ["String classification", "What does this print?", "print(\"3.14\".isdigit(), \"314\".isdigit())", "`False True`", "`True True`", "`True False`", "`False False`", "isdigit() checks every character. Is a decimal point a digit?", "\"314\" is all digits, so isdigit() is True; \"3.14\" contains a dot, which is not a digit, so it is False. The classification family — isalpha(), isdigit(), isalnum(), isupper(), islower(), isspace() — answers True/False questions about what a string is made of.", "isdigit() is True only when every character is a digit — dots fail."],
+  "t2-q100": ["String methods", "What does this print?", "name = \"  Meera  \"\nprint(\"[\" + name.lstrip() + \"]\")\nprint(\"[\" + name.rstrip() + \"]\")", "`[Meera  ]` then `[  Meera]` (each on its own line)", "`[  Meera]` then `[Meera  ]` (each on its own line)", "`[Meera]` twice", "`[  Meera  ]` twice", "lstrip removes spaces from the left only; rstrip from the right only. The brackets show what survived.", "lstrip() removes the leading spaces but keeps the trailing ones: [Meera  ]. rstrip() does the opposite: [  Meera]. Plain strip() cleans both ends at once. The original string is unchanged — each method returns a new one.", "lstrip = left only, rstrip = right only, strip = both ends."],
+  "t4-q48": ["Loop else", "What does this print?", "for n in [4, 7, 9]:\n    if n == 7:\n        print(\"Found\")\n        break\nelse:\n    print(\"Missing\")", "`Found`", "`Found` then `Missing`", "`Missing`", "Nothing prints", "The else belongs to the for loop. It runs only if the loop finishes without break.", "The loop finds 7, prints Found and breaks — and because break ended the loop, the loop's else block is skipped. Loop-else is Python's built-in search pattern: else means “searched everything, never broke out, so it was not there”.", "Loop else runs only when the loop completes without break."],
+  "t4-q52": ["Loop else", "What does this print?", "n = 1\nwhile n <= 3:\n    print(n)\n    n += 1\nelse:\n    print(\"Done\")", "`1 2 3 Done` (each on its own line)", "`1 2 3` (each on its own line)", "`Done` only", "`1 2 Done` (each on its own line)", "No break here — the condition simply becomes false. What does that mean for the else?", "The while loop prints 1, 2, 3, then n becomes 4 and the condition fails. Because the loop ended normally, without break, its else runs and prints Done. The same rule applies to for and while loops.", "A loop that ends on its own condition still runs its else."],
+  "t4-q63": ["List comprehension", "What does this print?", "squares = [x * x for x in range(1, 5)]\nprint(squares)", "`[1, 4, 9, 16]`", "`[1, 4, 9, 16, 25]`", "`1 4 9 16`", "`[2, 4, 6, 8]`", "Read it as: for each x in range(1, 5), collect x * x into a list.", "The comprehension builds a list by running the loop inside the brackets: x takes 1, 2, 3, 4 and x * x is collected each time, giving [1, 4, 9, 16]. It is the one-line version of creating an empty list and appending in a for loop.", "[expression for x in sequence] builds a list in one line."],
+  "t4-q65": ["List comprehension", "What does this print?", "evens = [x for x in range(1, 11) if x % 2 == 0]\nprint(evens)", "`[2, 4, 6, 8, 10]`", "`[1, 3, 5, 7, 9]`", "`[0, 2, 4, 6, 8, 10]`", "`[2, 4, 6, 8]`", "The if inside a comprehension is a filter: only values passing it are collected.", "x runs from 1 to 10, and only values where x % 2 == 0 pass the filter, so the list is [2, 4, 6, 8, 10]. A comprehension can transform values, filter them, or do both at once.", "Add if inside a comprehension to keep only matching items."],
+  "t4-q67": ["List comprehension", "What does this print?", "words = [\"pen\", \"book\", \"bag\"]\nlengths = [len(w) for w in words]\nprint(lengths)", "`[3, 4, 3]`", "`[pen, book, bag]`", "`10`", "`[4, 3, 3]`", "For each word, collect its length — in the same order as the words.", "len(w) is worked out for each word in turn: pen has 3 letters, book 4, bag 3, so lengths is [3, 4, 3]. The comprehension preserves the order of the original list.", "Comprehensions keep order: one result per input item."],
+  "t7-q66": ["statistics module", "What does this print?", "import statistics\nprint(statistics.mode([\"red\", \"blue\", \"red\", \"green\", \"red\"]))", "`red`", "`blue`", "`3`", "An error — mode only works on numbers", "Mode means most frequent value. Count how often each colour appears.", "red appears three times, more than blue or green, so statistics.mode returns \"red\". Mode works on text as well as numbers — it simply finds the most common value, like the most popular colour in a class survey.", "statistics.mode finds the most frequent value, text included."],
+  "t7-q62": ["Tuples", "What happens here?", "t = (1, 2, 3)\ndel t\nprint(t)", "`NameError` — t no longer exists", "`TypeError` — tuples cannot be deleted", "`(1, 2, 3)`", "`None`", "del removes the whole name. What is left for print to show?", "del t deletes the entire tuple and its name, so print(t) crashes with NameError — t does not exist any more. Contrast del t[0], which raises TypeError: you may delete a whole tuple, but never one item inside it, because tuples are immutable.", "del removes the whole tuple; deleting one item is forbidden."],
+  "t7-q64": ["Tuple comparison", "What does this print?", "print((1, (2, 3)) < (1, (2, 4)))", "`True`", "`False`", "An error — tuples cannot contain tuples", "An error — tuples cannot be compared with <", "Tuples compare item by item. The first items are equal, so look inside the second items.", "Comparison goes item by item: 1 equals 1, so Python compares the nested tuples (2, 3) and (2, 4); 2 equals 2, then 3 < 4 decides it — True. Relational operators (<, >, <=, >=) compare tuples lexicographically, like words in a dictionary.", "Tuple comparison: first differing item decides."],
+  "t7-q70": ["Tuples", "A tuple built while the program runs, from current values. What does this print?", "a = 4\nb = 7\nt = (a, b, a + b)\nprint(t)", "`(4, 7, 11)`", "`(a, b, a + b)`", "`(4, 7, 28)`", "An error — tuples must contain fixed values", "The expressions inside the brackets are evaluated first, then packed.", "a + b is worked out as 11, and the current values are packed into the tuple (4, 7, 11). Tuples are often created at runtime like this — from variables, calculations or user input converted with tuple(...). Changing a afterwards would not change t; it captured the values of that moment.", "Tuples can be built at runtime from variables and expressions."],
+  "t8-q50": ["Algorithms", "What is an algorithm?", "", "A step-by-step set of instructions for solving a problem, in a definite order", "A computer program written in Python", "A type of flowchart symbol", "A list of data stored in memory", "Think of a recipe: ordered steps that anyone could follow to reach the result.", "An algorithm is a finite, ordered sequence of clear steps that solves a problem — like a recipe. A program is an algorithm translated into a programming language; the algorithm itself is language-independent, which is why the same algorithm can be written in Python, Java or pseudocode.", "Algorithm = ordered steps that solve a problem."],
+  "t8-q53": ["Algorithms", "Which of these steps makes an algorithm badly defined?", "", "“Add some marks until the total looks right” — vague, with no exact rule", "“Input the three marks”", "“Add the marks and divide by 3”", "“Print the average”", "Every step of an algorithm must be definite: exactly one meaning, no guessing.", "“Until it looks right” is ambiguous — two people would do different things, so the step is not definite. Good algorithm steps are precise, finite in number, and each one is actually doable. Input, calculate and print steps like the others are exactly right.", "Algorithm steps must be definite, finite and doable."],
+  "t8-q58": ["Pseudocode", "Which of these is pseudocode?", "", "INPUT marks; IF marks >= 40 THEN PRINT \"Pass\"", "print(\"Pass\")  # actual Python code", "A diamond shape with Yes and No arrows", "1010 0110 1111", "Pseudocode looks like a program but is written for humans, not a computer.", "INPUT marks; IF marks >= 40 THEN PRINT \"Pass\" is pseudocode: structured plain English that shows the logic without obeying any language's exact syntax. It sits between an algorithm in words and real code, and converts easily into either a flowchart or a program.", "Pseudocode = program logic in structured plain English."],
+  "t8-q60": ["Flowcharts", "In a flowchart, an oval (rounded) shape labelled Start or Stop is called:", "", "A terminator — it marks where the flowchart begins and ends", "A decision box", "A process box", "A connector", "Its job is to terminate — to start and finish the flow.", "The oval is the terminator symbol: every flowchart has a Start terminator and at least one Stop terminator. Decisions use a diamond, processes a rectangle, and input/output a parallelogram.", "Oval = terminator (Start / Stop)."],
+  "t8-q69": ["Flowcharts", "A parallelogram in a flowchart represents:", "", "Input or output — reading data in or displaying results", "A decision with Yes/No branches", "The start of the flowchart", "A calculation step", "Its slanted sides are the classic symbol for data entering or leaving.", "The parallelogram is the input/output symbol: steps like “Input marks” and “Print average” go in parallelograms. Calculations go in rectangles, decisions in diamonds, and Start/Stop in ovals.", "Parallelogram = input / output."],
+  "t8-q51": ["Flowcharts", "A diamond shape in a flowchart always contains:", "", "A condition or question, with Yes and No exits", "A calculation", "The word Start", "Data to be printed", "The diamond is where the flow splits into two paths.", "The diamond is the decision symbol: it holds a condition such as “Is a > b?” and has two outgoing arrows, labelled Yes and No (True/False). It is how selection and loop conditions are drawn in a flowchart.", "Diamond = decision, with Yes and No exits."],
+  "t8-q54": ["Flowcharts", "The step “total = total + marks” belongs in which flowchart symbol?", "", "A rectangle — the process symbol", "A parallelogram", "A diamond", "An oval", "Updating a variable is processing, not input, output or a decision.", "Rectangles are process symbols: calculations and assignments like total = total + marks go inside them. Parallelograms are for input/output, diamonds for decisions, ovals for Start/Stop.", "Rectangle = process (calculations and assignments)."],
+  "t8-q56": ["Flowcharts", "In a flowchart, arrows and small circles (connectors) are used to:", "", "Show the direction of flow, and join parts of the chart that are separated", "Store data values", "Mark decisions", "Replace the Start and Stop symbols", "Arrows are the roads of the flowchart; connectors are bridges between distant parts.", "Flow lines (arrows) show the order in which steps execute, including loop-back arrows. A small circle connector joins two separated parts of a chart — for example when a flowchart continues on another page — so the flow can be followed without a tangle of long arrows.", "Arrows show flow; connectors join separated parts."],
+  "t8-q62": ["Flowcharts", "A flowchart arrow that loops back to an earlier decision diamond represents which building block?", "", "Iteration — repeating steps while a condition holds", "Sequence — steps one after another", "Selection — choosing between two paths once", "Deletion — removing steps", "Going back and repeating is one of the three basic building blocks of every algorithm.", "The loop-back arrow is iteration: steps repeat until the decision condition changes. The three building blocks are sequence (steps in order), selection (diamond choosing a path) and iteration (repeating). Every algorithm, however complex, is built from just these three.", "Sequence, selection, iteration — the three building blocks."],
+  "t8-q64": ["Flowcharts", "A flowchart inputs a and b, then a diamond asks “Is a > b?” — Yes prints a, No prints b. If a = 7 and b = 12, what is printed?", "", "`12`", "`7`", "`19`", "Nothing — the diamond has no answer", "Follow the flow: test the condition with the actual values, then take that exit.", "7 > 12 is false, so the flow takes the No exit and prints b, which is 12. This flowchart finds the larger of two numbers: whichever branch is taken, the bigger value is printed. Tracing a flowchart with sample values like this is called a dry run.", "Trace the diamond with real values to see which path is taken."],
+  "t8-q34": ["Dry run", "Dry-run this algorithm: sum = 0, i = 1; while i <= 4: sum = sum + i, then i = i + 1; print sum. What is printed?", "", "`10`", "`4`", "`6`", "`15`", "Trace it in a table: i takes 1, 2, 3, 4 and sum grows each round.", "The rounds add 1, then 2, then 3, then 4: sum goes 0 → 1 → 3 → 6 → 10, and when i becomes 5 the condition fails and 10 is printed. Writing each variable's value after every step — a trace table — is how you dry-run an algorithm before coding it.", "Dry run with a trace table: track every variable, every round."],
+  "t8-q100": ["Flowcharts", "A sum flowchart loops back to its decision diamond, but the step i = i + 1 was forgotten. What happens?", "", "The loop never ends — i never changes, so the condition stays true forever", "It prints the correct sum anyway", "It stops after one round", "The flowchart turns into pseudocode", "For a loop to finish, something inside it must move the condition towards false.", "Without i = i + 1, i keeps its starting value, the diamond's condition stays true, and the flow loops forever — an infinite loop. Every iteration needs an update step that eventually makes the condition false; forgetting it is the classic flowchart (and program) bug.", "No update step = infinite loop."]
+};
+TESTS.forEach(function(t){
+  t.questions = t.questions.map(function(q){
+    var r = SYLLABUS_ROWS[q.qid];
     if(!r) return q;
     var fresh = G(r[0], r[1], r[2], r[3], [r[4], r[5], r[6]], r[7], r[8], r[9]);
     fresh.qid = q.qid;
@@ -5983,7 +6041,7 @@ $("checkCodeBtn").addEventListener("click", function(){
 
 renderBuildGrid();
 
-/* Learn tab: 12 reading lessons in logical learning order.
+/* Learn tab: 13 reading lessons in logical learning order.
    Each lesson maps to existing practice topics (t1..t9) and Build projects. */
 var LESSONS = [
 {
@@ -6028,7 +6086,7 @@ var LESSONS = [
     ] },
     { h: "Software: the instructions themselves", body: [
       { p: "Hardware is useless without **software** — the programs. Software comes in two families. **System software** runs the machine itself: the **operating system** (Windows, macOS, Linux, Android) manages files, memory, devices and security, and utility programs handle jobs like antivirus scans and backups. **Application software** is what you use for your own work: browsers, games, word processors, and the Python programs you are about to write." },
-      { p: "One more idea matters for this course: computers only understand **machine language** (binary instructions). A **language processor** translates human-friendly code into that form. A **compiler** translates the whole program first, then runs it. An **interpreter** translates and runs line by line. Python uses an interpreter, which is why it can point at the exact line where something went wrong — you will use that in Lesson 11." },
+      { p: "One more idea matters for this course: computers only understand **machine language** (binary instructions). A **language processor** translates human-friendly code into that form. A **compiler** translates the whole program first, then runs it. An **interpreter** translates and runs line by line. Python uses an interpreter, which is why it can point at the exact line where something went wrong — you will use that in Lesson 12." },
       { p: "Finally, computers come in sizes: **supercomputers** for weather forecasting and research, **mainframes** for banks handling millions of transactions, **personal computers** for one user at a desk, and tiny **embedded computers** hidden inside washing machines, cars and watches." }
     ] }
   ],
@@ -6080,7 +6138,7 @@ var LESSONS = [
       { p: "This is why you see hexadecimal in colour codes like #FF5733 and in memory addresses: it packs a lot of binary into a few characters. Each hex digit is exactly 4 bits, and two hex digits make one byte." }
     ] },
     { h: "How text is stored: character codes", body: [
-      { p: "Letters are stored as numbers too. In the **ASCII** code, capital A is 65, B is 66, and so on up to Z = 90; lowercase a is 97. Digits are characters as well: the character “5” has code 53, which is not the number 5 — remember this when Python treats “5” as text in Lesson 4. **Unicode** extends the idea to cover the scripts of the world, including Devanagari, which is why your phone can show Hindi, emojis and English side by side." }
+      { p: "Letters are stored as numbers too. In the **ASCII** code, capital A is 65, B is 66, and so on up to Z = 90; lowercase a is 97. Digits are characters as well: the character “5” has code 53, which is not the number 5 — remember this when Python treats “5” as text in Lesson 5. **Unicode** extends the idea to cover the scripts of the world, including Devanagari, which is why your phone can show Hindi, emojis and English side by side." }
     ] },
     { h: "Boolean logic and gates", body: [
       { p: "**Boolean** values have only two possibilities: True/False, or 1/0. Three basic operations combine them. **AND** gives 1 only when both inputs are 1. **OR** gives 1 when at least one input is 1. **NOT** flips its single input. Electronic circuits called **logic gates** perform these operations, and a **truth table** lists every possible input combination with its output. With 2 inputs there are 2² = 4 rows; with n inputs, 2ⁿ rows." },
@@ -6091,7 +6149,7 @@ var LESSONS = [
         ["1", "1", "1", "1", "0"]
       ] } },
       { p: "**XOR** (exclusive OR) gives 1 when the inputs are different. Two more gates are built by adding NOT: **NAND** is NOT-AND (0 only when both inputs are 1) and **NOR** is NOT-OR (1 only when both inputs are 0). NAND and NOR are called universal gates because any other gate can be built from them alone." },
-      { p: "Boolean algebra also has simplifying laws. The ones worth remembering: A AND 1 = A; A OR 0 = A; A AND NOT A = 0; A OR NOT A = 1; and **De Morgan's laws** — NOT (A AND B) = (NOT A) OR (NOT B), and NOT (A OR B) = (NOT A) AND (NOT B). You will meet AND, OR and NOT again as Python operators in Lesson 4." }
+      { p: "Boolean algebra also has simplifying laws. The ones worth remembering: A AND 1 = A; A OR 0 = A; A AND NOT A = 0; A OR NOT A = 1; and **De Morgan's laws** — NOT (A AND B) = (NOT A) OR (NOT B), and NOT (A OR B) = (NOT A) AND (NOT B). You will meet AND, OR and NOT again as Python operators in Lesson 5." }
     ] }
   ],
   mistakes: [
@@ -6110,14 +6168,129 @@ var LESSONS = [
   ]
 },
 {
+  id: "algorithms-flowcharts",
+  title: "Algorithms & Flowcharts",
+  sub: "Planning the logic before the code: algorithms, pseudocode, flowchart symbols and dry runs",
+  accent: "#4a4e8f",
+  topics: ["t8"],
+  projects: [],
+  intro: "Before Python syntax, learn to plan. A program is only as good as the logic behind it, and that logic is first written as an **algorithm** — a clear, ordered set of steps — then drawn as a **flowchart** or written as **pseudocode**. This is computational thinking: breaking a problem into small, exact steps a computer can follow. The decisions and loops you draw here become the `if` and `for` statements of the Python lessons ahead.",
+  sections: [
+    { h: "What is an algorithm?", body: [
+      { p: "An **algorithm** is a step-by-step set of instructions for solving a problem, in a definite order — like a recipe. The same algorithm can later be written in Python or any other language; the logic comes first, the language second." },
+      { list: [
+        "**Input** — it takes in data to work on (zero or more values).",
+        "**Definite** — every step has exactly one meaning. “Add some marks until it looks right” is not an algorithm step; “add the three marks” is.",
+        "**Finite** — it must finish after a limited number of steps, never loop forever.",
+        "**Output** — it produces a result.",
+        "**Effective** — each step is simple enough to actually carry out."
+      ] },
+      { p: "Good problem-solvers **decompose** first: split a big problem into smaller steps. “Find the average of three marks” decomposes into: input the marks, add them, divide by 3, print the average. Each piece is trivial on its own — that is the point." }
+    ] },
+    { h: "Pseudocode: logic in plain English", body: [
+      { p: "**Pseudocode** writes the algorithm in structured plain English that looks a little like code but obeys no language's exact rules. Capitalised words like INPUT, PRINT, IF, THEN, ELSE and WHILE mark the actions. Here is “print the larger of two numbers”:" },
+      { list: [
+        "INPUT a and b",
+        "IF a > b THEN PRINT a",
+        "ELSE PRINT b"
+      ] },
+      { p: "Anyone can read that, and it converts directly into a flowchart or into Python. Pseudocode is where you catch logic mistakes cheaply, before syntax gets in the way." }
+    ] },
+    { h: "Flowchart symbols", body: [
+      { p: "A **flowchart** draws the algorithm as boxes joined by arrows. Each shape has a fixed meaning — learn this table, it is a favourite exam question:" },
+      { table: { head: ["Symbol", "Shape", "Used for"], rows: [
+        ["**Terminator**", "Oval", "Start and Stop — every flowchart begins and ends here"],
+        ["**Input / Output**", "Parallelogram", "Reading data in, or displaying results"],
+        ["**Process**", "Rectangle", "Calculations and assignments, like `total = total + marks`"],
+        ["**Decision**", "Diamond", "A condition with two exits, labelled Yes and No"],
+        ["**Flow line**", "Arrow", "Shows the direction the steps execute in"],
+        ["**Connector**", "Small circle", "Joins parts of the chart that are separated, e.g. across pages"]
+      ] } },
+      { p: "Follow the arrows from Start to Stop. Wherever a diamond appears, the flow splits: one arrow for Yes (condition true), one for No (condition false). A loop is just an arrow that goes back up to an earlier diamond." }
+    ] },
+    { h: "The three building blocks", body: [
+      { p: "Every algorithm, however complex, is built from only three patterns:" },
+      { list: [
+        "**Sequence** — steps one after another, in order. (Most of a flowchart.)",
+        "**Selection** — a decision diamond chooses which path to take. (Python's `if / else`.)",
+        "**Iteration** — steps repeat while a condition holds, shown by a loop-back arrow. (Python's `for` and `while`.)"
+      ] },
+      { p: "When a problem looks hard, ask which of the three it needs. Grading a mark is selection; totalling forty marks is iteration; printing a report is sequence." }
+    ] },
+    { h: "Worked example: largest of two numbers", body: [
+      { p: "The pseudocode above as a flowchart, step by step:" },
+      { list: [
+        "**Oval:** Start",
+        "**Parallelogram:** Input a and b",
+        "**Diamond:** Is a > b?",
+        "**Yes → Parallelogram:** Print a",
+        "**No → Parallelogram:** Print b",
+        "Both arrows join and flow to **Oval:** Stop"
+      ] },
+      { p: "Now **dry-run** it — trace it with real values. With a = 7 and b = 12, the diamond asks “Is 7 > 12?” The answer is No, so the flow prints b: **12**. With a = 20 and b = 3, the answer is Yes and it prints **20**. Either way, the larger number comes out. That is selection doing its job." }
+    ] },
+    { h: "Worked example: sum of 1 to n, with a loop", body: [
+      { p: "Adding the numbers 1 + 2 + … + n needs iteration. The flowchart:" },
+      { list: [
+        "**Oval:** Start",
+        "**Parallelogram:** Input n",
+        "**Rectangle:** sum = 0 and i = 1",
+        "**Diamond:** Is i <= n? If No, go to Print sum",
+        "**Rectangle:** sum = sum + i",
+        "**Rectangle:** i = i + 1, then the arrow loops back to the diamond",
+        "**Parallelogram:** Print sum, then **Oval:** Stop"
+      ] },
+      { p: "A **dry run** traces every variable in a **trace table**. For n = 4:" },
+      { table: { head: ["Stage", "i", "sum", "i <= 4?"], rows: [
+        ["Before the loop", "1", "0", "Yes"],
+        ["After adding 1", "2", "1", "Yes"],
+        ["After adding 2", "3", "3", "Yes"],
+        ["After adding 3", "4", "6", "Yes"],
+        ["After adding 4", "5", "10", "No — print 10"]
+      ] } },
+      { p: "Notice the update step `i = i + 1`. Forget it and i stays 1 forever, the diamond always says Yes, and the loop never ends. A dry run catches that on paper, before any code exists. In Python, the same logic becomes:" },
+      { code: "n = 4\nsum = 0\nfor i in range(1, n + 1):\n    sum += i\nprint(sum)", out: "10" },
+      { p: "The diamond plus loop-back arrow became a `for` loop. That translation — algorithm to flowchart to code — is the whole skill this course is building." }
+    ] }
+  ],
+  mistakes: [
+    "Drawing a decision diamond with only one exit. A diamond always has two: Yes and No.",
+    "Forgetting the update step inside a loop (like `i = i + 1`), so the condition never becomes false and the loop runs forever.",
+    "Writing vague steps — “do the maths”, “handle the marks”. Every step must say exactly what happens to which values.",
+    "Leaving out Start and Stop terminators, or arrows with no direction. The reader must be able to follow the flow without guessing.",
+    "Using the wrong shape: calculations in parallelograms, input in rectangles. Shape is meaning in a flowchart."
+  ],
+  takeaways: [
+    "An algorithm is an ordered, definite, finite set of steps that turns input into output.",
+    "Decompose big problems into small steps before writing anything.",
+    "Pseudocode is structured plain English (INPUT, IF, PRINT, WHILE) — logic without syntax.",
+    "Flowchart shapes: oval Start/Stop, parallelogram input/output, rectangle process, diamond decision, arrows for flow, circle connector.",
+    "Sequence, selection and iteration build every algorithm — and become plain code, `if` and loops in Python.",
+    "Dry-run with a trace table to catch logic errors, especially loops that never end."
+  ]
+},
+{
   id: "python-first-steps",
   title: "Python First Steps",
-  sub: "print(), variables, data types and comments — your first programs",
+  sub: "Tokens, keywords, print(), variables, data types and comments — your first programs",
   accent: "#2f6fb2",
   topics: ["t1"],
   projects: ["my-id-card", "bill-splitter"],
-  intro: "Now the fun part: telling the computer what to do. A Python program is a list of instructions, executed from top to bottom, one line at a time. In this lesson you will print messages, store values in variables, and meet the basic data types — the three building blocks inside every program that follows.",
+  intro: "Now the fun part: telling the computer what to do. A Python program is a list of instructions, executed from top to bottom, one line at a time. In this lesson you will print messages, store values in variables, and meet tokens, keywords and the basic data types — the building blocks inside every program that follows.",
   sections: [
+    { h: "Tokens, keywords and identifiers: Python's vocabulary", body: [
+      { p: "Python reads your program using a **character set**: letters (a–z, A–Z), digits (0–9), special symbols like `+ - * / = ( ) , : #` and whitespace. It groups those characters into **tokens** — the smallest meaningful pieces of a program. In `total = price * 2` there are five tokens: `total`, `=`, `price`, `*` and `2`." },
+      { table: { head: ["Token type", "What it is", "Examples"], rows: [
+        ["**Keywords**", "Reserved words with a fixed job in Python", "`if`, `else`, `for`, `while`, `class`, `import`, `return`, `True`, `False`, `None`"],
+        ["**Identifiers**", "Names you invent for variables and functions", "`total_marks`, `age`, `student_name`"],
+        ["**Literals**", "Fixed values written directly in the code", "`42`, `3.14`, `\"hello\"`, `True`"],
+        ["**Operators**", "Symbols that do something to values", "`+`, `-`, `*`, `/`, `=`, `==`"],
+        ["**Punctuators**", "Symbols that organise the code", "`( )`, `,`, `:`, `.`"]
+      ] } },
+      { p: "**Keywords** are reserved: you can never use one as a variable name, so `for = 5` and `class = \"Maths\"` are errors. Note that `print` is not a keyword — it is a built-in function. **Identifiers** (your names) must start with a letter or underscore, followed by letters, digits or underscores — no spaces, no hyphens, no starting digit. They are case-sensitive, so `marks` and `Marks` are two different variables:" },
+      { code: "marks = 80\nMarks = 90\nprint(marks, Marks)", out: "80 90" },
+      { p: "A **literal** is a constant value written in the program itself. When a value should never change during the program — like the value of pi — programmers store it in a name written in ALL CAPS, such as `PI = 3.14`, as a signal to readers. Python does not enforce it; the capitals are a convention that says “treat this as a constant”." }
+    ] },
     { h: "print(): making the computer speak", body: [
       { p: "`print()` displays whatever you put inside its brackets. Text goes inside quotes — the quotes are packaging that tells Python “this is text”, and they never appear in the output. Numbers need no quotes. Give `print()` several things separated by commas and it joins them with single spaces." },
       { code: "print(\"Hello, Python!\")\nprint(2026)\nprint(\"Score:\", 95)", out: "Hello, Python!\n2026\nScore: 95" },
@@ -6127,18 +6300,22 @@ var LESSONS = [
       { p: "A **variable** stores a value under a name, so you can use it later and change it when needed. The `=` sign means “store the value on the right into the name on the left” — it is assignment, not a maths equation. Assigning again replaces the old value completely." },
       { code: "name = \"Meera\"\nage = 16\nprint(name, \"is\", age)\nage = 17\nprint(\"Next year:\", age)", out: "Meera is 16\nNext year: 17" },
       { p: "Variable names can contain letters, numbers and underscores, but cannot start with a number, cannot contain spaces or hyphens, and cannot be Python keywords like `class` or `for`. Join words with underscores: `total_marks`, `student_name`. Choose names that say what the value is — `marks` beats `x` when you reread your code next week." },
-      { p: "One subtlety: `y = x` copies the value `x` holds at that moment. Changing `x` afterwards does not change `y`. Variables are not linked together just because one was set from the other." }
+      { p: "One subtlety: `y = x` copies the value `x` holds at that moment. Changing `x` afterwards does not change `y`. Variables are not linked together just because one was set from the other." },
+      { p: "Python is **dynamically typed**: you never declare what type a variable will hold, and the same name can hold a different type later. The type belongs to the value, not to the name:" },
+      { code: "x = 10\nprint(type(x))\nx = \"ten\"\nprint(type(x))", out: "<class 'int'>\n<class 'str'>" }
     ] },
     { h: "Data types: numbers, text and true/false", body: [
-      { p: "Every value has a **type**, and the type decides what you can do with it. The four basic types are:" },
+      { p: "Every value has a **type**, and the type decides what you can do with it. The five types in your syllabus are:" },
       { table: { head: ["Type", "Example", "Used for"], rows: [
         ["`int`", "`42`", "Whole numbers: counts, ages, marks"],
         ["`float`", "`3.14`", "Decimals: prices, averages, measurements"],
         ["`str`", "`\"hello\"`", "Text: names, messages, anything in quotes"],
-        ["`bool`", "`True` / `False`", "Yes/no answers from comparisons"]
+        ["`bool`", "`True` / `False`", "Yes/no answers from comparisons"],
+        ["`complex`", "`3 + 4j`", "Real + imaginary parts, for advanced maths"]
       ] } },
-      { code: "print(type(42))\nprint(type(3.14))\nprint(type(\"42\"))\nprint(type(True))", out: "<class 'int'>\n<class 'float'>\n<class 'str'>\n<class 'bool'>" },
-      { p: "Notice `\"42\"` is text, not a number, because of the quotes. That is why `\"42\" + 1` crashes while `42 + 1` works. With strings, `+` means join together: `\"Hi \" + \"Meera\"` gives `Hi Meera` — including exactly the spaces you wrote, no more." }
+      { code: "print(type(42))\nprint(type(3.14))\nprint(type(\"42\"))\nprint(type(True))\nprint(type(3 + 4j))", out: "<class 'int'>\n<class 'float'>\n<class 'str'>\n<class 'bool'>\n<class 'complex'>" },
+      { p: "Notice `\"42\"` is text, not a number, because of the quotes. That is why `\"42\" + 1` crashes while `42 + 1` works. With strings, `+` means join together: `\"Hi \" + \"Meera\"` gives `Hi Meera` — including exactly the spaces you wrote, no more." },
+      { p: "The fifth type, **complex**, stores numbers like `3 + 4j` — a real part (3) and an imaginary part (4j; Python uses `j`, not the maths-class `i`). You will rarely need it in everyday programs, but it is part of the syllabus, and `z.real` and `z.imag` give the two parts." }
     ] },
     { h: "Comments: notes for humans", body: [
       { p: "Anything after a `#` on a line is a **comment** — Python ignores it completely. Comments explain your thinking to a human reader (often future you). Write them for the “why”, not the obvious “what”." },
@@ -6150,20 +6327,22 @@ var LESSONS = [
     "Putting quotes around numbers and then doing maths: `\"5\" + \"3\"` gives the text `\"53\"`, not 8.",
     "Using a space or hyphen in a variable name (`my marks`, `my-marks`). Use underscores: `my_marks`.",
     "Capitalising built-in names: `Print(...)` fails. Python cares about exact spelling and case.",
-    "Expecting `=` to check equality. It stores a value. Checking uses `==`, which arrives in the next lesson."
+    "Expecting `=` to check equality. It stores a value. Checking uses `==`, which arrives in the next lesson.",
+    "Using a keyword as a name (`for = 5`, `class = \"Maths\"`), or changing one letter's case and silently creating a new variable (`marks` vs `Marks`)."
   ],
   takeaways: [
     "Programs run top to bottom. `print()` shows values; commas become spaces; quotes mark text and never print.",
     "A variable stores one value at a time; assigning again replaces it. `y = x` copies the current value.",
     "Names use letters, numbers and underscores, never starting with a number.",
-    "Four basic types: `int`, `float`, `str`, `bool`. In quotes means text — always.",
+    "Five types: `int`, `float`, `str`, `bool`, `complex`. In quotes means text — always.",
+    "Programs are built from tokens: keywords (reserved), identifiers (your names), literals (fixed values), operators and punctuators. Python is dynamically typed — a name can hold a new type later.",
     "`#` starts a comment that Python ignores."
   ]
 },
 {
   id: "numbers-input-operators",
   title: "Numbers, Input & Operators",
-  sub: "input(), type conversion, and the arithmetic, comparison, logical and membership operators",
+  sub: "input(), eval(), print sep/end, operator precedence, and the arithmetic, comparison, logical, membership and identity operators",
   accent: "#0e7c66",
   topics: ["t2"],
   projects: ["tip-calculator"],
@@ -6174,7 +6353,14 @@ var LESSONS = [
       { code: "name = input(\"Your name: \")\nage = int(input(\"Your age: \"))\nprint(name, \"will be\", age + 1, \"next year\")",
         inputs: "Meera\n16",
         out: "Your name: Meera\nYour age: 16\nMeera will be 17 next year" },
-      { p: "Without `int()`, `age + 1` would crash, because you cannot add a number to text. Converting the other way is `str(42)`, which turns a number into text — useful when joining it into a message with `+`." }
+      { p: "Without `int()`, `age + 1` would crash, because you cannot add a number to text. Converting the other way is `str(42)`, which turns a number into text — useful when joining it into a message with `+`." },
+      { p: "One more conversion tool from your syllabus: `eval()` takes text and evaluates it as a Python expression. `eval(\"3 + 4 * 2\")` gives 11, and `eval(input(...))` can turn typed text into a number. Treat it with real caution, though: eval runs whatever text it is given as code, so feeding it untrusted user input can execute harmful commands. For reading numbers, `int()` and `float()` are the safe, correct tools — know eval for the exam, prefer conversions in real programs." },
+      { code: "print(eval(\"3 + 4 * 2\"))", out: "11" }
+    ] },
+    { h: "print() with sep and end", body: [
+      { p: "Two keyword arguments fine-tune `print()`. `sep` is the separator placed between items — a single space by default. `end` is what print leaves after the last item — a new line by default. Change them and you control the exact layout:" },
+      { code: "print(\"2026\", \"12\", \"22\", sep=\"-\")\nprint(\"Loading\", end=\"...\")\nprint(\"done\")", out: "2026-12-22\nLoading...done" },
+      { p: "`end=\"\"` (empty) is the trick for building output piece by piece on one line — you will use it to print rows of stars in the loops lesson." }
     ] },
     { h: "Arithmetic operators", body: [
       { table: { head: ["Operator", "Meaning", "Example"], rows: [
@@ -6187,23 +6373,37 @@ var LESSONS = [
       { code: "print(17 / 5)\nprint(17 // 5)\nprint(17 % 5)\nprint(2 ** 10)", out: "3.4\n3\n2\n1024" },
       { p: "The `%` remainder operator is surprisingly useful: `n % 2 == 0` tests whether n is even, and `total_seconds % 60` gives leftover seconds after whole minutes. `round(x, 2)` tidies decimals to 2 places — handy for money." }
     ] },
-    { h: "Order of operations", body: [
-      { p: "Python follows maths rules, not left-to-right reading: brackets first, then `**`, then `*`, `/`, `//`, `%`, and finally `+` and `-`. When in doubt, add brackets — they cost nothing and make your intention clear." },
-      { code: "print(3 + 4 * 2)\nprint((3 + 4) * 2)", out: "11\n14" }
+    { h: "Operator precedence: who goes first", body: [
+      { p: "When several operators appear together, **precedence** decides the order — not left-to-right reading. Highest precedence is worked out first:" },
+      { table: { head: ["Order", "Operators", "Notes"], rows: [
+        ["1st", "`( )` brackets", "Always first — use them to override everything"],
+        ["2nd", "`**` power", "Right-to-left: `2 ** 3 ** 2` is `2 ** 9`"],
+        ["3rd", "`+x`, `-x` sign", "But `**` binds tighter on its left: `-2 ** 2` is -4"],
+        ["4th", "`*`, `/`, `//`, `%`", "Left-to-right among themselves"],
+        ["5th", "`+`, `-`", "Left-to-right among themselves"],
+        ["6th", "`==`, `!=`, `<`, `>`, `<=`, `>=`, `in`, `is`", "Comparisons, membership, identity"],
+        ["7th", "`not`, then `and`, then `or`", "Logical operators, in that order"],
+        ["Last", "`=`, `+=`, `-=` …", "Assignment stores the finished result"]
+      ] } },
+      { code: "print(2 + 3 * 4 ** 2)\nprint((2 + 3) * 4)\nprint(True or False and False)\nprint(-2 ** 2)", out: "50\n20\nTrue\n-4" },
+      { p: "Trace the first: `4 ** 2` is 16, `3 * 16` is 48, `2 + 48` is 50. The third shows `and` beating `or`: it means `True or (False and False)`. When in doubt, add brackets — they cost nothing and make your intention clear to every reader." }
     ] },
     { h: "Comparison and logical operators", body: [
-      { p: "Comparisons ask questions and answer with `True` or `False`: `==` equal, `!=` not equal, `<`, `>`, `<=`, `>=`. Note the double `==` for checking — single `=` stores a value. These True/False answers are the fuel for decisions in Lesson 5." },
+      { p: "Comparisons ask questions and answer with `True` or `False`: `==` equal, `!=` not equal, `<`, `>`, `<=`, `>=`. Note the double `==` for checking — single `=` stores a value. These True/False answers are the fuel for decisions in Lesson 6." },
       { p: "Logical operators combine conditions, exactly like the gates in Lesson 2: `and` needs both sides true, `or` needs at least one, `not` flips the answer." },
       { code: "marks = 72\nprint(marks >= 40)\nprint(marks >= 40 and marks < 90)\nprint(marks < 40 or marks >= 90)\nprint(not marks >= 40)", out: "True\nTrue\nFalse\nFalse" },
       { p: "Python even lets you chain comparisons the way maths does: `40 <= marks < 90` means the same as the `and` version above." }
     ] },
-    { h: "Membership: the in operator", body: [
+    { h: "Membership and identity: in and is", body: [
       { p: "The `in` operator checks whether something is inside something else — a letter inside a word, a word inside a sentence. Its partner is `not in`. You will use it constantly with strings and lists." },
-      { code: "print(\"ell\" in \"hello\")\nprint(\"z\" in \"hello\")\nprint(\"z\" not in \"hello\")", out: "True\nFalse\nTrue" }
+      { code: "print(\"ell\" in \"hello\")\nprint(\"z\" in \"hello\")\nprint(\"z\" not in \"hello\")", out: "True\nFalse\nTrue" },
+      { p: "Its cousin is the **identity** operator `is`. Where `==` asks “do these have equal values?”, `is` asks “are these the very same object?” (Lists get their full lesson later; here just notice the difference.)" },
+      { code: "a = [1, 2]\nb = [1, 2]\nc = a\nprint(a == b)\nprint(a is b)\nprint(a is c)", out: "True\nFalse\nTrue" },
+      { p: "`a` and `b` hold equal values but are two separate lists, so `a is b` is False. `c = a` makes c point at the same list, so `a is c` is True. Rule: compare values with `==`; reserve `is` for identity checks, most commonly `is None` — “is there no value here?” Its partner is `is not`." }
     ] },
     { h: "Updating variables: += and friends", body: [
-      { p: "Programs often update a variable using its own current value. `total = total + 25` has a shortcut: `total += 25`. The same pattern works with `-=`, `*=`, `/=` and the rest. You will use `+=` in almost every loop that adds things up." },
-      { code: "total = 100\ntotal += 25\ntotal *= 2\nprint(total)", out: "250" }
+      { p: "Programs often update a variable using its own current value. `total = total + 25` has a shortcut: `total += 25`. This is **augmented assignment**, and every arithmetic operator has a form: `+=`, `-=`, `*=`, `/=`, `//=`, `%=` and `**=` — each means “calculate with the current value and store the result back”. You will use `+=` in almost every loop that adds things up, and it also joins text: `msg += \"!\"`." },
+      { code: "total = 100\ntotal += 25\ntotal *= 2\nprint(total)\nx = 20\nx //= 3\nx %= 4\nprint(x)", out: "250\n2" }
     ] }
   ],
   mistakes: [
@@ -6211,14 +6411,17 @@ var LESSONS = [
     "Using `=` to compare. `marks = 40` stores 40; `marks == 40` asks a question. Mixing them up is the classic beginner bug.",
     "Expecting `/` to give a whole number. `10 / 2` is `5.0`, a float. Use `//` when you want the whole part.",
     "Reading `%` as percent. In Python it means remainder: `17 % 5` is 2.",
-    "Writing impossible conditions like `marks > 90 and marks < 40` — no value satisfies both. That situation needs `or`."
+    "Writing impossible conditions like `marks > 90 and marks < 40` — no value satisfies both. That situation needs `or`.",
+    "Using `eval(input(...))` to read numbers. It executes whatever is typed — a security hole. Convert with `int()` or `float()` instead.",
+    "Comparing values with `is` instead of `==`. `is` checks identity (same object), `==` checks equal value."
   ],
   takeaways: [
     "`input()` always returns text. Convert with `int()` or `float()` before maths.",
     "`/` gives a float, `//` the whole part, `%` the remainder, `**` the power.",
-    "Brackets first, then powers, then × ÷, then + −. Add brackets to be clear.",
+    "Precedence: brackets, then `**`, then `* / // %`, then `+ -`, then comparisons, then `not`/`and`/`or`. Add brackets to be clear.",
     "Comparisons (`==`, `!=`, `<`, `>`, `<=`, `>=`) answer True or False. `and`/`or`/`not` combine them.",
-    "`in` checks membership. `+=` updates a variable in place."
+    "`print(..., sep=..., end=...)` controls separators and line endings. `eval()` runs text as code — know it, but convert input with `int()`/`float()`.",
+    "`in` checks membership; `is` checks identity (mainly `is None`). Augmented assignment (`+=`, `//=`, `%=` …) updates a variable in place."
   ]
 },
 {
@@ -6241,7 +6444,7 @@ var LESSONS = [
       { p: "If `marks >= 40` came first, a student with 95 would match it immediately and get a D. Always arrange elif chains from the most specific or highest condition downwards." }
     ] },
     { h: "Combining conditions", body: [
-      { p: "Real rules often combine checks with `and`, `or` and `not` from Lesson 4. A discount might need both conditions; free entry might need either one." },
+      { p: "Real rules often combine checks with `and`, `or` and `not` from Lesson 5. A discount might need both conditions; free entry might need either one." },
       { code: "age = 14\nis_student = True\nif age < 18 and is_student:\n    print(\"Student discount applied\")\nelse:\n    print(\"Full price\")", out: "Student discount applied" },
       { p: "Notice `if is_student:` — a bool variable can be used directly as a condition, no `== True` needed. Writing `if is_student == True:` works but is clumsy; experienced programmers leave it out." }
     ] },
@@ -6251,7 +6454,7 @@ var LESSONS = [
       { p: "Sometimes a nested if can be flattened with `and` — `if age >= 16 and has_id:` — but nesting gives different messages for different failures, which is often what you want." }
     ] },
     { h: "A pattern to remember: even or odd", body: [
-      { p: "Combining `%` from Lesson 4 with a decision gives a pattern you will reuse forever:" },
+      { p: "Combining `%` from Lesson 5 with a decision gives a pattern you will reuse forever:" },
       { code: "n = 14\nif n % 2 == 0:\n    print(n, \"is even\")\nelse:\n    print(n, \"is odd\")", out: "14 is even" }
     ] }
   ],
@@ -6273,7 +6476,7 @@ var LESSONS = [
 {
   id: "loops",
   title: "Loops That Make Sense",
-  sub: "for, while, range, nested loops, break and continue",
+  sub: "for, while, range, nested loops, break and continue, loop-else and list comprehensions",
   accent: "#6d4fc2",
   topics: ["t4"],
   projects: ["cricket-analyzer", "guessing-game"],
@@ -6303,6 +6506,16 @@ var LESSONS = [
       { p: "A loop inside a loop runs the inner loop fully for every single outer value. That is how grids, tables and patterns are made. Here `end=\"\"` tells print not to move to a new line, so stars build up a row; the bare `print()` after the inner loop starts the next row." },
       { code: "for row in range(3):\n    for col in range(4):\n        print(\"*\", end=\"\")\n    print()", out: "****\n****\n****" },
       { p: "The inner body ran 3 × 4 = 12 times. Watch nested loops with big ranges — 1000 × 1000 is a million rounds, which is fine, but 100000 × 100000 would keep you waiting." }
+    ] },
+    { h: "Loop else: the search pattern", body: [
+      { p: "Python lets a loop have an `else` block, and its meaning surprises everyone the first time: the `else` runs when the loop finishes **normally, without `break`**. That makes it perfect for searching — `break` means “found it”, and `else` means “searched everything, it is not there”." },
+      { code: "for n in [4, 7, 9]:\n    if n == 7:\n        print(\"Found\")\n        break\nelse:\n    print(\"Missing\")", out: "Found" },
+      { p: "Change the 7 to a value that is absent and only “Missing” prints. The same rule works for `while`: if the condition simply becomes false, the `else` runs; only `break` skips it. Read loop-else as “no break happened”." }
+    ] },
+    { h: "List comprehensions: a loop that builds a list", body: [
+      { p: "Building a list with a loop is so common that Python has a one-line form, the **list comprehension**: `[expression for x in sequence]`. Read it left to right as “collect this expression, for each x in the sequence”. (Lists get their full lesson soon — here, just enjoy the shortcut.)" },
+      { code: "squares = [x * x for x in range(1, 5)]\nprint(squares)\nevens = [x for x in range(1, 11) if x % 2 == 0]\nprint(evens)", out: "[1, 4, 9, 16]\n[2, 4, 6, 8, 10]" },
+      { p: "The second example adds an `if` filter: only values passing the test are collected. A comprehension is exactly equivalent to creating an empty list and appending inside a `for` loop — use it when the loop's whole job is building one list, and keep it simple enough to read at a glance. If it needs explaining, write the plain loop." }
     ] }
   ],
   mistakes: [
@@ -6310,20 +6523,22 @@ var LESSONS = [
     "Forgetting to update the variable in a while loop, creating an infinite loop. If a program seems stuck, this is suspect number one.",
     "Indenting the wrong lines into the loop, so a final summary prints every round instead of once at the end.",
     "Confusing `break` (stop the loop completely) with `continue` (skip just this round).",
-    "Resetting the accumulator inside the loop (`total = 0` indented), which wipes the running total every round."
+    "Resetting the accumulator inside the loop (`total = 0` indented), which wipes the running total every round.",
+    "Expecting a loop's `else` to mean “the condition was false”. It means “the loop finished without break” — the search-found-nothing case."
   ],
   takeaways: [
     "`for` repeats over a sequence; `range(start, stop, step)` stops before the stop value.",
     "Accumulator pattern: start at 0 before the loop, `+=` inside it.",
     "`while` repeats while a condition is true — something inside must eventually make it false.",
     "`break` exits the loop; `continue` skips to the next round.",
-    "Nested loops: the inner loop completes fully for each outer value — the grid/pattern maker."
+    "Nested loops: the inner loop completes fully for each outer value — the grid/pattern maker.",
+    "Loop `else` runs only when there was no `break`. List comprehensions `[expr for x in seq if test]` build a filtered, transformed list in one line."
   ]
 },
 {
   id: "strings-in-depth",
   title: "Strings in Depth",
-  sub: "Indexing, slicing, methods and traversing text character by character",
+  sub: "Indexing, slicing, methods, character classification and traversing text character by character",
   accent: "#0e7c66",
   topics: ["t2", "t7"],
   projects: ["username-maker"],
@@ -6347,7 +6562,7 @@ var LESSONS = [
       { p: "Methods are tools attached to the string, called with a dot. The everyday set:" },
       { list: [
         "`upper()` / `lower()` / `title()` — change case (title capitalises each word)",
-        "`strip()` — remove spaces from both ends (perfect for cleaning user input)",
+        "`strip()` — remove spaces from both ends (perfect for cleaning user input); `lstrip()` / `rstrip()` clean only the left / right end",
         "`replace(old, new)` — swap every occurrence of a piece of text",
         "`split()` — break into a list of pieces, by spaces or a separator you give",
         "`join(list)` — glue a list of strings together with this string between them",
@@ -6357,10 +6572,24 @@ var LESSONS = [
       { code: "name = \"  meera sharma  \"\nprint(name.strip().title())\nprint(\"a,b,c\".split(\",\"))\nprint(\"-\".join([\"2026\", \"12\", \"22\"]))\nprint(\"banana\".count(\"a\"))", out: "Meera Sharma\n['a', 'b', 'c']\n2026-12-22\n3" },
       { p: "Methods can be chained — `name.strip().title()` cleans then capitalises — because each one returns a new string for the next to work on." }
     ] },
+    { h: "Cleaning ends and checking characters", body: [
+      { p: "`strip()` cleans both ends; its one-sided partners clean only one. The square brackets below make the surviving spaces visible:" },
+      { code: "name = \"  meera  \"\nprint(\"[\" + name.lstrip() + \"]\")\nprint(\"[\" + name.rstrip() + \"]\")\nprint(\"[\" + name.strip() + \"]\")", out: "[meera  ]\n[  meera]\n[meera]" },
+      { p: "The **character classification** methods answer True/False questions about what a string is made of — every character must pass the test:" },
+      { table: { head: ["Method", "True when every character is…"], rows: [
+        ["`isalpha()`", "A letter"],
+        ["`isdigit()`", "A digit 0–9"],
+        ["`isalnum()`", "A letter or a digit"],
+        ["`isupper()` / `islower()`", "An uppercase / lowercase letter"],
+        ["`isspace()`", "Whitespace (spaces, tabs, new lines)"]
+      ] } },
+      { code: "print(\"Python\".isalpha())\nprint(\"Python3\".isalnum())\nprint(\"3.14\".isdigit())\nprint(\"ABC\".isupper(), \"abc\".islower())", out: "True\nTrue\nFalse\nTrue True" },
+      { p: "Watch the traps: `\"3.14\".isdigit()` is False because the dot is not a digit, and `\"-5\".isdigit()` is False because of the minus sign. Classification methods are ideal for validating input and, combined with traversing, for counting letters, digits and spaces in a string." }
+    ] },
     { h: "Traversing: visiting every character", body: [
-      { p: "**Traversing** means looping through a string one character at a time: `for ch in word:`. Combined with the accumulator pattern from Lesson 6, it counts vowels, finds digits, builds cleaned-up text — a very common exam and interview pattern." },
+      { p: "**Traversing** means looping through a string one character at a time: `for ch in word:`. Combined with the accumulator pattern from Lesson 7, it counts vowels, finds digits, builds cleaned-up text — a very common exam and interview pattern." },
       { code: "word = \"education\"\ncount = 0\nfor ch in word:\n    if ch in \"aeiou\":\n        count += 1\nprint(\"Vowels:\", count)", out: "Vowels: 5" },
-      { p: "Here `ch in \"aeiou\"` uses the membership operator from Lesson 4 to test each character against the vowel set. Membership also works on whole words: `\"cat\" in \"concatenate\"` is True, because in checks for a substring anywhere inside." }
+      { p: "Here `ch in \"aeiou\"` uses the membership operator from Lesson 5 to test each character against the vowel set. Membership also works on whole words: `\"cat\" in \"concatenate\"` is True, because in checks for a substring anywhere inside." }
     ] },
     { h: "Building messages with f-strings", body: [
       { p: "When a message mixes text and values, an **f-string** is the cleanest tool: put `f` before the quotes and wrap each value in curly braces. Python fills them in for you." },
@@ -6372,13 +6601,15 @@ var LESSONS = [
     "Expecting a slice to include the stop index. `word[0:3]` gives three characters: indexes 0, 1, 2.",
     "Calling `name.upper()` and expecting `name` to change. Methods return new strings — assign the result back.",
     "Trying to change a character in place: `word[0] = \"J\"` crashes because strings are immutable. Rebuild instead.",
-    "Forgetting that string comparison is case-sensitive: `\"Meera\" == \"meera\"` is False. Compare `lower()` versions when case should not matter."
+    "Forgetting that string comparison is case-sensitive: `\"Meera\" == \"meera\"` is False. Compare `lower()` versions when case should not matter.",
+    "Trusting `isdigit()` to accept decimals or negatives. `\"3.14\"` and `\"-5\"` both fail — only pure digit characters pass."
   ],
   takeaways: [
     "Indexes start at 0; -1 is the last character; `len()` counts characters.",
     "Slices `word[start:stop:step]` exclude the stop; `[::-1]` reverses.",
     "Strings are immutable — methods return new strings, so assign results back.",
-    "Everyday methods: upper/lower/title, strip, replace, split, join, find, count, startswith/endswith.",
+    "Everyday methods: upper/lower/title, strip/lstrip/rstrip, replace, split, join, find, count, startswith/endswith.",
+    "Classification methods isalpha/isdigit/isalnum/isupper/islower/isspace test what every character is.",
     "Traverse with `for ch in word:` and combine with `in` and an accumulator to count or filter characters.",
     "f-strings embed values in text: `f\"{name} scored {marks}\"`."
 
@@ -6410,11 +6641,22 @@ var LESSONS = [
       { code: "cart = [\"milk\", \"bread\", \"eggs\"]\ncart.sort()\nprint(cart)\nprint(\"Removed:\", cart.pop())\nprint(cart)", out: "['bread', 'eggs', 'milk']\nRemoved: milk\n['bread', 'eggs']" },
       { p: "Traversing a list mirrors traversing a string: `for item in cart:` visits each item. Combined with an accumulator it totals prices, counts passes, or builds a new list of only the items you want." }
     ] },
+    { h: "Modifying a list with slice assignment", body: [
+      { p: "Because lists are mutable, you can replace a whole slice at once: `nums[1:3] = [20, 30, 40]`. The replacement does not need the same length as the slice — the list grows or shrinks to fit. Assigning an empty list deletes that slice." },
+      { code: "nums = [1, 2, 3, 4, 5]\nnums[1:3] = [20, 30, 40]\nprint(nums)\nnums[0:2] = []\nprint(nums)", out: "[1, 20, 30, 40, 4, 5]\n[30, 40, 4, 5]" },
+      { p: "The right-hand side must be a collection of items (a list works). `del nums[1:3]` removes a slice the same way. Strings cannot do any of this — slice assignment is a list-only power, because strings are immutable." }
+    ] },
     { h: "Tuples: fixed collections", body: [
       { p: "A **tuple** uses round brackets — `point = (3, 4)` — and is **immutable**: once created, its items cannot be changed, added or removed. Use tuples for data that should not change: coordinates, dates, a student's fixed details. Trying `point[0] = 9` raises a TypeError, which is the tuple protecting your data." },
       { p: "Tuples shine at **packing and unpacking**: several values can be assigned in one line. This also gives Python's famous swap trick, with no temporary variable needed." },
       { code: "point = (3, 4)\nx, y = point\nprint(x, y)\n\na, b = 1, 2\na, b = b, a\nprint(a, b)", out: "3 4\n2 1" },
-      { p: "One quirk: a one-item tuple needs a trailing comma — `(5,)` is a tuple, but `(5)` is just the number 5 in brackets." }
+      { p: "One quirk: a one-item tuple needs a trailing comma — `(5,)` is a tuple, but `(5)` is just the number 5 in brackets." },
+      { p: "Tuples are often **created at runtime**, from values the program has just worked out or read in — packing variables and expressions, or converting another collection with `tuple(...)`:" },
+      { code: "name = \"Meera\"\nmarks = 92\nrecord = (name, marks)\nprint(record)\nprint(tuple(\"abc\"))", out: "('Meera', 92)\n('a', 'b', 'c')" },
+      { p: "You may delete a whole tuple with `del`, but never one item inside it. `del t[0]` raises TypeError (immutable), while `del t` removes the name entirely:" },
+      { code: "t = (1, 2, 3)\ndel t\nprint(t)", err: "NameError: name 't' is not defined" },
+      { p: "Tuples also support **relational comparison** with `<`, `>`, `<=` and `>=`. They compare item by item, like words in a dictionary: the first pair of items that differ decides the result." },
+      { code: "print((1, 2) < (1, 3))\nprint((\"a\", \"z\") > (\"a\", \"b\"))", out: "True\nTrue" }
     ] },
     { h: "Dictionaries: look up by name", body: [
       { p: "A **dictionary** stores **key: value** pairs in curly braces. Instead of positions, you look values up by their key — like a real dictionary or a phone contact list. Keys must be unique; values can be anything." },
@@ -6427,7 +6669,7 @@ var LESSONS = [
         ["**List** `[ ]`", "Ordered items that will change: marks, cart items, to-do tasks"],
         ["**Tuple** `( )`", "Fixed groupings that must not change: coordinates, RGB colours, dates"],
         ["**Dictionary** `{ }`", "Look-ups by name: student record, word meanings, price by item"],
-        ["**String**", "Text — a fixed sequence of characters (Lesson 7)"]
+        ["**String**", "Text — a fixed sequence of characters (Lesson 8)"]
       ] } },
       { p: "One last operator pair from your syllabus: `in` checks membership (is this inside that?), while `is` checks identity (are these the very same object?). For everyday comparisons of values, always use `==`. The one common `is` you will see is `is None`, checking for Python's “nothing here” value." }
     ] }
@@ -6437,12 +6679,13 @@ var LESSONS = [
     "Expecting `sort()` to return the sorted list. It sorts in place and returns None — so `new = cart.sort()` leaves new as None.",
     "Reading a missing dictionary key with square brackets and crashing. Use `get()` with a default when the key might be absent.",
     "Writing `(5)` and expecting a tuple. Without the comma it is just 5. One-item tuple: `(5,)`.",
-    "Using `is` to compare values, like `if name is \"Meera\":`. Values are compared with `==`; `is` is about identity."
+    "Using `is` to compare values, like `if name is \"Meera\":`. Values are compared with `==`; `is` is about identity.",
+    "Expecting slice assignment to keep the list the same length, or trying `del t[0]` on a tuple — delete the whole tuple or not at all."
   ],
   takeaways: [
-    "Lists `[ ]` are ordered and mutable; indexing/slicing match strings. `append`, `pop`, `sort`, `remove` change them in place.",
+    "Lists `[ ]` are ordered and mutable; indexing/slicing match strings. `append`, `pop`, `sort`, `remove` change them in place, and slice assignment `nums[1:3] = [...]` can grow or shrink them.",
     "`sum()`, `max()`, `min()`, `len()` give instant list statistics.",
-    "Tuples `( )` are immutable — for fixed data. Unpacking `x, y = point` and swapping `a, b = b, a` come free.",
+    "Tuples `( )` are immutable — for fixed data, often built at runtime from variables. Unpacking and swapping come free; `del` removes the whole tuple; `<`/`>` compare item by item.",
     "Dictionaries `{ }` map keys to values; `get()` is the crash-free look-up; loop with `items()`.",
     "`in` tests membership; `==` compares values; `is` compares identity (mainly `is None`)."
   ]
@@ -6519,9 +6762,9 @@ var LESSONS = [
     ] },
     { h: "statistics: averages without the loop", body: [
       { p: "The `statistics` module computes the summaries you would otherwise hand-code with accumulators: `mean` (average), `median` (middle value), `mode` (most frequent)." },
-      { code: "import statistics\n\nmarks = [72, 85, 90, 64, 78]\nprint(\"Mean:\", statistics.mean(marks))\nprint(\"Median:\", statistics.median(marks))",
-        out: "Mean: 77.8\nMedian: 78" },
-      { p: "Mean and median tell different stories: one very low or high mark drags the mean, while the median stays put. Knowing both is real data literacy, not just syntax." }
+      { code: "import statistics\n\nmarks = [72, 85, 90, 64, 78]\nprint(\"Mean:\", statistics.mean(marks))\nprint(\"Median:\", statistics.median(marks))\nscores = [78, 85, 78, 90, 78]\nprint(\"Mode:\", statistics.mode(scores))\nprint(\"Mode:\", statistics.mode([\"red\", \"blue\", \"red\"]))",
+        out: "Mean: 77.8\nMedian: 78\nMode: 78\nMode: red" },
+      { p: "Mean and median tell different stories: one very low or high mark drags the mean, while the median stays put. **Mode** is the most frequent value — 78 appears three times in scores — and it works on text too, like the most popular colour. If several values tie for most frequent, mode returns the first one it met; if every value is unique, it returns the first value, so check your data before trusting it. Knowing all three summaries is real data literacy, not just syntax." }
     ] },
     { h: "The bigger library", body: [
       { p: "These three are only the start. The standard library also has `datetime` for dates and times, `string` for character sets, `os` for files and folders, and hundreds more. The pattern never changes: import the module, then use `module.tool(...)`. When you face a new problem, the first question of an experienced programmer is often “is there a module for this?” — usually, there is." }
@@ -6532,13 +6775,14 @@ var LESSONS = [
     "Mixing up the two import styles — after `import math`, plain `sqrt(9)` does not exist; after `from math import sqrt`, `math.sqrt` does not.",
     "Expecting `randint(1, 6)` to exclude 6 like range does. It includes both ends, which is exactly what a dice needs.",
     "Calling `math.pi()` with brackets. pi is a constant value, not a function.",
-    "Leaving a `seed()` in a finished game and wondering why the “random” rolls repeat every run."
+    "Leaving a `seed()` in a finished game and wondering why the “random” rolls repeat every run.",
+    "Trusting `statistics.mode` on data where every value is unique — it quietly returns the first value instead of warning you."
   ],
   takeaways: [
     "`import module` loads a toolbox; tools are used as `module.tool(...)`.",
     "`math`: pi, sqrt, ceil (up), floor (down). Constants take no brackets.",
     "`random`: randint includes both ends; choice picks from a list; seed makes runs repeatable for testing.",
-    "`statistics`: mean, median and mode in one call each.",
+    "`statistics`: mean (average), median (middle) and mode (most frequent, text included) in one call each.",
     "Check the standard library before writing it yourself."
   ]
 },
@@ -6575,7 +6819,7 @@ var LESSONS = [
         ["`ZeroDivisionError`", "Dividing (or `%`) by zero"]
       ] } },
       { code: "age = \"16\"\nprint(age + 1)", err: "TypeError: can only concatenate str (not \"int\") to str" },
-      { p: "Here age is text because of the quotes — the Lesson 3 trap. The fix is `age = 16` or converting with `int(age)`. Notice how the message describes the exact clash: text plus number." },
+      { p: "Here age is text because of the quotes — the Lesson 4 trap. The fix is `age = 16` or converting with `int(age)`. Notice how the message describes the exact clash: text plus number." },
       { code: "marks = [72, 85]\nprint(marks[5])", err: "IndexError: list index out of range" },
       { p: "The list has indexes 0 and 1 only. Index errors often come from range() running one step too far, or forgetting that counting starts at 0." }
     ] },
@@ -6675,7 +6919,7 @@ var LESSONS = [
 ];
 
 /* ================= Learn: reading lessons =================
-   12 lessons in logical learning order, covering all 9 topics.
+   13 lessons in logical learning order, covering all 9 topics.
    Mark-as-read is saved per student profile on this device only. */
 var currentLesson = -1;
 var learnListScroll = 0;
